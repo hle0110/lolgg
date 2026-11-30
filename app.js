@@ -3976,7 +3976,9 @@ async function renderSeasonPage(slug) {
     ? `<div class="tournaments-grid">${splits
         .map(({ league, t }) => seasonCardHtml(`#/tournament/${encodeURIComponent(league.id)}/${encodeURIComponent(t.id)}`, league, `${league.name} ${seasonSplitName(league, t)}`, tournamentDateRangeLabel(t, league.id)))
         .join("")}</div>`
-    : `<p class="idle">No league has a 2027 split in Riot's data yet.</p>`;
+    : leagues.some((l) => fetchedAt("/getTournamentsForLeague", { leagueId: l.id }))
+    ? `<p class="idle">No league has a 2027 split in Riot's data yet.</p>`
+    : `<p class="idle">Couldn't load Riot's 2027 league splits right now.</p>`;
   setPageTitle("2027 season");
   tournamentMainEl.innerHTML = `
     <a class="back-link" href="#/">&larr; Back to schedule</a>

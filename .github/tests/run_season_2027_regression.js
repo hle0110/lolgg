@@ -74,6 +74,24 @@ const tournaments = (slug) => API.tournamentsByLeagueId[bySlug(slug).id].data.le
   check("Home tabs are unchanged", [...w.document.querySelectorAll("#tabs .seg-btn")].map(T).join("|") === "Matches|Tournaments|Live|Today|Upcoming|Results");
   check("The footer links to the 2027 season page", !!w.document.querySelector('footer a[href="#/season/2027"]'));
 
+  const html2 = fs.readFileSync("/tmp/jsdomtest/index.html", "utf8").replace(/<script src="app\.js[^"]*"><\/script>/, "");
+  const dom2 = new JSDOM(html2, { url: "https://example.com/#/season/2027", runScripts: "outside-only", pretendToBeVisual: true });
+  const w2 = dom2.window;
+  w2.console = w.console;
+  w2.scrollTo = () => {};
+  w2.fetch = async (u) => {
+    const s = String(u);
+    if (s.includes("/getLeagues")) return J(API.leagues);
+    if (s.includes("/getTournamentsForLeague")) return { ok: false, status: 500, json: async () => ({}), text: async () => "" };
+    if (s.includes("/getSchedule")) return J(empty);
+    return J({ data: {} });
+  };
+  w2.eval(fs.readFileSync("/tmp/jsdomtest/app.js", "utf8"));
+  await wait(2500);
+  const down = T(w2.document.getElementById("tournament-main"));
+  check("When Riot's tournament lists fail, the hub says it couldn't load them instead of saying none exist", /Couldn't load Riot's 2027 league splits right now\./.test(down) && !/No league has a 2027 split/.test(down));
+  check("When Riot fails, the article's events still show as not yet announced", (down.match(/2027 schedule not yet announced/g) || []).length === 3);
+
   const failed = results.filter((r) => !r.pass);
   console.log(`\n${results.length - failed.length}/${results.length} checks passed`);
   for (const r of results) console.log(`  ${r.pass ? "✓" : "✗"} ${r.name}`);
