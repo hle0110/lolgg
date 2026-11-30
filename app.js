@@ -3084,6 +3084,9 @@ function getRoute() {
   if (hash.startsWith("team/")) {
     return { view: "team", id: decodeURIComponent(hash.slice("team/".length)) };
   }
+  if (hash === "season/2027" || hash.startsWith("season/2027/")) {
+    return { view: "season", slug: hash.split("/")[2] ? decodeURIComponent(hash.split("/")[2]) : null };
+  }
   return { view: "home" };
 }
 function setPageTitle(text) {
@@ -3890,6 +3893,110 @@ function teamRecentGamesHtml(teamCode) {
   });
   return paginatedBlocksHtml(rows, 10, "games-list");
 }
+const SEASON_2027_SOURCE = { url: "https://lolesports.com/en-GB/news/lol-esports-2027-and-beyond", title: "LoL Esports 2027 and Beyond", date: "13 November 2026" };
+const SEASON_2027_EVENTS = [
+  { slug: "first-stand", leagueSlug: "first_stand", name: "First Stand: All In", places: ["China"], note: "Riot says the format, qualification process and more event details come in January." },
+  { slug: "msi", leagueSlug: "msi", name: "MSI", places: ["Feria de Valencia in Valencia, Spain"], note: "Riot says dates and tickets will be shared in the coming months." },
+  {
+    slug: "worlds",
+    leagueSlug: "worlds",
+    name: "Worlds",
+    places: ["Swiss Stage: Nagoya, Japan", "Quarterfinals & Semifinals: Suwon Convention Center, Suwon, South Korea", "Worlds Final: Seoul Arena, Seoul, South Korea"],
+    note: "Riot is evaluating whether the Demacia Cup could replace the Play-In Stage. No decision has been made.",
+  },
+];
+function is2027(t) {
+  return String((t && t.startDate) || "").startsWith("2027");
+}
+function seasonSplitName(league, t) {
+  const prefix = String(league.slug || "").split(/[-_]/)[0];
+  const words = String(t.slug || "").replace(/_?2027$/, "").split("_").filter((w) => w && w !== prefix);
+  return words.length ? `${words.map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ")} 2027` : "2027";
+}
+function seasonSourceHtml() {
+  return `<a class="watch-link" href="${SEASON_2027_SOURCE.url}" target="_blank" rel="noopener">Source: ${escapeHtml(SEASON_2027_SOURCE.title)}, LoL Esports, ${SEASON_2027_SOURCE.date} ↗</a>`;
+}
+function seasonCardHtml(href, league, name, dates) {
+  return `<a class="tournament-card" href="${href}">${leagueLogoHtml(league, "tournament-card-logo")}<div class="tournament-card-name">${escapeHtml(name)}</div><div class="tournament-card-dates hint">${dates}</div></a>`;
+}
+async function renderSeasonPage(slug) {
+  const token = ++tournamentPageToken;
+  stopMatchPagePolling();
+  stopTournamentPagePolling();
+  homeViewEl.classList.add("hidden");
+  matchViewEl.classList.add("hidden");
+  matchMainEl.innerHTML = "";
+  teamViewEl.classList.add("hidden");
+  tournamentViewEl.classList.remove("hidden");
+  tournamentMainEl.innerHTML = `<a class="back-link" href="#/">&larr; Back to schedule</a><p class="loading">Loading the 2027 season…</p>`;
+  window.scrollTo(0, 0);
+  if (slug) {
+    const ev = SEASON_2027_EVENTS.find((e) => e.slug === slug);
+    const league = ev && allLeagues.find((l) => l.slug === ev.leagueSlug);
+    const t = league ? (await getTournamentsForLeague(league.id)).find(is2027) : null;
+    if (token !== tournamentPageToken) return;
+    if (t) {
+      location.replace(`#/tournament/${encodeURIComponent(league.id)}/${encodeURIComponent(t.id)}`);
+      return;
+    }
+    setPageTitle(ev ? `${ev.name} 2027` : "2027 season");
+    tournamentMainEl.innerHTML = ev
+      ? `<a class="back-link" href="#/season/2027">&larr; 2027 season</a>
+        <div class="modal-header">
+          ${leagueLogoHtml(league, "modal-league-logo")}
+          <div>
+            <div class="modal-league">${escapeHtml(ev.name)} 2027</div>
+            <div class="modal-state">2027 schedule not yet announced</div>
+          </div>
+        </div>
+        <h3>Where</h3>
+        <ul class="season-places">${ev.places.map((p) => `<li>${escapeHtml(p)}</li>`).join("")}</ul>
+        <h3>Schedule</h3>
+        <p class="idle">2027 schedule not yet announced. ${escapeHtml(ev.note)}</p>
+        ${seasonSourceHtml()}`
+      : `<a class="back-link" href="#/season/2027">&larr; 2027 season</a><p class="idle">There is no 2027 page here.</p>`;
+    return;
+  }
+  const leagues = allLeagues.filter((l) => !/tft/i.test(l.name));
+  const lists = await Promise.all(leagues.map(async (league) => ({ league, splits: (await getTournamentsForLeague(league.id)).filter(is2027) })));
+  if (token !== tournamentPageToken) return;
+  const eventSlugs = SEASON_2027_EVENTS.map((e) => e.leagueSlug);
+  const eventsHtml = SEASON_2027_EVENTS.map((ev) => {
+    const found = lists.find((x) => x.league.slug === ev.leagueSlug);
+    const t = found && found.splits.sort((a, b) => new Date(a.startDate) - new Date(b.startDate))[0];
+    return t
+      ? seasonCardHtml(`#/tournament/${encodeURIComponent(found.league.id)}/${encodeURIComponent(t.id)}`, found.league, `${ev.name} 2027`, tournamentDateRangeLabel(t, found.league.id))
+      : seasonCardHtml(`#/season/2027/${ev.slug}`, found && found.league, `${ev.name} 2027`, "2027 schedule not yet announced");
+  }).join("");
+  const splits = lists
+    .filter((x) => !eventSlugs.includes(x.league.slug))
+    .flatMap(({ league, splits }) => splits.map((t) => ({ league, t })))
+    .sort((a, b) => new Date(a.t.startDate) - new Date(b.t.startDate));
+  const splitsHtml = splits.length
+    ? `<div class="tournaments-grid">${splits
+        .map(({ league, t }) => seasonCardHtml(`#/tournament/${encodeURIComponent(league.id)}/${encodeURIComponent(t.id)}`, league, `${league.name} ${seasonSplitName(league, t)}`, tournamentDateRangeLabel(t, league.id)))
+        .join("")}</div>`
+    : leagues.some((l) => fetchedAt("/getTournamentsForLeague", { leagueId: l.id }))
+    ? `<p class="idle">No league has a 2027 split in Riot's data yet.</p>`
+    : `<p class="idle">Couldn't load Riot's 2027 league splits right now.</p>`;
+  setPageTitle("2027 season");
+  tournamentMainEl.innerHTML = `
+    <a class="back-link" href="#/">&larr; Back to schedule</a>
+    <div class="modal-header">
+      <div>
+        <div class="modal-league">2027 season</div>
+        <div class="modal-state">International events from Riot's announcement, league splits from Riot's data</div>
+      </div>
+    </div>
+    <p class="data-freshness" id="tournament-freshness"></p>
+    <h3>International events</h3>
+    <div class="tournaments-grid">${eventsHtml}</div>
+    <h3>League splits</h3>
+    ${splitsHtml}
+    <p class="hint">Riot says regional leagues will share their 2027 formats and schedules soon, and that First Stand: All In will change how Split 1 looks across regional leagues.</p>
+    ${seasonSourceHtml()}`;
+  setFreshness(tournamentMainEl.querySelector("#tournament-freshness"), leagues.map((l) => fetchedAt("/getTournamentsForLeague", { leagueId: l.id })));
+}
 async function renderTeamPage(teamCode) {
   stopMatchPagePolling();
   stopTournamentPagePolling();
@@ -3980,6 +4087,8 @@ function route() {
         ? renderTournamentPage(r.id, r.tournamentId)
         : r.view === "team"
         ? renderTeamPage(r.id)
+        : r.view === "season"
+        ? renderSeasonPage(r.slug)
         : renderHome();
     hideFatalErrorBanner();
     Promise.resolve(result).catch(() => showFatalErrorBanner());

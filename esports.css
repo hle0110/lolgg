@@ -281,6 +281,13 @@ a.team-card:hover {
   margin: 0 auto;
   padding: 0 20px 60px;
 }
+.season-places {
+  margin: 4px 0 12px;
+  padding-left: 18px;
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.6;
+}
 .champion-banner {
   max-width: 1100px;
   margin: 12px auto 0;
