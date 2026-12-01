@@ -47,6 +47,8 @@ let matchPagePollTimer = null;
 let matchPageStreamState = null;
 let matchPageCountdownTimer = null;
 const LOCALE_PRIORITY = ["en-US", "en-GB", "en-AU"];
+const TEXT_LOCALE = "en-US";
+const HOUR_CYCLE = new Intl.DateTimeFormat(undefined, { hour: "numeric" }).resolvedOptions().hour12 === false ? "h23" : "h12";
 const MAJOR_LEAGUE_KEYWORDS = [
   "lck", "lec", "lpl", "lcs", "lcp",
   "msi", "mid-season invitational",
@@ -282,7 +284,7 @@ function freshnessText(times) {
   const known = times.filter(Boolean);
   if (!known.length) return "";
   const tz = getActiveTimeZone();
-  const at = new Date(Math.min(...known)).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit", timeZone: tz || undefined });
+  const at = new Date(Math.min(...known)).toLocaleTimeString(TEXT_LOCALE, { hour: "numeric", minute: "2-digit", hourCycle: HOUR_CYCLE, timeZone: tz || undefined });
   return `Data as of ${at}, source: Riot esports API`;
 }
 function setFreshness(el, times) {
@@ -657,7 +659,7 @@ function tournamentDateRangeLabel(t, leagueId) {
   const end = !t.endDate
     ? null
     : matchDay(endOfUtcDay(t.endDate) - TOURNAMENT_DATE_SLACK_MS, endOfUtcDay(t.endDate), Math.max) || { ms: Date.parse(t.endDate), timeZone: "UTC" };
-  const fmt = (d, year) => new Date(d.ms).toLocaleDateString(undefined, { month: "short", day: "numeric", year: year ? "numeric" : undefined, timeZone: d.timeZone });
+  const fmt = (d, year) => new Date(d.ms).toLocaleDateString(TEXT_LOCALE, { month: "short", day: "numeric", year: year ? "numeric" : undefined, timeZone: d.timeZone });
   if (!end) return fmt(start, true);
   const sameYear = new Date(start.ms).getUTCFullYear() === new Date(end.ms).getUTCFullYear();
   return `${fmt(start, !sameYear)} to ${fmt(end, true)}`;
@@ -943,7 +945,7 @@ function standingsHtml(standings, providedLookup) {
     })
     .filter(Boolean)
     .join("");
-  return stagesHtml || `<p class="idle">Standings aren't available for this tournament yet. Group stage hasn't started, or it's straight into bracket play.</p>`;
+  return stagesHtml || `<p class="idle">Riot hasn't published standings for this tournament.</p>`;
 }
 
 const LIVE_STATS_DELAY_SECONDS = 90;
@@ -1383,25 +1385,27 @@ function downloadIcsForEvent(event) {
 }
 function localTimeLabel(iso) {
   const tz = getActiveTimeZone();
-  return new Date(iso).toLocaleString(undefined, {
+  return new Date(iso).toLocaleString(TEXT_LOCALE, {
     weekday: "short",
     month: "short",
     day: "numeric",
     year: "numeric",
     hour: "numeric",
     minute: "2-digit",
+    hourCycle: HOUR_CYCLE,
     timeZone: tz || undefined,
   });
 }
 
 function bracketTimeLabel(iso) {
   const tz = getActiveTimeZone();
-  return new Date(iso).toLocaleString(undefined, {
+  return new Date(iso).toLocaleString(TEXT_LOCALE, {
     month: "short",
     day: "numeric",
     year: "2-digit",
     hour: "numeric",
     minute: "2-digit",
+    hourCycle: HOUR_CYCLE,
     timeZone: tz || undefined,
   });
 }
@@ -1773,7 +1777,7 @@ async function loadTournamentsTab(silent = false) {
             </a>`
             )
             .join("")}</div>`
-        : `<p class="idle">No ${status} tournaments found for the selected leagues.</p>`
+        : `<p class="idle">No ${status} tournaments ${selectedLeagueIds.size > 0 ? "found for the selected leagues" : "right now"}.</p>`
     );
   } catch {
     if (!silent) setTabContent(`<p class="idle">Couldn't load tournaments right now.</p>`);
@@ -1790,7 +1794,7 @@ async function eventIsGenuinelyLive(event) {
 }
 function dayLabel(time) {
   const tz = getActiveTimeZone();
-  return new Date(time).toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric", year: "numeric", timeZone: tz || undefined });
+  return new Date(time).toLocaleDateString(TEXT_LOCALE, { weekday: "long", month: "long", day: "numeric", year: "numeric", timeZone: tz || undefined });
 }
 async function loadTodayTab(silent = false) {
   if (!silent) setTabContent(`<p class="loading">Loading…</p>`);
@@ -1866,7 +1870,9 @@ async function loadScheduleTab(state, silent = false) {
       setTabContent(
         myTeamsOnlyFilter && !getFavoriteTeams().length
           ? `<p class="idle">You haven't favorited any teams yet. Star a team on its team page or the Teams grid to filter matches down to just them.</p>`
-          : `<p class="idle">No matches found for this filter.</p>`
+          : selectedLeagueIds.size > 0 || myTeamsOnlyFilter
+          ? `<p class="idle">No matches found for this filter.</p>`
+          : `<p class="idle">${state === "unstarted" ? "No upcoming matches are scheduled yet." : "No results yet."}</p>`
       );
       return;
     }
@@ -1910,7 +1916,7 @@ function updateChampionBanner() {
   const el = document.getElementById("champion-banner");
   if (!el) return;
   const final = scheduleCache
-    .filter((e) => e.state === "completed" && e.blockName === "Finals" && isWorldsLeague(e.league) && Date.now() - new Date(e.startTime).getTime() < CHAMPION_BANNER_MS)
+    .filter((e) => e.state === "completed" && e.blockName === "Finals" && e.league && e.league.slug === "worlds" && Date.now() - new Date(e.startTime).getTime() < CHAMPION_BANNER_MS)
     .sort((a, b) => new Date(b.startTime) - new Date(a.startTime))[0];
   const winner = final && final.teams.find((t) => t.outcome === "win");
   el.classList.toggle("hidden", !winner);
@@ -2396,7 +2402,7 @@ function championIconUrl(championId, ddragonVersion) {
   return `https://ddragon.leagueoflegends.com/cdn/${encodeURIComponent(ddragonVersion)}/img/champion/${encodeURIComponent(championId)}.png`;
 }
 function playerRowHtml(participant, meta, side, items, ddragonVersion, goldDiff) {
-  const gold = participant && typeof participant.totalGold === "number" ? participant.totalGold.toLocaleString() : "-";
+  const gold = participant && typeof participant.totalGold === "number" ? participant.totalGold.toLocaleString(TEXT_LOCALE) : "-";
   const cs = participant && participant.creepScore != null ? participant.creepScore : "-";
   const kda = participant ? `${participant.kills ?? 0}/${participant.deaths ?? 0}/${participant.assists ?? 0}` : "-/-/-";
   const level = participant && participant.level != null ? participant.level : null;
@@ -2422,7 +2428,7 @@ function playerRowHtml(participant, meta, side, items, ddragonVersion, goldDiff)
     : "";
   const goldDiffHtml =
     goldDiff != null && goldDiff !== 0
-      ? `<span class="liveplayer-golddiff ${goldDiff >= 0 ? "pos" : "neg"}">${goldDiff >= 0 ? "+" : "-"}${Math.abs(Math.round(goldDiff)).toLocaleString()}</span>`
+      ? `<span class="liveplayer-golddiff ${goldDiff >= 0 ? "pos" : "neg"}">${goldDiff >= 0 ? "+" : "-"}${Math.abs(Math.round(goldDiff)).toLocaleString(TEXT_LOCALE)}</span>`
       : "";
   return `
     <div class="liveplayer-card">
@@ -2564,7 +2570,7 @@ function liveStatsHtml(stats, teams) {
     ${patchHtml ? `<div class="livestats-clock">${patchHtml}</div>` : ""}
     <p class="hint stats-delay">${stats.gameState === "finished" ? "This game has ended. Waiting for Riot to post the result." : "Stats run about 90 seconds behind the broadcast."}</p>
     <div class="livestats-panel">
-      ${row("Gold", typeof b.totalGold === "number" ? b.totalGold.toLocaleString() : b.totalGold, typeof r.totalGold === "number" ? r.totalGold.toLocaleString() : r.totalGold)}
+      ${row("Gold", typeof b.totalGold === "number" ? b.totalGold.toLocaleString(TEXT_LOCALE) : b.totalGold, typeof r.totalGold === "number" ? r.totalGold.toLocaleString(TEXT_LOCALE) : r.totalGold)}
       ${row("Kills", b.totalKills, r.totalKills)}
       ${row("Towers", b.towers, r.towers)}
       ${row("Dragons", dragonBadgesHtml(b.dragons), dragonBadgesHtml(r.dragons))}
@@ -2783,6 +2789,7 @@ async function renderMatchPage(eventId) {
   matchViewEl.classList.remove("hidden");
   matchViewEl.classList.remove("theatre-mode");
   matchMainEl.innerHTML = `<a class="back-link" href="#/">&larr; Back to schedule</a><p class="loading">Loading match…</p>`;
+  setPageTitle();
   window.scrollTo(0, 0);
   let event = scheduleCache.find((e) => e.id === eventId);
   if (!event) {
@@ -3067,25 +3074,32 @@ async function paintMatchPage(eventId, event) {
   }
   matchPageStreamState = state;
 }
+function safeDecode(text) {
+  try {
+    return decodeURIComponent(text);
+  } catch {
+    return text;
+  }
+}
 function getRoute() {
   const hash = window.location.hash.replace(/^#\/?/, "");
   if (hash.startsWith("match/")) {
-    return { view: "match", id: decodeURIComponent(hash.slice("match/".length)) };
+    return { view: "match", id: safeDecode(hash.slice("match/".length)) };
   }
   if (hash.startsWith("tournament/")) {
     const rest = hash.slice("tournament/".length);
     const [leagueIdRaw, tournamentIdRaw] = rest.split("/");
     return {
       view: "tournament",
-      id: decodeURIComponent(leagueIdRaw || ""),
-      tournamentId: tournamentIdRaw ? decodeURIComponent(tournamentIdRaw) : null,
+      id: safeDecode(leagueIdRaw || ""),
+      tournamentId: tournamentIdRaw ? safeDecode(tournamentIdRaw) : null,
     };
   }
   if (hash.startsWith("team/")) {
-    return { view: "team", id: decodeURIComponent(hash.slice("team/".length)) };
+    return { view: "team", id: safeDecode(hash.slice("team/".length)) };
   }
   if (hash === "season/2027" || hash.startsWith("season/2027/")) {
-    return { view: "season", slug: hash.split("/")[2] ? decodeURIComponent(hash.split("/")[2]) : null };
+    return { view: "season", slug: hash.split("/")[2] ? safeDecode(hash.split("/")[2]) : null };
   }
   return { view: "home" };
 }
@@ -3804,6 +3818,7 @@ async function renderTournamentPage(leagueId, tournamentId) {
   teamViewEl.classList.add("hidden");
   tournamentViewEl.classList.remove("hidden");
   tournamentMainEl.innerHTML = `<a class="back-link" href="#/">&larr; Back to schedule</a><p class="loading">Loading tournament…</p>`;
+  setPageTitle();
   window.scrollTo(0, 0);
   const league = allLeagues.find((l) => l.id === leagueId);
   const liquipediaSearchUrl = `https://liquipedia.net/leagueoflegends/Special:Search?search=${encodeURIComponent(league ? league.name : "")}`;
@@ -4006,6 +4021,7 @@ async function renderTeamPage(teamCode) {
   tournamentViewEl.classList.add("hidden");
   teamViewEl.classList.remove("hidden");
   teamMainEl.innerHTML = `<a class="back-link" href="#/">&larr; Back to schedule</a><p class="loading">Loading team…</p>`;
+  setPageTitle();
   window.scrollTo(0, 0);
 
   try {
@@ -4110,14 +4126,15 @@ function updateLocalClock() {
   const cornerTime = document.getElementById("top-clock-time");
   const cornerDate = document.getElementById("top-clock-date");
   if (cornerTime) {
-    cornerTime.textContent = now.toLocaleTimeString(undefined, {
+    cornerTime.textContent = now.toLocaleTimeString(TEXT_LOCALE, {
       hour: "numeric",
       minute: "2-digit",
+      hourCycle: HOUR_CYCLE,
       timeZone: tz || undefined,
     });
   }
   if (cornerDate) {
-    cornerDate.textContent = now.toLocaleDateString(undefined, {
+    cornerDate.textContent = now.toLocaleDateString(TEXT_LOCALE, {
       day: "numeric",
       month: "long",
       year: "numeric",
@@ -4131,10 +4148,20 @@ function startLocalClockTicker() {
   updateLocalClock();
   localClockTimer = setInterval(updateLocalClock, 1000);
 }
+function isUsableTimeZone(tz) {
+  if (tz === "auto") return true;
+  try {
+    new Intl.DateTimeFormat(TEXT_LOCALE, { timeZone: tz });
+    return true;
+  } catch {
+    return false;
+  }
+}
 function initTimezonePicker() {
   const el = document.getElementById("tz-select");
   if (!el) return;
   el.innerHTML = timeZoneOptionsHtml();
+  if (!isUsableTimeZone(getStoredTimeZone())) setStoredTimeZone("auto");
   el.value = getStoredTimeZone();
   el.addEventListener("change", () => {
     setStoredTimeZone(el.value);
