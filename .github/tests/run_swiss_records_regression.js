@@ -41,7 +41,7 @@ const J = (d) => ({ ok: true, status: 200, json: async () => d, text: async () =
   }));
   const rec = (code) => (rows.find((r) => r.code === code) || {}).record;
 
-  check("The Standings section no longer says standings aren't available", !/Standings aren't available/.test(out));
+  check("The Standings section shows a table, not a 'no standings' message", !/Standings aren't available|hasn't published standings/.test(out));
   check("One row per Swiss team (16)", rows.length === 16 && new Set(rows.map((r) => r.code)).size === 16);
   check("GEN and DK are 3-0 and share rank 1", rec("GEN") === "3-0" && rec("DK") === "3-0" && rows.filter((r) => r.rank === "1").length === 2);
   check("KC is 1-1 (beat AL, lost to LYON)", rec("KC") === "1-1");

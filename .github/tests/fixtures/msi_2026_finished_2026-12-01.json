@@ -1,0 +1,4853 @@
+{
+ "capturedFrom": "esports-api.lolesports.com, 2026-12-01T07:58:13Z, MSI league 98767991325878492, tournament msi_2026 115570934354631452 (finished). Raw responses, nothing edited. schedule is the first page only.",
+ "tournaments": {
+  "data": {
+   "leagues": [
+    {
+     "tournaments": [
+      {
+       "id": "115570934354631452",
+       "slug": "msi_2026",
+       "startDate": "2026-06-27",
+       "endDate": "2026-07-12"
+      },
+      {
+       "id": "113470835034591734",
+       "slug": "msi_2025",
+       "startDate": "2025-06-26",
+       "endDate": "2025-07-13"
+      },
+      {
+       "id": "112099354464733424",
+       "slug": "msi_2024",
+       "startDate": "2024-04-30",
+       "endDate": "2024-05-19"
+      },
+      {
+       "id": "110198981276611770",
+       "slug": "msi_2023",
+       "startDate": "2023-05-02",
+       "endDate": "2023-05-22"
+      },
+      {
+       "id": "107905284983470149",
+       "slug": "msi_2022",
+       "startDate": "2022-05-09",
+       "endDate": "2022-05-30"
+      },
+      {
+       "id": "105873410870441926",
+       "slug": "msi_2021",
+       "startDate": "2021-05-06",
+       "endDate": "2021-05-23"
+      },
+      {
+       "id": "109383739753133748",
+       "slug": "msi_2016",
+       "startDate": "2016-05-03",
+       "endDate": "2016-05-15"
+      },
+      {
+       "id": "109381717382073421",
+       "slug": "msi_2015",
+       "startDate": "2015-05-06",
+       "endDate": "2015-05-11"
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "standings": {
+  "data": {
+   "standings": [
+    {
+     "stages": [
+      {
+       "id": "115570934355090205",
+       "name": "Play-Ins",
+       "type": null,
+       "slug": "play_ins",
+       "sections": [
+        {
+         "name": "Play In Knockouts",
+         "matches": [
+          {
+           "id": "115570934355614497",
+           "state": "completed",
+           "previousMatchIds": [],
+           "flags": [
+            "hasVod"
+           ],
+           "teams": [
+            {
+             "id": "98767991853197861",
+             "slug": "t1",
+             "name": "T1",
+             "code": "T1",
+             "image": "http://static.lolesports.com/teams/1726801573959_539px-T1_2019_full_allmode.png",
+             "result": {
+              "outcome": "win",
+              "gameWins": 3
+             }
+            },
+            {
+             "id": "98926509885559666",
+             "slug": "team-liquid",
+             "name": "Team Liquid Alienware",
+             "code": "TLAW",
+             "image": "http://static.lolesports.com/teams/1769357207762_TLAlienware_Minimal_Bug-White.png",
+             "result": {
+              "outcome": "loss",
+              "gameWins": 0
+             }
+            }
+           ]
+          },
+          {
+           "id": "115570934355614503",
+           "state": "completed",
+           "previousMatchIds": [],
+           "flags": [
+            "hasVod"
+           ],
+           "teams": [
+            {
+             "id": "107700204561086446",
+             "slug": "deep-cross-gaming",
+             "name": "Relove Deep Cross Gaming",
+             "code": "DCG",
+             "image": "http://static.lolesports.com/teams/1785400397160_LCP_DCG_Full_W1.png",
+             "result": {
+              "outcome": "loss",
+              "gameWins": 0
+             }
+            },
+            {
+             "id": "111692118851466302",
+             "slug": "karmine-corp",
+             "name": "Karmine Corp",
+             "code": "KC",
+             "image": "http://static.lolesports.com/teams/1704714951336_KC.png",
+             "result": {
+              "outcome": "win",
+              "gameWins": 3
+             }
+            }
+           ]
+          },
+          {
+           "id": "115570934355614509",
+           "state": "completed",
+           "previousMatchIds": [],
+           "flags": [
+            "hasVod",
+            "isSpoiler"
+           ],
+           "teams": [
+            {
+             "id": "98767991853197861",
+             "slug": "t1",
+             "name": "T1",
+             "code": "T1",
+             "image": "http://static.lolesports.com/teams/1726801573959_539px-T1_2019_full_allmode.png",
+             "result": {
+              "outcome": "win",
+              "gameWins": 3
+             }
+            },
+            {
+             "id": "111692118851466302",
+             "slug": "karmine-corp",
+             "name": "Karmine Corp",
+             "code": "KC",
+             "image": "http://static.lolesports.com/teams/1704714951336_KC.png",
+             "result": {
+              "outcome": "loss",
+              "gameWins": 0
+             }
+            }
+           ]
+          },
+          {
+           "id": "115570934355614521",
+           "state": "completed",
+           "previousMatchIds": [],
+           "flags": [
+            "hasVod",
+            "isSpoiler"
+           ],
+           "teams": [
+            {
+             "id": "98926509885559666",
+             "slug": "team-liquid",
+             "name": "Team Liquid Alienware",
+             "code": "TLAW",
+             "image": "http://static.lolesports.com/teams/1769357207762_TLAlienware_Minimal_Bug-White.png",
+             "result": {
+              "outcome": "win",
+              "gameWins": 3
+             }
+            },
+            {
+             "id": "111692118851466302",
+             "slug": "karmine-corp",
+             "name": "Karmine Corp",
+             "code": "KC",
+             "image": "http://static.lolesports.com/teams/1704714951336_KC.png",
+             "result": {
+              "outcome": "loss",
+              "gameWins": 0
+             }
+            }
+           ]
+          },
+          {
+           "id": "115570969745329263",
+           "state": "completed",
+           "previousMatchIds": [],
+           "flags": [
+            "hasVod",
+            "isSpoiler"
+           ],
+           "teams": [
+            {
+             "id": "98767991853197861",
+             "slug": "t1",
+             "name": "T1",
+             "code": "T1",
+             "image": "http://static.lolesports.com/teams/1726801573959_539px-T1_2019_full_allmode.png",
+             "result": {
+              "outcome": "win",
+              "gameWins": 3
+             }
+            },
+            {
+             "id": "98926509885559666",
+             "slug": "team-liquid",
+             "name": "Team Liquid Alienware",
+             "code": "TLAW",
+             "image": "http://static.lolesports.com/teams/1769357207762_TLAlienware_Minimal_Bug-White.png",
+             "result": {
+              "outcome": "loss",
+              "gameWins": 0
+             }
+            }
+           ]
+          },
+          {
+           "id": "115846993721104369",
+           "state": "completed",
+           "previousMatchIds": [],
+           "flags": [
+            "hasVod",
+            "isSpoiler"
+           ],
+           "teams": [
+            {
+             "id": "98926509885559666",
+             "slug": "team-liquid",
+             "name": "Team Liquid Alienware",
+             "code": "TLAW",
+             "image": "http://static.lolesports.com/teams/1769357207762_TLAlienware_Minimal_Bug-White.png",
+             "result": {
+              "outcome": "win",
+              "gameWins": 3
+             }
+            },
+            {
+             "id": "107700204561086446",
+             "slug": "deep-cross-gaming",
+             "name": "Relove Deep Cross Gaming",
+             "code": "DCG",
+             "image": "http://static.lolesports.com/teams/1785400397160_LCP_DCG_Full_W1.png",
+             "result": {
+              "outcome": "loss",
+              "gameWins": 0
+             }
+            }
+           ]
+          }
+         ],
+         "rankings": []
+        }
+       ]
+      },
+      {
+       "id": "115570934355090206",
+       "name": "Knockouts",
+       "type": null,
+       "slug": "knockouts",
+       "sections": [
+        {
+         "name": "Knockouts",
+         "matches": [
+          {
+           "id": "115570934355614527",
+           "state": "completed",
+           "previousMatchIds": [],
+           "flags": [
+            "hasVod"
+           ],
+           "teams": [
+            {
+             "id": "98767991853197861",
+             "slug": "t1",
+             "name": "T1",
+             "code": "T1",
+             "image": "http://static.lolesports.com/teams/1726801573959_539px-T1_2019_full_allmode.png",
+             "result": {
+              "outcome": "loss",
+              "gameWins": 2
+             }
+            },
+            {
+             "id": "99566404853854212",
+             "slug": "bilibili-gaming",
+             "name": "BILIBILI GAMING",
+             "code": "BLG",
+             "image": "http://static.lolesports.com/teams/1682322954525_Bilibili_Gaming_logo_20211.png",
+             "result": {
+              "outcome": "win",
+              "gameWins": 3
+             }
+            }
+           ]
+          },
+          {
+           "id": "115570934355614533",
+           "state": "completed",
+           "previousMatchIds": [],
+           "flags": [
+            "hasVod"
+           ],
+           "teams": [
+            {
+             "id": "100205576309502431",
+             "slug": "furia",
+             "name": "FURIA",
+             "code": "FUR",
+             "image": "http://static.lolesports.com/teams/FURIA---black.png",
+             "result": {
+              "outcome": "loss",
+              "gameWins": 0
+             }
+            },
+            {
+             "id": "99566405941863385",
+             "slug": "lyon-gaming",
+             "name": "LYON",
+             "code": "LYON",
+             "image": "http://static.lolesports.com/teams/1743717443673_isotypelyon-03.png",
+             "result": {
+              "outcome": "win",
+              "gameWins": 3
+             }
+            }
+           ]
+          },
+          {
+           "id": "115570934355614539",
+           "state": "completed",
+           "previousMatchIds": [],
+           "flags": [
+            "hasVod"
+           ],
+           "teams": [
+            {
+             "id": "100205573496804586",
+             "slug": "hanwha-life-esports",
+             "name": "Hanwha Life Esports",
+             "code": "HLE",
+             "image": "http://static.lolesports.com/teams/1631819564399_hle-2021-worlds.png",
+             "result": {
+              "outcome": "win",
+              "gameWins": 3
+             }
+            },
+            {
+             "id": "113661839307879869",
+             "slug": "team-secret-whales",
+             "name": "Team Secret Whales",
+             "code": "TSW",
+             "image": "http://static.lolesports.com/teams/1774598000328_White_EyeText_600p.png",
+             "result": {
+              "outcome": "loss",
+              "gameWins": 0
+             }
+            }
+           ]
+          },
+          {
+           "id": "115570934355614545",
+           "state": "completed",
+           "previousMatchIds": [],
+           "flags": [
+            "hasVod"
+           ],
+           "teams": [
+            {
+             "id": "99566404854685458",
+             "slug": "top-esports",
+             "name": "TOP ESPORTS",
+             "code": "TES",
+             "image": "http://static.lolesports.com/teams/1592592064571_TopEsportsTES-01-FullonDark.png",
+             "result": {
+              "outcome": "loss",
+              "gameWins": 2
+             }
+            },
+            {
+             "id": "98767991926151025",
+             "slug": "g2-esports",
+             "name": "G2 Esports",
+             "code": "G2",
+             "image": "http://static.lolesports.com/teams/G2-FullonDark.png",
+             "result": {
+              "outcome": "win",
+              "gameWins": 3
+             }
+            }
+           ]
+          },
+          {
+           "id": "115570934355614551",
+           "state": "completed",
+           "previousMatchIds": [],
+           "flags": [
+            "hasVod",
+            "isSpoiler"
+           ],
+           "teams": [
+            {
+             "id": "99566404853854212",
+             "slug": "bilibili-gaming",
+             "name": "BILIBILI GAMING",
+             "code": "BLG",
+             "image": "http://static.lolesports.com/teams/1682322954525_Bilibili_Gaming_logo_20211.png",
+             "result": {
+              "outcome": "win",
+              "gameWins": 3
+             }
+            },
+            {
+             "id": "99566405941863385",
+             "slug": "lyon-gaming",
+             "name": "LYON",
+             "code": "LYON",
+             "image": "http://static.lolesports.com/teams/1743717443673_isotypelyon-03.png",
+             "result": {
+              "outcome": "loss",
+              "gameWins": 0
+             }
+            }
+           ]
+          },
+          {
+           "id": "115570934355614557",
+           "state": "completed",
+           "previousMatchIds": [],
+           "flags": [
+            "hasVod",
+            "isSpoiler"
+           ],
+           "teams": [
+            {
+             "id": "100205573496804586",
+             "slug": "hanwha-life-esports",
+             "name": "Hanwha Life Esports",
+             "code": "HLE",
+             "image": "http://static.lolesports.com/teams/1631819564399_hle-2021-worlds.png",
+             "result": {
+              "outcome": "win",
+              "gameWins": 3
+             }
+            },
+            {
+             "id": "98767991926151025",
+             "slug": "g2-esports",
+             "name": "G2 Esports",
+             "code": "G2",
+             "image": "http://static.lolesports.com/teams/G2-FullonDark.png",
+             "result": {
+              "outcome": "loss",
+              "gameWins": 0
+             }
+            }
+           ]
+          },
+          {
+           "id": "115570934355614563",
+           "state": "completed",
+           "previousMatchIds": [],
+           "flags": [
+            "hasVod",
+            "isSpoiler"
+           ],
+           "teams": [
+            {
+             "id": "98767991853197861",
+             "slug": "t1",
+             "name": "T1",
+             "code": "T1",
+             "image": "http://static.lolesports.com/teams/1726801573959_539px-T1_2019_full_allmode.png",
+             "result": {
+              "outcome": "win",
+              "gameWins": 3
+             }
+            },
+            {
+             "id": "100205576309502431",
+             "slug": "furia",
+             "name": "FURIA",
+             "code": "FUR",
+             "image": "http://static.lolesports.com/teams/FURIA---black.png",
+             "result": {
+              "outcome": "loss",
+              "gameWins": 0
+             }
+            }
+           ]
+          },
+          {
+           "id": "115570934355614569",
+           "state": "completed",
+           "previousMatchIds": [],
+           "flags": [
+            "hasVod",
+            "isSpoiler"
+           ],
+           "teams": [
+            {
+             "id": "113661839307879869",
+             "slug": "team-secret-whales",
+             "name": "Team Secret Whales",
+             "code": "TSW",
+             "image": "http://static.lolesports.com/teams/1774598000328_White_EyeText_600p.png",
+             "result": {
+              "outcome": "win",
+              "gameWins": 3
+             }
+            },
+            {
+             "id": "99566404854685458",
+             "slug": "top-esports",
+             "name": "TOP ESPORTS",
+             "code": "TES",
+             "image": "http://static.lolesports.com/teams/1592592064571_TopEsportsTES-01-FullonDark.png",
+             "result": {
+              "outcome": "loss",
+              "gameWins": 1
+             }
+            }
+           ]
+          },
+          {
+           "id": "115570934355614575",
+           "state": "completed",
+           "previousMatchIds": [],
+           "flags": [
+            "hasVod",
+            "isSpoiler"
+           ],
+           "teams": [
+            {
+             "id": "99566404853854212",
+             "slug": "bilibili-gaming",
+             "name": "BILIBILI GAMING",
+             "code": "BLG",
+             "image": "http://static.lolesports.com/teams/1682322954525_Bilibili_Gaming_logo_20211.png",
+             "result": {
+              "outcome": "win",
+              "gameWins": 3
+             }
+            },
+            {
+             "id": "100205573496804586",
+             "slug": "hanwha-life-esports",
+             "name": "Hanwha Life Esports",
+             "code": "HLE",
+             "image": "http://static.lolesports.com/teams/1631819564399_hle-2021-worlds.png",
+             "result": {
+              "outcome": "loss",
+              "gameWins": 1
+             }
+            }
+           ]
+          },
+          {
+           "id": "115570934355614581",
+           "state": "completed",
+           "previousMatchIds": [],
+           "flags": [
+            "hasVod",
+            "isSpoiler"
+           ],
+           "teams": [
+            {
+             "id": "98767991926151025",
+             "slug": "g2-esports",
+             "name": "G2 Esports",
+             "code": "G2",
+             "image": "http://static.lolesports.com/teams/G2-FullonDark.png",
+             "result": {
+              "outcome": "win",
+              "gameWins": 3
+             }
+            },
+            {
+             "id": "98767991853197861",
+             "slug": "t1",
+             "name": "T1",
+             "code": "T1",
+             "image": "http://static.lolesports.com/teams/1726801573959_539px-T1_2019_full_allmode.png",
+             "result": {
+              "outcome": "loss",
+              "gameWins": 1
+             }
+            }
+           ]
+          },
+          {
+           "id": "115570934355614587",
+           "state": "completed",
+           "previousMatchIds": [],
+           "flags": [
+            "hasVod",
+            "isSpoiler"
+           ],
+           "teams": [
+            {
+             "id": "99566405941863385",
+             "slug": "lyon-gaming",
+             "name": "LYON",
+             "code": "LYON",
+             "image": "http://static.lolesports.com/teams/1743717443673_isotypelyon-03.png",
+             "result": {
+              "outcome": "win",
+              "gameWins": 3
+             }
+            },
+            {
+             "id": "113661839307879869",
+             "slug": "team-secret-whales",
+             "name": "Team Secret Whales",
+             "code": "TSW",
+             "image": "http://static.lolesports.com/teams/1774598000328_White_EyeText_600p.png",
+             "result": {
+              "outcome": "loss",
+              "gameWins": 0
+             }
+            }
+           ]
+          },
+          {
+           "id": "115570934355614593",
+           "state": "completed",
+           "previousMatchIds": [],
+           "flags": [
+            "hasVod",
+            "isSpoiler"
+           ],
+           "teams": [
+            {
+             "id": "98767991926151025",
+             "slug": "g2-esports",
+             "name": "G2 Esports",
+             "code": "G2",
+             "image": "http://static.lolesports.com/teams/G2-FullonDark.png",
+             "result": {
+              "outcome": "loss",
+              "gameWins": 0
+             }
+            },
+            {
+             "id": "99566405941863385",
+             "slug": "lyon-gaming",
+             "name": "LYON",
+             "code": "LYON",
+             "image": "http://static.lolesports.com/teams/1743717443673_isotypelyon-03.png",
+             "result": {
+              "outcome": "win",
+              "gameWins": 3
+             }
+            }
+           ]
+          },
+          {
+           "id": "115570934355614599",
+           "state": "completed",
+           "previousMatchIds": [],
+           "flags": [
+            "hasVod",
+            "isSpoiler"
+           ],
+           "teams": [
+            {
+             "id": "99566405941863385",
+             "slug": "lyon-gaming",
+             "name": "LYON",
+             "code": "LYON",
+             "image": "http://static.lolesports.com/teams/1743717443673_isotypelyon-03.png",
+             "result": {
+              "outcome": "loss",
+              "gameWins": 2
+             }
+            },
+            {
+             "id": "100205573496804586",
+             "slug": "hanwha-life-esports",
+             "name": "Hanwha Life Esports",
+             "code": "HLE",
+             "image": "http://static.lolesports.com/teams/1631819564399_hle-2021-worlds.png",
+             "result": {
+              "outcome": "win",
+              "gameWins": 3
+             }
+            }
+           ]
+          },
+          {
+           "id": "115570934355614605",
+           "state": "completed",
+           "previousMatchIds": [],
+           "flags": [
+            "hasVod",
+            "isSpoiler"
+           ],
+           "teams": [
+            {
+             "id": "99566404853854212",
+             "slug": "bilibili-gaming",
+             "name": "BILIBILI GAMING",
+             "code": "BLG",
+             "image": "http://static.lolesports.com/teams/1682322954525_Bilibili_Gaming_logo_20211.png",
+             "result": {
+              "outcome": "loss",
+              "gameWins": 2
+             }
+            },
+            {
+             "id": "100205573496804586",
+             "slug": "hanwha-life-esports",
+             "name": "Hanwha Life Esports",
+             "code": "HLE",
+             "image": "http://static.lolesports.com/teams/1631819564399_hle-2021-worlds.png",
+             "result": {
+              "outcome": "win",
+              "gameWins": 3
+             }
+            }
+           ]
+          }
+         ],
+         "rankings": []
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "standingsV3": {
+  "data": {
+   "standings": [
+    {
+     "id": "115570934354631452",
+     "name": "2026",
+     "slug": "msi_2026",
+     "scores": [],
+     "split": {
+      "id": "115548016979679446"
+     },
+     "season": {
+      "id": "115547545029543948",
+      "name": "lolesports_2026",
+      "slug": "lolesports_2026",
+      "status": "active",
+      "startTime": "2026-01-01T08:00:00Z",
+      "endTime": "2026-12-31T22:59:00Z",
+      "splits": [
+       {
+        "id": "115547545030002701",
+        "name": "Split 1",
+        "slug": "split_1",
+        "startTime": "2026-01-11T23:00:00Z",
+        "endTime": "2026-03-09T09:00:00Z"
+       },
+       {
+        "id": "115548016979679444",
+        "name": "First Stand",
+        "slug": "first_stand",
+        "startTime": "2026-03-15T23:00:00Z",
+        "endTime": "2026-03-23T05:00:00Z"
+       },
+       {
+        "id": "115548016979679445",
+        "name": "Split 2",
+        "slug": "split_2",
+        "startTime": "2026-03-29T22:00:00Z",
+        "endTime": "2026-06-15T22:00:00Z"
+       },
+       {
+        "id": "115548016979679446",
+        "name": "MSI",
+        "slug": "msi",
+        "startTime": "2026-06-27T22:00:00Z",
+        "endTime": "2026-07-12T21:59:00Z"
+       },
+       {
+        "id": "115548016979679447",
+        "name": "Split 3",
+        "slug": "split_3",
+        "startTime": "2026-07-19T22:00:00Z",
+        "endTime": "2026-10-05T22:00:00Z"
+       },
+       {
+        "id": "115548016979679448",
+        "name": "Worlds",
+        "slug": "worlds",
+        "startTime": "2026-10-14T22:00:00Z",
+        "endTime": "2026-11-13T23:00:00Z"
+       }
+      ]
+     },
+     "stages": [
+      {
+       "id": "115570934355090205",
+       "name": "Play-Ins",
+       "slug": "play_ins",
+       "sections": [
+        {
+         "id": "115570934355352351",
+         "name": "Play In Knockouts",
+         "type": "bracket",
+         "columns": [
+          {
+           "cells": [
+            {
+             "name": "Round 1",
+             "slug": "round_1",
+             "matches": [
+              {
+               "id": "115570934355614497",
+               "structuralId": "match_52fcf9bc43",
+               "state": "completed",
+               "teams": [
+                {
+                 "id": "98767991853197861",
+                 "slug": "t1",
+                 "name": "T1",
+                 "code": "T1",
+                 "image": "http://static.lolesports.com/teams/1726801573959_539px-T1_2019_full_allmode.png",
+                 "result": {
+                  "outcome": "win",
+                  "gameWins": 3
+                 },
+                 "origin": {
+                  "structuralId": "decisionPoint_2340ec5672",
+                  "type": "decisionPoint",
+                  "slot": 1
+                 }
+                },
+                {
+                 "id": "98926509885559666",
+                 "slug": "team-liquid",
+                 "name": "Team Liquid Alienware",
+                 "code": "TLAW",
+                 "image": "http://static.lolesports.com/teams/1769357207762_TLAlienware_Minimal_Bug-White.png",
+                 "result": {
+                  "outcome": "loss",
+                  "gameWins": 0
+                 },
+                 "origin": {
+                  "structuralId": "decisionPoint_2340ec5672",
+                  "type": "decisionPoint",
+                  "slot": 2
+                 }
+                }
+               ]
+              },
+              {
+               "id": "115570934355614503",
+               "structuralId": "match_f7eb533656",
+               "state": "completed",
+               "teams": [
+                {
+                 "id": "107700204561086446",
+                 "slug": "deep-cross-gaming",
+                 "name": "Relove Deep Cross Gaming",
+                 "code": "DCG",
+                 "image": "http://static.lolesports.com/teams/1785400397160_LCP_DCG_Full_W1.png",
+                 "result": {
+                  "outcome": "loss",
+                  "gameWins": 0
+                 },
+                 "origin": {
+                  "structuralId": "decisionPoint_2340ec5672",
+                  "type": "decisionPoint",
+                  "slot": 4
+                 }
+                },
+                {
+                 "id": "111692118851466302",
+                 "slug": "karmine-corp",
+                 "name": "Karmine Corp",
+                 "code": "KC",
+                 "image": "http://static.lolesports.com/teams/1704714951336_KC.png",
+                 "result": {
+                  "outcome": "win",
+                  "gameWins": 3
+                 },
+                 "origin": {
+                  "structuralId": "decisionPoint_2340ec5672",
+                  "type": "decisionPoint",
+                  "slot": 3
+                 }
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "cells": [
+            {
+             "name": "Upper Bracket - Finals",
+             "slug": "upper_bracket_finals",
+             "matches": [
+              {
+               "id": "115570934355614509",
+               "structuralId": "match_fd337f439a",
+               "state": "completed",
+               "teams": [
+                {
+                 "id": "98767991853197861",
+                 "slug": "t1",
+                 "name": "T1",
+                 "code": "T1",
+                 "image": "http://static.lolesports.com/teams/1726801573959_539px-T1_2019_full_allmode.png",
+                 "result": {
+                  "outcome": "win",
+                  "gameWins": 3
+                 },
+                 "origin": {
+                  "structuralId": "match_52fcf9bc43",
+                  "type": "match",
+                  "slot": 1
+                 }
+                },
+                {
+                 "id": "111692118851466302",
+                 "slug": "karmine-corp",
+                 "name": "Karmine Corp",
+                 "code": "KC",
+                 "image": "http://static.lolesports.com/teams/1704714951336_KC.png",
+                 "result": {
+                  "outcome": "loss",
+                  "gameWins": 0
+                 },
+                 "origin": {
+                  "structuralId": "match_f7eb533656",
+                  "type": "match",
+                  "slot": 1
+                 }
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "name": "Lower Bracket - Semifinals",
+             "slug": "lower_bracket_semifinals",
+             "matches": [
+              {
+               "id": "115846993721104369",
+               "structuralId": "match_9ee5ee3286",
+               "state": "completed",
+               "teams": [
+                {
+                 "id": "98926509885559666",
+                 "slug": "team-liquid",
+                 "name": "Team Liquid Alienware",
+                 "code": "TLAW",
+                 "image": "http://static.lolesports.com/teams/1769357207762_TLAlienware_Minimal_Bug-White.png",
+                 "result": {
+                  "outcome": "win",
+                  "gameWins": 3
+                 },
+                 "origin": {
+                  "structuralId": "match_52fcf9bc43",
+                  "type": "match",
+                  "slot": 2
+                 }
+                },
+                {
+                 "id": "107700204561086446",
+                 "slug": "deep-cross-gaming",
+                 "name": "Relove Deep Cross Gaming",
+                 "code": "DCG",
+                 "image": "http://static.lolesports.com/teams/1785400397160_LCP_DCG_Full_W1.png",
+                 "result": {
+                  "outcome": "loss",
+                  "gameWins": 0
+                 },
+                 "origin": {
+                  "structuralId": "match_f7eb533656",
+                  "type": "match",
+                  "slot": 2
+                 }
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "cells": [
+            {
+             "name": "Lower Bracket - Finals",
+             "slug": "lower_bracket_finals",
+             "matches": [
+              {
+               "id": "115570934355614521",
+               "structuralId": "match_6dbfc741bf",
+               "state": "completed",
+               "teams": [
+                {
+                 "id": "98926509885559666",
+                 "slug": "team-liquid",
+                 "name": "Team Liquid Alienware",
+                 "code": "TLAW",
+                 "image": "http://static.lolesports.com/teams/1769357207762_TLAlienware_Minimal_Bug-White.png",
+                 "result": {
+                  "outcome": "win",
+                  "gameWins": 3
+                 },
+                 "origin": {
+                  "structuralId": "match_9ee5ee3286",
+                  "type": "match",
+                  "slot": 1
+                 }
+                },
+                {
+                 "id": "111692118851466302",
+                 "slug": "karmine-corp",
+                 "name": "Karmine Corp",
+                 "code": "KC",
+                 "image": "http://static.lolesports.com/teams/1704714951336_KC.png",
+                 "result": {
+                  "outcome": "loss",
+                  "gameWins": 0
+                 },
+                 "origin": {
+                  "structuralId": "match_fd337f439a",
+                  "type": "match",
+                  "slot": 2
+                 }
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "cells": [
+            {
+             "name": "Finals",
+             "slug": "finals",
+             "matches": [
+              {
+               "id": "115570969745329263",
+               "structuralId": "match_e62c13604e",
+               "state": "completed",
+               "teams": [
+                {
+                 "id": "98767991853197861",
+                 "slug": "t1",
+                 "name": "T1",
+                 "code": "T1",
+                 "image": "http://static.lolesports.com/teams/1726801573959_539px-T1_2019_full_allmode.png",
+                 "result": {
+                  "outcome": "win",
+                  "gameWins": 3
+                 },
+                 "origin": {
+                  "structuralId": "match_fd337f439a",
+                  "type": "match",
+                  "slot": 1
+                 }
+                },
+                {
+                 "id": "98926509885559666",
+                 "slug": "team-liquid",
+                 "name": "Team Liquid Alienware",
+                 "code": "TLAW",
+                 "image": "http://static.lolesports.com/teams/1769357207762_TLAlienware_Minimal_Bug-White.png",
+                 "result": {
+                  "outcome": "loss",
+                  "gameWins": 0
+                 },
+                 "origin": {
+                  "structuralId": "match_6dbfc741bf",
+                  "type": "match",
+                  "slot": 1
+                 }
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "rankings": []
+        }
+       ]
+      },
+      {
+       "id": "115570934355090206",
+       "name": "Knockouts",
+       "slug": "knockouts",
+       "sections": [
+        {
+         "id": "115570934355352352",
+         "name": "Knockouts",
+         "type": "bracket",
+         "columns": [
+          {
+           "cells": [
+            {
+             "name": "Upper Bracket - Round 1",
+             "slug": "upper_bracket_round_1",
+             "matches": [
+              {
+               "id": "115570934355614527",
+               "structuralId": "match_26efc95bc4",
+               "state": "completed",
+               "teams": [
+                {
+                 "id": "98767991853197861",
+                 "slug": "t1",
+                 "name": "T1",
+                 "code": "T1",
+                 "image": "http://static.lolesports.com/teams/1726801573959_539px-T1_2019_full_allmode.png",
+                 "result": {
+                  "outcome": "loss",
+                  "gameWins": 2
+                 },
+                 "origin": {
+                  "structuralId": "decisionPoint_107f70fbee",
+                  "type": "decisionPoint",
+                  "slot": 2
+                 }
+                },
+                {
+                 "id": "99566404853854212",
+                 "slug": "bilibili-gaming",
+                 "name": "BILIBILI GAMING",
+                 "code": "BLG",
+                 "image": "http://static.lolesports.com/teams/1682322954525_Bilibili_Gaming_logo_20211.png",
+                 "result": {
+                  "outcome": "win",
+                  "gameWins": 3
+                 },
+                 "origin": {
+                  "structuralId": "decisionPoint_107f70fbee",
+                  "type": "decisionPoint",
+                  "slot": 1
+                 }
+                }
+               ]
+              },
+              {
+               "id": "115570934355614533",
+               "structuralId": "match_65908f8a32",
+               "state": "completed",
+               "teams": [
+                {
+                 "id": "100205576309502431",
+                 "slug": "furia",
+                 "name": "FURIA",
+                 "code": "FUR",
+                 "image": "http://static.lolesports.com/teams/FURIA---black.png",
+                 "result": {
+                  "outcome": "loss",
+                  "gameWins": 0
+                 },
+                 "origin": {
+                  "structuralId": "decisionPoint_107f70fbee",
+                  "type": "decisionPoint",
+                  "slot": 4
+                 }
+                },
+                {
+                 "id": "99566405941863385",
+                 "slug": "lyon-gaming",
+                 "name": "LYON",
+                 "code": "LYON",
+                 "image": "http://static.lolesports.com/teams/1743717443673_isotypelyon-03.png",
+                 "result": {
+                  "outcome": "win",
+                  "gameWins": 3
+                 },
+                 "origin": {
+                  "structuralId": "decisionPoint_107f70fbee",
+                  "type": "decisionPoint",
+                  "slot": 3
+                 }
+                }
+               ]
+              },
+              {
+               "id": "115570934355614539",
+               "structuralId": "match_ee8e2ef0fa",
+               "state": "completed",
+               "teams": [
+                {
+                 "id": "100205573496804586",
+                 "slug": "hanwha-life-esports",
+                 "name": "Hanwha Life Esports",
+                 "code": "HLE",
+                 "image": "http://static.lolesports.com/teams/1631819564399_hle-2021-worlds.png",
+                 "result": {
+                  "outcome": "win",
+                  "gameWins": 3
+                 },
+                 "origin": {
+                  "structuralId": "decisionPoint_107f70fbee",
+                  "type": "decisionPoint",
+                  "slot": 5
+                 }
+                },
+                {
+                 "id": "113661839307879869",
+                 "slug": "team-secret-whales",
+                 "name": "Team Secret Whales",
+                 "code": "TSW",
+                 "image": "http://static.lolesports.com/teams/1774598000328_White_EyeText_600p.png",
+                 "result": {
+                  "outcome": "loss",
+                  "gameWins": 0
+                 },
+                 "origin": {
+                  "structuralId": "decisionPoint_107f70fbee",
+                  "type": "decisionPoint",
+                  "slot": 6
+                 }
+                }
+               ]
+              },
+              {
+               "id": "115570934355614545",
+               "structuralId": "match_0af30fb740",
+               "state": "completed",
+               "teams": [
+                {
+                 "id": "99566404854685458",
+                 "slug": "top-esports",
+                 "name": "TOP ESPORTS",
+                 "code": "TES",
+                 "image": "http://static.lolesports.com/teams/1592592064571_TopEsportsTES-01-FullonDark.png",
+                 "result": {
+                  "outcome": "loss",
+                  "gameWins": 2
+                 },
+                 "origin": {
+                  "structuralId": "decisionPoint_107f70fbee",
+                  "type": "decisionPoint",
+                  "slot": 8
+                 }
+                },
+                {
+                 "id": "98767991926151025",
+                 "slug": "g2-esports",
+                 "name": "G2 Esports",
+                 "code": "G2",
+                 "image": "http://static.lolesports.com/teams/G2-FullonDark.png",
+                 "result": {
+                  "outcome": "win",
+                  "gameWins": 3
+                 },
+                 "origin": {
+                  "structuralId": "decisionPoint_107f70fbee",
+                  "type": "decisionPoint",
+                  "slot": 7
+                 }
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "cells": [
+            {
+             "name": "Upper Bracket - Round 2",
+             "slug": "upper_bracket_round_2",
+             "matches": [
+              {
+               "id": "115570934355614551",
+               "structuralId": "match_f2b32231c3",
+               "state": "completed",
+               "teams": [
+                {
+                 "id": "99566404853854212",
+                 "slug": "bilibili-gaming",
+                 "name": "BILIBILI GAMING",
+                 "code": "BLG",
+                 "image": "http://static.lolesports.com/teams/1682322954525_Bilibili_Gaming_logo_20211.png",
+                 "result": {
+                  "outcome": "win",
+                  "gameWins": 3
+                 },
+                 "origin": {
+                  "structuralId": "match_26efc95bc4",
+                  "type": "match",
+                  "slot": 1
+                 }
+                },
+                {
+                 "id": "99566405941863385",
+                 "slug": "lyon-gaming",
+                 "name": "LYON",
+                 "code": "LYON",
+                 "image": "http://static.lolesports.com/teams/1743717443673_isotypelyon-03.png",
+                 "result": {
+                  "outcome": "loss",
+                  "gameWins": 0
+                 },
+                 "origin": {
+                  "structuralId": "match_65908f8a32",
+                  "type": "match",
+                  "slot": 1
+                 }
+                }
+               ]
+              },
+              {
+               "id": "115570934355614557",
+               "structuralId": "match_09df829830",
+               "state": "completed",
+               "teams": [
+                {
+                 "id": "100205573496804586",
+                 "slug": "hanwha-life-esports",
+                 "name": "Hanwha Life Esports",
+                 "code": "HLE",
+                 "image": "http://static.lolesports.com/teams/1631819564399_hle-2021-worlds.png",
+                 "result": {
+                  "outcome": "win",
+                  "gameWins": 3
+                 },
+                 "origin": {
+                  "structuralId": "match_ee8e2ef0fa",
+                  "type": "match",
+                  "slot": 1
+                 }
+                },
+                {
+                 "id": "98767991926151025",
+                 "slug": "g2-esports",
+                 "name": "G2 Esports",
+                 "code": "G2",
+                 "image": "http://static.lolesports.com/teams/G2-FullonDark.png",
+                 "result": {
+                  "outcome": "loss",
+                  "gameWins": 0
+                 },
+                 "origin": {
+                  "structuralId": "match_0af30fb740",
+                  "type": "match",
+                  "slot": 1
+                 }
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "name": "Lower Bracket - Round 1",
+             "slug": "lower_bracket_round_1",
+             "matches": [
+              {
+               "id": "115570934355614563",
+               "structuralId": "match_9b06b0737a",
+               "state": "completed",
+               "teams": [
+                {
+                 "id": "98767991853197861",
+                 "slug": "t1",
+                 "name": "T1",
+                 "code": "T1",
+                 "image": "http://static.lolesports.com/teams/1726801573959_539px-T1_2019_full_allmode.png",
+                 "result": {
+                  "outcome": "win",
+                  "gameWins": 3
+                 },
+                 "origin": {
+                  "structuralId": "match_26efc95bc4",
+                  "type": "match",
+                  "slot": 2
+                 }
+                },
+                {
+                 "id": "100205576309502431",
+                 "slug": "furia",
+                 "name": "FURIA",
+                 "code": "FUR",
+                 "image": "http://static.lolesports.com/teams/FURIA---black.png",
+                 "result": {
+                  "outcome": "loss",
+                  "gameWins": 0
+                 },
+                 "origin": {
+                  "structuralId": "match_65908f8a32",
+                  "type": "match",
+                  "slot": 2
+                 }
+                }
+               ]
+              },
+              {
+               "id": "115570934355614569",
+               "structuralId": "match_6a7f208ba7",
+               "state": "completed",
+               "teams": [
+                {
+                 "id": "113661839307879869",
+                 "slug": "team-secret-whales",
+                 "name": "Team Secret Whales",
+                 "code": "TSW",
+                 "image": "http://static.lolesports.com/teams/1774598000328_White_EyeText_600p.png",
+                 "result": {
+                  "outcome": "win",
+                  "gameWins": 3
+                 },
+                 "origin": {
+                  "structuralId": "match_ee8e2ef0fa",
+                  "type": "match",
+                  "slot": 2
+                 }
+                },
+                {
+                 "id": "99566404854685458",
+                 "slug": "top-esports",
+                 "name": "TOP ESPORTS",
+                 "code": "TES",
+                 "image": "http://static.lolesports.com/teams/1592592064571_TopEsportsTES-01-FullonDark.png",
+                 "result": {
+                  "outcome": "loss",
+                  "gameWins": 1
+                 },
+                 "origin": {
+                  "structuralId": "match_0af30fb740",
+                  "type": "match",
+                  "slot": 2
+                 }
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "cells": [
+            {
+             "name": "Upper Bracket - Round 3",
+             "slug": "upper_bracket_round_3",
+             "matches": [
+              {
+               "id": "115570934355614575",
+               "structuralId": "match_43637b98a1",
+               "state": "completed",
+               "teams": [
+                {
+                 "id": "99566404853854212",
+                 "slug": "bilibili-gaming",
+                 "name": "BILIBILI GAMING",
+                 "code": "BLG",
+                 "image": "http://static.lolesports.com/teams/1682322954525_Bilibili_Gaming_logo_20211.png",
+                 "result": {
+                  "outcome": "win",
+                  "gameWins": 3
+                 },
+                 "origin": {
+                  "structuralId": "match_f2b32231c3",
+                  "type": "match",
+                  "slot": 1
+                 }
+                },
+                {
+                 "id": "100205573496804586",
+                 "slug": "hanwha-life-esports",
+                 "name": "Hanwha Life Esports",
+                 "code": "HLE",
+                 "image": "http://static.lolesports.com/teams/1631819564399_hle-2021-worlds.png",
+                 "result": {
+                  "outcome": "loss",
+                  "gameWins": 1
+                 },
+                 "origin": {
+                  "structuralId": "match_09df829830",
+                  "type": "match",
+                  "slot": 1
+                 }
+                }
+               ]
+              }
+             ]
+            },
+            {
+             "name": "Lower Bracket - Round 2",
+             "slug": "lower_bracket_round_2",
+             "matches": [
+              {
+               "id": "115570934355614581",
+               "structuralId": "match_c7a5f1ed66",
+               "state": "completed",
+               "teams": [
+                {
+                 "id": "98767991926151025",
+                 "slug": "g2-esports",
+                 "name": "G2 Esports",
+                 "code": "G2",
+                 "image": "http://static.lolesports.com/teams/G2-FullonDark.png",
+                 "result": {
+                  "outcome": "win",
+                  "gameWins": 3
+                 },
+                 "origin": {
+                  "structuralId": "match_09df829830",
+                  "type": "match",
+                  "slot": 2
+                 }
+                },
+                {
+                 "id": "98767991853197861",
+                 "slug": "t1",
+                 "name": "T1",
+                 "code": "T1",
+                 "image": "http://static.lolesports.com/teams/1726801573959_539px-T1_2019_full_allmode.png",
+                 "result": {
+                  "outcome": "loss",
+                  "gameWins": 1
+                 },
+                 "origin": {
+                  "structuralId": "match_9b06b0737a",
+                  "type": "match",
+                  "slot": 1
+                 }
+                }
+               ]
+              },
+              {
+               "id": "115570934355614587",
+               "structuralId": "match_694f42f335",
+               "state": "completed",
+               "teams": [
+                {
+                 "id": "99566405941863385",
+                 "slug": "lyon-gaming",
+                 "name": "LYON",
+                 "code": "LYON",
+                 "image": "http://static.lolesports.com/teams/1743717443673_isotypelyon-03.png",
+                 "result": {
+                  "outcome": "win",
+                  "gameWins": 3
+                 },
+                 "origin": {
+                  "structuralId": "match_f2b32231c3",
+                  "type": "match",
+                  "slot": 2
+                 }
+                },
+                {
+                 "id": "113661839307879869",
+                 "slug": "team-secret-whales",
+                 "name": "Team Secret Whales",
+                 "code": "TSW",
+                 "image": "http://static.lolesports.com/teams/1774598000328_White_EyeText_600p.png",
+                 "result": {
+                  "outcome": "loss",
+                  "gameWins": 0
+                 },
+                 "origin": {
+                  "structuralId": "match_6a7f208ba7",
+                  "type": "match",
+                  "slot": 1
+                 }
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "cells": [
+            {
+             "name": "Lower Bracket - Round 3",
+             "slug": "lower_bracket_round_3",
+             "matches": [
+              {
+               "id": "115570934355614593",
+               "structuralId": "match_089f5db4bc",
+               "state": "completed",
+               "teams": [
+                {
+                 "id": "98767991926151025",
+                 "slug": "g2-esports",
+                 "name": "G2 Esports",
+                 "code": "G2",
+                 "image": "http://static.lolesports.com/teams/G2-FullonDark.png",
+                 "result": {
+                  "outcome": "loss",
+                  "gameWins": 0
+                 },
+                 "origin": {
+                  "structuralId": "match_c7a5f1ed66",
+                  "type": "match",
+                  "slot": 1
+                 }
+                },
+                {
+                 "id": "99566405941863385",
+                 "slug": "lyon-gaming",
+                 "name": "LYON",
+                 "code": "LYON",
+                 "image": "http://static.lolesports.com/teams/1743717443673_isotypelyon-03.png",
+                 "result": {
+                  "outcome": "win",
+                  "gameWins": 3
+                 },
+                 "origin": {
+                  "structuralId": "match_694f42f335",
+                  "type": "match",
+                  "slot": 1
+                 }
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "cells": [
+            {
+             "name": "Lower Bracket - Round 4",
+             "slug": "lower_bracket_round_4",
+             "matches": [
+              {
+               "id": "115570934355614599",
+               "structuralId": "match_e3b58f0ba0",
+               "state": "completed",
+               "teams": [
+                {
+                 "id": "99566405941863385",
+                 "slug": "lyon-gaming",
+                 "name": "LYON",
+                 "code": "LYON",
+                 "image": "http://static.lolesports.com/teams/1743717443673_isotypelyon-03.png",
+                 "result": {
+                  "outcome": "loss",
+                  "gameWins": 2
+                 },
+                 "origin": {
+                  "structuralId": "match_089f5db4bc",
+                  "type": "match",
+                  "slot": 1
+                 }
+                },
+                {
+                 "id": "100205573496804586",
+                 "slug": "hanwha-life-esports",
+                 "name": "Hanwha Life Esports",
+                 "code": "HLE",
+                 "image": "http://static.lolesports.com/teams/1631819564399_hle-2021-worlds.png",
+                 "result": {
+                  "outcome": "win",
+                  "gameWins": 3
+                 },
+                 "origin": {
+                  "structuralId": "match_43637b98a1",
+                  "type": "match",
+                  "slot": 2
+                 }
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "cells": [
+            {
+             "name": "Finals",
+             "slug": "finals",
+             "matches": [
+              {
+               "id": "115570934355614605",
+               "structuralId": "match_444dcf5960",
+               "state": "completed",
+               "teams": [
+                {
+                 "id": "99566404853854212",
+                 "slug": "bilibili-gaming",
+                 "name": "BILIBILI GAMING",
+                 "code": "BLG",
+                 "image": "http://static.lolesports.com/teams/1682322954525_Bilibili_Gaming_logo_20211.png",
+                 "result": {
+                  "outcome": "loss",
+                  "gameWins": 2
+                 },
+                 "origin": {
+                  "structuralId": "match_43637b98a1",
+                  "type": "match",
+                  "slot": 1
+                 }
+                },
+                {
+                 "id": "100205573496804586",
+                 "slug": "hanwha-life-esports",
+                 "name": "Hanwha Life Esports",
+                 "code": "HLE",
+                 "image": "http://static.lolesports.com/teams/1631819564399_hle-2021-worlds.png",
+                 "result": {
+                  "outcome": "win",
+                  "gameWins": 3
+                 },
+                 "origin": {
+                  "structuralId": "match_e3b58f0ba0",
+                  "type": "match",
+                  "slot": 1
+                 }
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "rankings": []
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "schedule": {
+  "data": {
+   "schedule": {
+    "pages": {
+     "older": null,
+     "newer": null
+    },
+    "events": [
+     {
+      "startTime": "2024-05-01T08:00:00Z",
+      "state": "completed",
+      "type": "match",
+      "blockName": "Play-Ins",
+      "league": {
+       "name": "MSI",
+       "slug": "msi"
+      },
+      "match": {
+       "id": "112274687401036074",
+       "flags": [
+        "hasVod",
+        "hasRecap"
+       ],
+       "teams": [
+        {
+         "name": "PSG Talon",
+         "code": "PSG",
+         "image": "http://static.lolesports.com/teams/1752559016251_PSG_TALON_COLOR.png",
+         "result": {
+          "outcome": "loss",
+          "gameWins": 1
+         },
+         "record": {
+          "wins": 2,
+          "losses": 1
+         }
+        },
+        {
+         "name": "FlyQuest",
+         "code": "FLY",
+         "image": "http://static.lolesports.com/teams/flyquest-new-on-dark.png",
+         "result": {
+          "outcome": "win",
+          "gameWins": 2
+         },
+         "record": {
+          "wins": 1,
+          "losses": 2
+         }
+        }
+       ],
+       "strategy": {
+        "type": "bestOf",
+        "count": 3
+       }
+      }
+     },
+     {
+      "startTime": "2024-05-01T11:00:00Z",
+      "state": "completed",
+      "type": "match",
+      "blockName": "Play-Ins",
+      "league": {
+       "name": "MSI",
+       "slug": "msi"
+      },
+      "match": {
+       "id": "112274687401036078",
+       "flags": [
+        "hasVod",
+        "hasRecap"
+       ],
+       "teams": [
+        {
+         "name": "Estral Esports",
+         "code": "EST",
+         "image": "http://static.lolesports.com/teams/1774200288247_estral_c.png",
+         "result": {
+          "outcome": "loss",
+          "gameWins": 0
+         },
+         "record": {
+          "wins": 0,
+          "losses": 2
+         }
+        },
+        {
+         "name": "T1",
+         "code": "T1",
+         "image": "http://static.lolesports.com/teams/1726801573959_539px-T1_2019_full_allmode.png",
+         "result": {
+          "outcome": "win",
+          "gameWins": 2
+         },
+         "record": {
+          "wins": 2,
+          "losses": 0
+         }
+        }
+       ],
+       "strategy": {
+        "type": "bestOf",
+        "count": 3
+       }
+      }
+     },
+     {
+      "startTime": "2024-05-02T08:00:00Z",
+      "state": "completed",
+      "type": "match",
+      "blockName": "Play-Ins",
+      "league": {
+       "name": "MSI",
+       "slug": "msi"
+      },
+      "match": {
+       "id": "112274687401036094",
+       "flags": [
+        "hasVod",
+        "hasRecap"
+       ],
+       "teams": [
+        {
+         "name": "GAM Esports",
+         "code": "GAM",
+         "image": "http://static.lolesports.com/teams/1643263093448_GAMyellow.png",
+         "result": {
+          "outcome": "loss",
+          "gameWins": 0
+         },
+         "record": {
+          "wins": 1,
+          "losses": 2
+         }
+        },
+        {
+         "name": "Fnatic",
+         "code": "FNC",
+         "image": "http://static.lolesports.com/teams/1631819669150_fnc-2021-worlds.png",
+         "result": {
+          "outcome": "win",
+          "gameWins": 2
+         },
+         "record": {
+          "wins": 2,
+          "losses": 1
+         }
+        }
+       ],
+       "strategy": {
+        "type": "bestOf",
+        "count": 3
+       }
+      }
+     },
+     {
+      "startTime": "2024-05-02T11:00:00Z",
+      "state": "completed",
+      "type": "match",
+      "blockName": "Play-Ins",
+      "league": {
+       "name": "MSI",
+       "slug": "msi"
+      },
+      "match": {
+       "id": "112274687401036098",
+       "flags": [
+        "hasVod",
+        "hasRecap"
+       ],
+       "teams": [
+        {
+         "name": "LOUD",
+         "code": "LOUD",
+         "image": "http://static.lolesports.com/teams/Logo-LOUD-Esports_Original.png",
+         "result": {
+          "outcome": "loss",
+          "gameWins": 0
+         },
+         "record": {
+          "wins": 0,
+          "losses": 2
+         }
+        },
+        {
+         "name": "TOP ESPORTS",
+         "code": "TES",
+         "image": "http://static.lolesports.com/teams/1592592064571_TopEsportsTES-01-FullonDark.png",
+         "result": {
+          "outcome": "win",
+          "gameWins": 2
+         },
+         "record": {
+          "wins": 2,
+          "losses": 0
+         }
+        }
+       ],
+       "strategy": {
+        "type": "bestOf",
+        "count": 3
+       }
+      }
+     },
+     {
+      "startTime": "2024-05-03T08:00:00Z",
+      "state": "completed",
+      "type": "match",
+      "blockName": "Play-Ins",
+      "league": {
+       "name": "MSI",
+       "slug": "msi"
+      },
+      "match": {
+       "id": "112274687401036082",
+       "flags": [
+        "hasVod",
+        "hasRecap",
+        "isSpoiler"
+       ],
+       "teams": [
+        {
+         "name": "FlyQuest",
+         "code": "FLY",
+         "image": "http://static.lolesports.com/teams/flyquest-new-on-dark.png",
+         "result": {
+          "outcome": "loss",
+          "gameWins": 0
+         },
+         "record": {
+          "wins": 1,
+          "losses": 2
+         }
+        },
+        {
+         "name": "T1",
+         "code": "T1",
+         "image": "http://static.lolesports.com/teams/1726801573959_539px-T1_2019_full_allmode.png",
+         "result": {
+          "outcome": "win",
+          "gameWins": 2
+         },
+         "record": {
+          "wins": 2,
+          "losses": 0
+         }
+        }
+       ],
+       "strategy": {
+        "type": "bestOf",
+        "count": 3
+       }
+      }
+     },
+     {
+      "startTime": "2024-05-03T11:00:00Z",
+      "state": "completed",
+      "type": "match",
+      "blockName": "Play-Ins",
+      "league": {
+       "name": "MSI",
+       "slug": "msi"
+      },
+      "match": {
+       "id": "112274687401036102",
+       "flags": [
+        "hasVod",
+        "hasRecap",
+        "isSpoiler"
+       ],
+       "teams": [
+        {
+         "name": "Fnatic",
+         "code": "FNC",
+         "image": "http://static.lolesports.com/teams/1631819669150_fnc-2021-worlds.png",
+         "result": {
+          "outcome": "loss",
+          "gameWins": 1
+         },
+         "record": {
+          "wins": 2,
+          "losses": 1
+         }
+        },
+        {
+         "name": "TOP ESPORTS",
+         "code": "TES",
+         "image": "http://static.lolesports.com/teams/1592592064571_TopEsportsTES-01-FullonDark.png",
+         "result": {
+          "outcome": "win",
+          "gameWins": 2
+         },
+         "record": {
+          "wins": 2,
+          "losses": 0
+         }
+        }
+       ],
+       "strategy": {
+        "type": "bestOf",
+        "count": 3
+       }
+      }
+     },
+     {
+      "startTime": "2024-05-04T08:00:00Z",
+      "state": "completed",
+      "type": "match",
+      "blockName": "Play-Ins",
+      "league": {
+       "name": "MSI",
+       "slug": "msi"
+      },
+      "match": {
+       "id": "112274687401036086",
+       "flags": [
+        "hasVod",
+        "hasRecap",
+        "isSpoiler"
+       ],
+       "teams": [
+        {
+         "name": "Estral Esports",
+         "code": "EST",
+         "image": "http://static.lolesports.com/teams/1774200288247_estral_c.png",
+         "result": {
+          "outcome": "loss",
+          "gameWins": 0
+         },
+         "record": {
+          "wins": 0,
+          "losses": 2
+         }
+        },
+        {
+         "name": "PSG Talon",
+         "code": "PSG",
+         "image": "http://static.lolesports.com/teams/1752559016251_PSG_TALON_COLOR.png",
+         "result": {
+          "outcome": "win",
+          "gameWins": 2
+         },
+         "record": {
+          "wins": 2,
+          "losses": 1
+         }
+        }
+       ],
+       "strategy": {
+        "type": "bestOf",
+        "count": 3
+       }
+      }
+     },
+     {
+      "startTime": "2024-05-04T11:00:00Z",
+      "state": "completed",
+      "type": "match",
+      "blockName": "Play-Ins",
+      "league": {
+       "name": "MSI",
+       "slug": "msi"
+      },
+      "match": {
+       "id": "112274687401036106",
+       "flags": [
+        "hasVod",
+        "hasRecap",
+        "isSpoiler"
+       ],
+       "teams": [
+        {
+         "name": "GAM Esports",
+         "code": "GAM",
+         "image": "http://static.lolesports.com/teams/1643263093448_GAMyellow.png",
+         "result": {
+          "outcome": "win",
+          "gameWins": 2
+         },
+         "record": {
+          "wins": 1,
+          "losses": 2
+         }
+        },
+        {
+         "name": "LOUD",
+         "code": "LOUD",
+         "image": "http://static.lolesports.com/teams/Logo-LOUD-Esports_Original.png",
+         "result": {
+          "outcome": "loss",
+          "gameWins": 1
+         },
+         "record": {
+          "wins": 0,
+          "losses": 2
+         }
+        }
+       ],
+       "strategy": {
+        "type": "bestOf",
+        "count": 3
+       }
+      }
+     },
+     {
+      "startTime": "2024-05-05T08:00:00Z",
+      "state": "completed",
+      "type": "match",
+      "blockName": "Play-Ins",
+      "league": {
+       "name": "MSI",
+       "slug": "msi"
+      },
+      "match": {
+       "id": "112274687401036090",
+       "flags": [
+        "hasVod",
+        "hasRecap",
+        "isSpoiler"
+       ],
+       "teams": [
+        {
+         "name": "PSG Talon",
+         "code": "PSG",
+         "image": "http://static.lolesports.com/teams/1752559016251_PSG_TALON_COLOR.png",
+         "result": {
+          "outcome": "win",
+          "gameWins": 2
+         },
+         "record": {
+          "wins": 2,
+          "losses": 1
+         }
+        },
+        {
+         "name": "FlyQuest",
+         "code": "FLY",
+         "image": "http://static.lolesports.com/teams/flyquest-new-on-dark.png",
+         "result": {
+          "outcome": "loss",
+          "gameWins": 0
+         },
+         "record": {
+          "wins": 1,
+          "losses": 2
+         }
+        }
+       ],
+       "strategy": {
+        "type": "bestOf",
+        "count": 3
+       }
+      }
+     },
+     {
+      "startTime": "2024-05-05T11:00:00Z",
+      "state": "completed",
+      "type": "match",
+      "blockName": "Play-Ins",
+      "league": {
+       "name": "MSI",
+       "slug": "msi"
+      },
+      "match": {
+       "id": "112274687401036110",
+       "flags": [
+        "hasVod",
+        "hasRecap",
+        "isSpoiler"
+       ],
+       "teams": [
+        {
+         "name": "GAM Esports",
+         "code": "GAM",
+         "image": "http://static.lolesports.com/teams/1643263093448_GAMyellow.png",
+         "result": {
+          "outcome": "loss",
+          "gameWins": 0
+         },
+         "record": {
+          "wins": 1,
+          "losses": 2
+         }
+        },
+        {
+         "name": "Fnatic",
+         "code": "FNC",
+         "image": "http://static.lolesports.com/teams/1631819669150_fnc-2021-worlds.png",
+         "result": {
+          "outcome": "win",
+          "gameWins": 2
+         },
+         "record": {
+          "wins": 2,
+          "losses": 1
+         }
+        }
+       ],
+       "strategy": {
+        "type": "bestOf",
+        "count": 3
+       }
+      }
+     },
+     {
+      "startTime": "2024-05-07T09:00:00Z",
+      "state": "completed",
+      "type": "match",
+      "blockName": "Knockouts",
+      "league": {
+       "name": "MSI",
+       "slug": "msi"
+      },
+      "match": {
+       "id": "112274705999818732",
+       "flags": [
+        "hasVod",
+        "hasRecap"
+       ],
+       "teams": [
+        {
+         "name": "TOP ESPORTS",
+         "code": "TES",
+         "image": "http://static.lolesports.com/teams/1592592064571_TopEsportsTES-01-FullonDark.png",
+         "result": {
+          "outcome": "win",
+          "gameWins": 3
+         },
+         "record": {
+          "wins": 1,
+          "losses": 2
+         }
+        },
+        {
+         "name": "Team Liquid Alienware",
+         "code": "TLAW",
+         "image": "http://static.lolesports.com/teams/1769357207762_TLAlienware_Minimal_Bug-White.png",
+         "result": {
+          "outcome": "loss",
+          "gameWins": 0
+         },
+         "record": {
+          "wins": 1,
+          "losses": 2
+         }
+        }
+       ],
+       "strategy": {
+        "type": "bestOf",
+        "count": 5
+       }
+      }
+     },
+     {
+      "startTime": "2024-05-08T09:00:00Z",
+      "state": "completed",
+      "type": "match",
+      "blockName": "Knockouts",
+      "league": {
+       "name": "MSI",
+       "slug": "msi"
+      },
+      "match": {
+       "id": "112274705999818738",
+       "flags": [
+        "hasVod",
+        "hasRecap"
+       ],
+       "teams": [
+        {
+         "name": "Fnatic",
+         "code": "FNC",
+         "image": "http://static.lolesports.com/teams/1631819669150_fnc-2021-worlds.png",
+         "result": {
+          "outcome": "loss",
+          "gameWins": 0
+         },
+         "record": {
+          "wins": 0,
+          "losses": 2
+         }
+        },
+        {
+         "name": "Gen.G Esports",
+         "code": "GEN",
+         "image": "http://static.lolesports.com/teams/1773829250929_GENGLOGO_GOLD.png",
+         "result": {
+          "outcome": "win",
+          "gameWins": 3
+         },
+         "record": {
+          "wins": 4,
+          "losses": 0
+         }
+        }
+       ],
+       "strategy": {
+        "type": "bestOf",
+        "count": 5
+       }
+      }
+     },
+     {
+      "startTime": "2024-05-09T09:00:00Z",
+      "state": "completed",
+      "type": "match",
+      "blockName": "Knockouts",
+      "league": {
+       "name": "MSI",
+       "slug": "msi"
+      },
+      "match": {
+       "id": "112274705999818744",
+       "flags": [
+        "hasVod",
+        "hasRecap"
+       ],
+       "teams": [
+        {
+         "name": "PSG Talon",
+         "code": "PSG",
+         "image": "http://static.lolesports.com/teams/1752559016251_PSG_TALON_COLOR.png",
+         "result": {
+          "outcome": "loss",
+          "gameWins": 2
+         },
+         "record": {
+          "wins": 0,
+          "losses": 2
+         }
+        },
+        {
+         "name": "BILIBILI GAMING",
+         "code": "BLG",
+         "image": "http://static.lolesports.com/teams/1682322954525_Bilibili_Gaming_logo_20211.png",
+         "result": {
+          "outcome": "win",
+          "gameWins": 3
+         },
+         "record": {
+          "wins": 3,
+          "losses": 2
+         }
+        }
+       ],
+       "strategy": {
+        "type": "bestOf",
+        "count": 5
+       }
+      }
+     },
+     {
+      "startTime": "2024-05-10T09:00:00Z",
+      "state": "completed",
+      "type": "match",
+      "blockName": "Knockouts",
+      "league": {
+       "name": "MSI",
+       "slug": "msi"
+      },
+      "match": {
+       "id": "112274705999818750",
+       "flags": [
+        "hasVod",
+        "hasRecap"
+       ],
+       "teams": [
+        {
+         "name": "T1",
+         "code": "T1",
+         "image": "http://static.lolesports.com/teams/1726801573959_539px-T1_2019_full_allmode.png",
+         "result": {
+          "outcome": "win",
+          "gameWins": 3
+         },
+         "record": {
+          "wins": 3,
+          "losses": 2
+         }
+        },
+        {
+         "name": "G2 Esports",
+         "code": "G2",
+         "image": "http://static.lolesports.com/teams/G2-FullonDark.png",
+         "result": {
+          "outcome": "loss",
+          "gameWins": 2
+         },
+         "record": {
+          "wins": 2,
+          "losses": 2
+         }
+        }
+       ],
+       "strategy": {
+        "type": "bestOf",
+        "count": 5
+       }
+      }
+     },
+     {
+      "startTime": "2024-05-11T04:00:00Z",
+      "state": "completed",
+      "type": "match",
+      "blockName": "Knockouts",
+      "league": {
+       "name": "MSI",
+       "slug": "msi"
+      },
+      "match": {
+       "id": "112274705999884304",
+       "flags": [
+        "hasVod",
+        "hasRecap",
+        "isSpoiler"
+       ],
+       "teams": [
+        {
+         "name": "Team Liquid Alienware",
+         "code": "TLAW",
+         "image": "http://static.lolesports.com/teams/1769357207762_TLAlienware_Minimal_Bug-White.png",
+         "result": {
+          "outcome": "win",
+          "gameWins": 3
+         },
+         "record": {
+          "wins": 1,
+          "losses": 2
+         }
+        },
+        {
+         "name": "Fnatic",
+         "code": "FNC",
+         "image": "http://static.lolesports.com/teams/1631819669150_fnc-2021-worlds.png",
+         "result": {
+          "outcome": "loss",
+          "gameWins": 1
+         },
+         "record": {
+          "wins": 0,
+          "losses": 2
+         }
+        }
+       ],
+       "strategy": {
+        "type": "bestOf",
+        "count": 5
+       }
+      }
+     },
+     {
+      "startTime": "2024-05-11T09:00:00Z",
+      "state": "completed",
+      "type": "match",
+      "blockName": "Knockouts",
+      "league": {
+       "name": "MSI",
+       "slug": "msi"
+      },
+      "match": {
+       "id": "112274705999884292",
+       "flags": [
+        "hasVod",
+        "hasRecap",
+        "isSpoiler"
+       ],
+       "teams": [
+        {
+         "name": "TOP ESPORTS",
+         "code": "TES",
+         "image": "http://static.lolesports.com/teams/1592592064571_TopEsportsTES-01-FullonDark.png",
+         "result": {
+          "outcome": "loss",
+          "gameWins": 2
+         },
+         "record": {
+          "wins": 1,
+          "losses": 2
+         }
+        },
+        {
+         "name": "Gen.G Esports",
+         "code": "GEN",
+         "image": "http://static.lolesports.com/teams/1773829250929_GENGLOGO_GOLD.png",
+         "result": {
+          "outcome": "win",
+          "gameWins": 3
+         },
+         "record": {
+          "wins": 4,
+          "losses": 0
+         }
+        }
+       ],
+       "strategy": {
+        "type": "bestOf",
+        "count": 5
+       }
+      }
+     },
+     {
+      "startTime": "2024-05-12T04:00:00Z",
+      "state": "completed",
+      "type": "match",
+      "blockName": "Knockouts",
+      "league": {
+       "name": "MSI",
+       "slug": "msi"
+      },
+      "match": {
+       "id": "112274705999884310",
+       "flags": [
+        "hasVod",
+        "hasRecap",
+        "isSpoiler"
+       ],
+       "teams": [
+        {
+         "name": "PSG Talon",
+         "code": "PSG",
+         "image": "http://static.lolesports.com/teams/1752559016251_PSG_TALON_COLOR.png",
+         "result": {
+          "outcome": "loss",
+          "gameWins": 0
+         },
+         "record": {
+          "wins": 0,
+          "losses": 2
+         }
+        },
+        {
+         "name": "G2 Esports",
+         "code": "G2",
+         "image": "http://static.lolesports.com/teams/G2-FullonDark.png",
+         "result": {
+          "outcome": "win",
+          "gameWins": 3
+         },
+         "record": {
+          "wins": 2,
+          "losses": 2
+         }
+        }
+       ],
+       "strategy": {
+        "type": "bestOf",
+        "count": 5
+       }
+      }
+     },
+     {
+      "startTime": "2024-05-12T09:00:00Z",
+      "state": "completed",
+      "type": "match",
+      "blockName": "Knockouts",
+      "league": {
+       "name": "MSI",
+       "slug": "msi"
+      },
+      "match": {
+       "id": "112274705999884298",
+       "flags": [
+        "hasVod",
+        "hasRecap",
+        "isSpoiler"
+       ],
+       "teams": [
+        {
+         "name": "T1",
+         "code": "T1",
+         "image": "http://static.lolesports.com/teams/1726801573959_539px-T1_2019_full_allmode.png",
+         "result": {
+          "outcome": "loss",
+          "gameWins": 1
+         },
+         "record": {
+          "wins": 3,
+          "losses": 2
+         }
+        },
+        {
+         "name": "BILIBILI GAMING",
+         "code": "BLG",
+         "image": "http://static.lolesports.com/teams/1682322954525_Bilibili_Gaming_logo_20211.png",
+         "result": {
+          "outcome": "win",
+          "gameWins": 3
+         },
+         "record": {
+          "wins": 3,
+          "losses": 2
+         }
+        }
+       ],
+       "strategy": {
+        "type": "bestOf",
+        "count": 5
+       }
+      }
+     },
+     {
+      "startTime": "2024-05-14T09:00:00Z",
+      "state": "completed",
+      "type": "match",
+      "blockName": "Knockouts",
+      "league": {
+       "name": "MSI",
+       "slug": "msi"
+      },
+      "match": {
+       "id": "112274705999884328",
+       "flags": [
+        "hasVod",
+        "hasRecap",
+        "isSpoiler"
+       ],
+       "teams": [
+        {
+         "name": "G2 Esports",
+         "code": "G2",
+         "image": "http://static.lolesports.com/teams/G2-FullonDark.png",
+         "result": {
+          "outcome": "win",
+          "gameWins": 3
+         },
+         "record": {
+          "wins": 2,
+          "losses": 2
+         }
+        },
+        {
+         "name": "TOP ESPORTS",
+         "code": "TES",
+         "image": "http://static.lolesports.com/teams/1592592064571_TopEsportsTES-01-FullonDark.png",
+         "result": {
+          "outcome": "loss",
+          "gameWins": 0
+         },
+         "record": {
+          "wins": 1,
+          "losses": 2
+         }
+        }
+       ],
+       "strategy": {
+        "type": "bestOf",
+        "count": 5
+       }
+      }
+     },
+     {
+      "startTime": "2024-05-15T09:00:00Z",
+      "state": "completed",
+      "type": "match",
+      "blockName": "Knockouts",
+      "league": {
+       "name": "MSI",
+       "slug": "msi"
+      },
+      "match": {
+       "id": "112274705999884322",
+       "flags": [
+        "hasVod",
+        "hasRecap",
+        "isSpoiler"
+       ],
+       "teams": [
+        {
+         "name": "Team Liquid Alienware",
+         "code": "TLAW",
+         "image": "http://static.lolesports.com/teams/1769357207762_TLAlienware_Minimal_Bug-White.png",
+         "result": {
+          "outcome": "loss",
+          "gameWins": 1
+         },
+         "record": {
+          "wins": 1,
+          "losses": 2
+         }
+        },
+        {
+         "name": "T1",
+         "code": "T1",
+         "image": "http://static.lolesports.com/teams/1726801573959_539px-T1_2019_full_allmode.png",
+         "result": {
+          "outcome": "win",
+          "gameWins": 3
+         },
+         "record": {
+          "wins": 3,
+          "losses": 2
+         }
+        }
+       ],
+       "strategy": {
+        "type": "bestOf",
+        "count": 5
+       }
+      }
+     },
+     {
+      "startTime": "2024-05-16T09:00:00Z",
+      "state": "completed",
+      "type": "match",
+      "blockName": "Knockouts",
+      "league": {
+       "name": "MSI",
+       "slug": "msi"
+      },
+      "match": {
+       "id": "112274705999884316",
+       "flags": [
+        "hasVod",
+        "hasRecap",
+        "isSpoiler"
+       ],
+       "teams": [
+        {
+         "name": "BILIBILI GAMING",
+         "code": "BLG",
+         "image": "http://static.lolesports.com/teams/1682322954525_Bilibili_Gaming_logo_20211.png",
+         "result": {
+          "outcome": "loss",
+          "gameWins": 1
+         },
+         "record": {
+          "wins": 3,
+          "losses": 2
+         }
+        },
+        {
+         "name": "Gen.G Esports",
+         "code": "GEN",
+         "image": "http://static.lolesports.com/teams/1773829250929_GENGLOGO_GOLD.png",
+         "result": {
+          "outcome": "win",
+          "gameWins": 3
+         },
+         "record": {
+          "wins": 4,
+          "losses": 0
+         }
+        }
+       ],
+       "strategy": {
+        "type": "bestOf",
+        "count": 5
+       }
+      }
+     },
+     {
+      "startTime": "2024-05-17T09:00:00Z",
+      "state": "completed",
+      "type": "match",
+      "blockName": "Knockouts",
+      "league": {
+       "name": "MSI",
+       "slug": "msi"
+      },
+      "match": {
+       "id": "112274705999884334",
+       "flags": [
+        "hasVod",
+        "hasRecap",
+        "isSpoiler"
+       ],
+       "teams": [
+        {
+         "name": "G2 Esports",
+         "code": "G2",
+         "image": "http://static.lolesports.com/teams/G2-FullonDark.png",
+         "result": {
+          "outcome": "loss",
+          "gameWins": 0
+         },
+         "record": {
+          "wins": 2,
+          "losses": 2
+         }
+        },
+        {
+         "name": "T1",
+         "code": "T1",
+         "image": "http://static.lolesports.com/teams/1726801573959_539px-T1_2019_full_allmode.png",
+         "result": {
+          "outcome": "win",
+          "gameWins": 3
+         },
+         "record": {
+          "wins": 3,
+          "losses": 2
+         }
+        }
+       ],
+       "strategy": {
+        "type": "bestOf",
+        "count": 5
+       }
+      }
+     },
+     {
+      "startTime": "2024-05-18T09:00:00Z",
+      "state": "completed",
+      "type": "match",
+      "blockName": "Knockouts",
+      "league": {
+       "name": "MSI",
+       "slug": "msi"
+      },
+      "match": {
+       "id": "112274705999884340",
+       "flags": [
+        "hasVod",
+        "hasRecap",
+        "isSpoiler"
+       ],
+       "teams": [
+        {
+         "name": "T1",
+         "code": "T1",
+         "image": "http://static.lolesports.com/teams/1726801573959_539px-T1_2019_full_allmode.png",
+         "result": {
+          "outcome": "loss",
+          "gameWins": 2
+         },
+         "record": {
+          "wins": 3,
+          "losses": 2
+         }
+        },
+        {
+         "name": "BILIBILI GAMING",
+         "code": "BLG",
+         "image": "http://static.lolesports.com/teams/1682322954525_Bilibili_Gaming_logo_20211.png",
+         "result": {
+          "outcome": "win",
+          "gameWins": 3
+         },
+         "record": {
+          "wins": 3,
+          "losses": 2
+         }
+        }
+       ],
+       "strategy": {
+        "type": "bestOf",
+        "count": 5
+       }
+      }
+     },
+     {
+      "startTime": "2024-05-19T09:00:00Z",
+      "state": "completed",
+      "type": "match",
+      "blockName": "Finals",
+      "league": {
+       "name": "MSI",
+       "slug": "msi"
+      },
+      "match": {
+       "id": "112274705999884346",
+       "flags": [
+        "hasVod",
+        "hasRecap",
+        "isSpoiler"
+       ],
+       "teams": [
+        {
+         "name": "BILIBILI GAMING",
+         "code": "BLG",
+         "image": "http://static.lolesports.com/teams/1682322954525_Bilibili_Gaming_logo_20211.png",
+         "result": {
+          "outcome": "loss",
+          "gameWins": 1
+         },
+         "record": {
+          "wins": 3,
+          "losses": 2
+         }
+        },
+        {
+         "name": "Gen.G Esports",
+         "code": "GEN",
+         "image": "http://static.lolesports.com/teams/1773829250929_GENGLOGO_GOLD.png",
+         "result": {
+          "outcome": "win",
+          "gameWins": 3
+         },
+         "record": {
+          "wins": 4,
+          "losses": 0
+         }
+        }
+       ],
+       "strategy": {
+        "type": "bestOf",
+        "count": 5
+       }
+      }
+     },
+     {
+      "startTime": "2025-06-27T19:00:00Z",
+      "state": "completed",
+      "type": "match",
+      "blockName": "Play-Ins",
+      "league": {
+       "name": "MSI",
+       "slug": "msi"
+      },
+      "match": {
+       "id": "113470922764572270",
+       "flags": [
+        "hasVod"
+       ],
+       "teams": [
+        {
+         "name": "G2 Esports",
+         "code": "G2",
+         "image": "http://static.lolesports.com/teams/G2-FullonDark.png",
+         "result": {
+          "outcome": "win",
+          "gameWins": 3
+         },
+         "record": {
+          "wins": 2,
+          "losses": 1
+         }
+        },
+        {
+         "name": "FURIA",
+         "code": "FUR",
+         "image": "http://static.lolesports.com/teams/FURIA---black.png",
+         "result": {
+          "outcome": "loss",
+          "gameWins": 2
+         },
+         "record": {
+          "wins": 0,
+          "losses": 2
+         }
+        }
+       ],
+       "strategy": {
+        "type": "bestOf",
+        "count": 5
+       }
+      }
+     },
+     {
+      "startTime": "2025-06-28T00:00:00Z",
+      "state": "completed",
+      "type": "match",
+      "blockName": "Play-Ins",
+      "league": {
+       "name": "MSI",
+       "slug": "msi"
+      },
+      "match": {
+       "id": "113470922764572276",
+       "flags": [
+        "hasVod"
+       ],
+       "teams": [
+        {
+         "name": "GAM Esports",
+         "code": "GAM",
+         "image": "http://static.lolesports.com/teams/1643263093448_GAMyellow.png",
+         "result": {
+          "outcome": "loss",
+          "gameWins": 0
+         },
+         "record": {
+          "wins": 1,
+          "losses": 2
+         }
+        },
+        {
+         "name": "BILIBILI GAMING",
+         "code": "BLG",
+         "image": "http://static.lolesports.com/teams/1682322954525_Bilibili_Gaming_logo_20211.png",
+         "result": {
+          "outcome": "win",
+          "gameWins": 3
+         },
+         "record": {
+          "wins": 2,
+          "losses": 0
+         }
+        }
+       ],
+       "strategy": {
+        "type": "bestOf",
+        "count": 5
+       }
+      }
+     },
+     {
+      "startTime": "2025-06-28T19:00:00Z",
+      "state": "completed",
+      "type": "match",
+      "blockName": "Play-Ins",
+      "league": {
+       "name": "MSI",
+       "slug": "msi"
+      },
+      "match": {
+       "id": "113470922764572288",
+       "flags": [
+        "hasVod",
+        "isSpoiler"
+       ],
+       "teams": [
+        {
+         "name": "FURIA",
+         "code": "FUR",
+         "image": "http://static.lolesports.com/teams/FURIA---black.png",
+         "result": {
+          "outcome": "loss",
+          "gameWins": 2
+         },
+         "record": {
+          "wins": 0,
+          "losses": 2
+         }
+        },
+        {
+         "name": "GAM Esports",
+         "code": "GAM",
+         "image": "http://static.lolesports.com/teams/1643263093448_GAMyellow.png",
+         "result": {
+          "outcome": "win",
+          "gameWins": 3
+         },
+         "record": {
+          "wins": 1,
+          "losses": 2
+         }
+        }
+       ],
+       "strategy": {
+        "type": "bestOf",
+        "count": 5
+       }
+      }
+     },
+     {
+      "startTime": "2025-06-29T00:00:00Z",
+      "state": "completed",
+      "type": "match",
+      "blockName": "Play-Ins",
+      "league": {
+       "name": "MSI",
+       "slug": "msi"
+      },
+      "match": {
+       "id": "113470922764572282",
+       "flags": [
+        "hasVod",
+        "isSpoiler"
+       ],
+       "teams": [
+        {
+         "name": "G2 Esports",
+         "code": "G2",
+         "image": "http://static.lolesports.com/teams/G2-FullonDark.png",
+         "result": {
+          "outcome": "loss",
+          "gameWins": 0
+         },
+         "record": {
+          "wins": 2,
+          "losses": 1
+         }
+        },
+        {
+         "name": "BILIBILI GAMING",
+         "code": "BLG",
+         "image": "http://static.lolesports.com/teams/1682322954525_Bilibili_Gaming_logo_20211.png",
+         "result": {
+          "outcome": "win",
+          "gameWins": 3
+         },
+         "record": {
+          "wins": 2,
+          "losses": 0
+         }
+        }
+       ],
+       "strategy": {
+        "type": "bestOf",
+        "count": 5
+       }
+      }
+     },
+     {
+      "startTime": "2025-06-30T00:00:00Z",
+      "state": "completed",
+      "type": "match",
+      "blockName": "Play-Ins",
+      "league": {
+       "name": "MSI",
+       "slug": "msi"
+      },
+      "match": {
+       "id": "113470922764572294",
+       "flags": [
+        "hasVod",
+        "isSpoiler"
+       ],
+       "teams": [
+        {
+         "name": "GAM Esports",
+         "code": "GAM",
+         "image": "http://static.lolesports.com/teams/1643263093448_GAMyellow.png",
+         "result": {
+          "outcome": "loss",
+          "gameWins": 2
+         },
+         "record": {
+          "wins": 1,
+          "losses": 2
+         }
+        },
+        {
+         "name": "G2 Esports",
+         "code": "G2",
+         "image": "http://static.lolesports.com/teams/G2-FullonDark.png",
+         "result": {
+          "outcome": "win",
+          "gameWins": 3
+         },
+         "record": {
+          "wins": 2,
+          "losses": 1
+         }
+        }
+       ],
+       "strategy": {
+        "type": "bestOf",
+        "count": 5
+       }
+      }
+     },
+     {
+      "startTime": "2025-07-02T00:00:00Z",
+      "state": "completed",
+      "type": "match",
+      "blockName": "Knockouts",
+      "league": {
+       "name": "MSI",
+       "slug": "msi"
+      },
+      "match": {
+       "id": "113470922758018585",
+       "flags": [
+        "hasVod"
+       ],
+       "teams": [
+        {
+         "name": "G2 Esports",
+         "code": "G2",
+         "image": "http://static.lolesports.com/teams/G2-FullonDark.png",
+         "result": {
+          "outcome": "loss",
+          "gameWins": 1
+         },
+         "record": {
+          "wins": 0,
+          "losses": 2
+         }
+        },
+        {
+         "name": "Gen.G Esports",
+         "code": "GEN",
+         "image": "http://static.lolesports.com/teams/1773829250929_GENGLOGO_GOLD.png",
+         "result": {
+          "outcome": "win",
+          "gameWins": 3
+         },
+         "record": {
+          "wins": 4,
+          "losses": 0
+         }
+        }
+       ],
+       "strategy": {
+        "type": "bestOf",
+        "count": 5
+       }
+      }
+     },
+     {
+      "startTime": "2025-07-03T00:00:00Z",
+      "state": "completed",
+      "type": "match",
+      "blockName": "Knockouts",
+      "league": {
+       "name": "MSI",
+       "slug": "msi"
+      },
+      "match": {
+       "id": "113470922758215199",
+       "flags": [
+        "hasVod"
+       ],
+       "teams": [
+        {
+         "name": "FlyQuest",
+         "code": "FLY",
+         "image": "http://static.lolesports.com/teams/flyquest-new-on-dark.png",
+         "result": {
+          "outcome": "loss",
+          "gameWins": 1
+         },
+         "record": {
+          "wins": 1,
+          "losses": 2
+         }
+        },
+        {
+         "name": "Anyone's Legend",
+         "code": "AL",
+         "image": "http://static.lolesports.com/teams/1641199582689_.png",
+         "result": {
+          "outcome": "win",
+          "gameWins": 3
+         },
+         "record": {
+          "wins": 3,
+          "losses": 2
+         }
+        }
+       ],
+       "strategy": {
+        "type": "bestOf",
+        "count": 5
+       }
+      }
+     },
+     {
+      "startTime": "2025-07-03T19:00:00Z",
+      "state": "completed",
+      "type": "match",
+      "blockName": "Knockouts",
+      "league": {
+       "name": "MSI",
+       "slug": "msi"
+      },
+      "match": {
+       "id": "113470922758215211",
+       "flags": [
+        "hasVod"
+       ],
+       "teams": [
+        {
+         "name": "BILIBILI GAMING",
+         "code": "BLG",
+         "image": "http://static.lolesports.com/teams/1682322954525_Bilibili_Gaming_logo_20211.png",
+         "result": {
+          "outcome": "win",
+          "gameWins": 3
+         },
+         "record": {
+          "wins": 2,
+          "losses": 2
+         }
+        },
+        {
+         "name": "Movistar KOI",
+         "code": "MKOI",
+         "image": "http://static.lolesports.com/teams/1734012609283_MKOI_FullColor_Blue.png",
+         "result": {
+          "outcome": "loss",
+          "gameWins": 1
+         },
+         "record": {
+          "wins": 0,
+          "losses": 2
+         }
+        }
+       ],
+       "strategy": {
+        "type": "bestOf",
+        "count": 5
+       }
+      }
+     },
+     {
+      "startTime": "2025-07-04T00:00:00Z",
+      "state": "completed",
+      "type": "match",
+      "blockName": "Knockouts",
+      "league": {
+       "name": "MSI",
+       "slug": "msi"
+      },
+      "match": {
+       "id": "113470922758215205",
+       "flags": [
+        "hasVod"
+       ],
+       "teams": [
+        {
+         "name": "T1",
+         "code": "T1",
+         "image": "http://static.lolesports.com/teams/1726801573959_539px-T1_2019_full_allmode.png",
+         "result": {
+          "outcome": "win",
+          "gameWins": 3
+         },
+         "record": {
+          "wins": 3,
+          "losses": 2
+         }
+        },
+        {
+         "name": "CTBC Flying Oyster",
+         "code": "CFO",
+         "image": "http://static.lolesports.com/teams/1656307849320_CFO_Logo.png",
+         "result": {
+          "outcome": "loss",
+          "gameWins": 2
+         },
+         "record": {
+          "wins": 1,
+          "losses": 2
+         }
+        }
+       ],
+       "strategy": {
+        "type": "bestOf",
+        "count": 5
+       }
+      }
+     },
+     {
+      "startTime": "2025-07-04T19:00:00Z",
+      "state": "completed",
+      "type": "match",
+      "blockName": "Knockouts",
+      "league": {
+       "name": "MSI",
+       "slug": "msi"
+      },
+      "match": {
+       "id": "113470922758215229",
+       "flags": [
+        "hasVod",
+        "isSpoiler"
+       ],
+       "teams": [
+        {
+         "name": "G2 Esports",
+         "code": "G2",
+         "image": "http://static.lolesports.com/teams/G2-FullonDark.png",
+         "result": {
+          "outcome": "loss",
+          "gameWins": 0
+         },
+         "record": {
+          "wins": 0,
+          "losses": 2
+         }
+        },
+        {
+         "name": "FlyQuest",
+         "code": "FLY",
+         "image": "http://static.lolesports.com/teams/flyquest-new-on-dark.png",
+         "result": {
+          "outcome": "win",
+          "gameWins": 3
+         },
+         "record": {
+          "wins": 1,
+          "losses": 2
+         }
+        }
+       ],
+       "strategy": {
+        "type": "bestOf",
+        "count": 5
+       }
+      }
+     },
+     {
+      "startTime": "2025-07-05T00:00:00Z",
+      "state": "completed",
+      "type": "match",
+      "blockName": "Knockouts",
+      "league": {
+       "name": "MSI",
+       "slug": "msi"
+      },
+      "match": {
+       "id": "113470922758215217",
+       "flags": [
+        "hasVod",
+        "isSpoiler"
+       ],
+       "teams": [
+        {
+         "name": "Gen.G Esports",
+         "code": "GEN",
+         "image": "http://static.lolesports.com/teams/1773829250929_GENGLOGO_GOLD.png",
+         "result": {
+          "outcome": "win",
+          "gameWins": 3
+         },
+         "record": {
+          "wins": 4,
+          "losses": 0
+         }
+        },
+        {
+         "name": "Anyone's Legend",
+         "code": "AL",
+         "image": "http://static.lolesports.com/teams/1641199582689_.png",
+         "result": {
+          "outcome": "loss",
+          "gameWins": 2
+         },
+         "record": {
+          "wins": 3,
+          "losses": 2
+         }
+        }
+       ],
+       "strategy": {
+        "type": "bestOf",
+        "count": 5
+       }
+      }
+     },
+     {
+      "startTime": "2025-07-05T19:00:00Z",
+      "state": "completed",
+      "type": "match",
+      "blockName": "Knockouts",
+      "league": {
+       "name": "MSI",
+       "slug": "msi"
+      },
+      "match": {
+       "id": "113470922758215235",
+       "flags": [
+        "hasVod",
+        "isSpoiler"
+       ],
+       "teams": [
+        {
+         "name": "Movistar KOI",
+         "code": "MKOI",
+         "image": "http://static.lolesports.com/teams/1734012609283_MKOI_FullColor_Blue.png",
+         "result": {
+          "outcome": "loss",
+          "gameWins": 1
+         },
+         "record": {
+          "wins": 0,
+          "losses": 2
+         }
+        },
+        {
+         "name": "CTBC Flying Oyster",
+         "code": "CFO",
+         "image": "http://static.lolesports.com/teams/1656307849320_CFO_Logo.png",
+         "result": {
+          "outcome": "win",
+          "gameWins": 3
+         },
+         "record": {
+          "wins": 1,
+          "losses": 2
+         }
+        }
+       ],
+       "strategy": {
+        "type": "bestOf",
+        "count": 5
+       }
+      }
+     },
+     {
+      "startTime": "2025-07-06T00:00:00Z",
+      "state": "completed",
+      "type": "match",
+      "blockName": "Knockouts",
+      "league": {
+       "name": "MSI",
+       "slug": "msi"
+      },
+      "match": {
+       "id": "113470922758215223",
+       "flags": [
+        "hasVod",
+        "isSpoiler"
+       ],
+       "teams": [
+        {
+         "name": "T1",
+         "code": "T1",
+         "image": "http://static.lolesports.com/teams/1726801573959_539px-T1_2019_full_allmode.png",
+         "result": {
+          "outcome": "win",
+          "gameWins": 3
+         },
+         "record": {
+          "wins": 3,
+          "losses": 2
+         }
+        },
+        {
+         "name": "BILIBILI GAMING",
+         "code": "BLG",
+         "image": "http://static.lolesports.com/teams/1682322954525_Bilibili_Gaming_logo_20211.png",
+         "result": {
+          "outcome": "loss",
+          "gameWins": 0
+         },
+         "record": {
+          "wins": 2,
+          "losses": 2
+         }
+        }
+       ],
+       "strategy": {
+        "type": "bestOf",
+        "count": 5
+       }
+      }
+     },
+     {
+      "startTime": "2025-07-08T00:00:00Z",
+      "state": "completed",
+      "type": "match",
+      "blockName": "Knockouts",
+      "league": {
+       "name": "MSI",
+       "slug": "msi"
+      },
+      "match": {
+       "id": "113470922758215253",
+       "flags": [
+        "hasVod",
+        "isSpoiler"
+       ],
+       "teams": [
+        {
+         "name": "Anyone's Legend",
+         "code": "AL",
+         "image": "http://static.lolesports.com/teams/1641199582689_.png",
+         "result": {
+          "outcome": "win",
+          "gameWins": 3
+         },
+         "record": {
+          "wins": 3,
+          "losses": 2
+         }
+        },
+        {
+         "name": "CTBC Flying Oyster",
+         "code": "CFO",
+         "image": "http://static.lolesports.com/teams/1656307849320_CFO_Logo.png",
+         "result": {
+          "outcome": "loss",
+          "gameWins": 1
+         },
+         "record": {
+          "wins": 1,
+          "losses": 2
+         }
+        }
+       ],
+       "strategy": {
+        "type": "bestOf",
+        "count": 5
+       }
+      }
+     },
+     {
+      "startTime": "2025-07-09T00:00:00Z",
+      "state": "completed",
+      "type": "match",
+      "blockName": "Knockouts",
+      "league": {
+       "name": "MSI",
+       "slug": "msi"
+      },
+      "match": {
+       "id": "113470922758215247",
+       "flags": [
+        "hasVod",
+        "isSpoiler"
+       ],
+       "teams": [
+        {
+         "name": "BILIBILI GAMING",
+         "code": "BLG",
+         "image": "http://static.lolesports.com/teams/1682322954525_Bilibili_Gaming_logo_20211.png",
+         "result": {
+          "outcome": "win",
+          "gameWins": 3
+         },
+         "record": {
+          "wins": 2,
+          "losses": 2
+         }
+        },
+        {
+         "name": "FlyQuest",
+         "code": "FLY",
+         "image": "http://static.lolesports.com/teams/flyquest-new-on-dark.png",
+         "result": {
+          "outcome": "loss",
+          "gameWins": 2
+         },
+         "record": {
+          "wins": 1,
+          "losses": 2
+         }
+        }
+       ],
+       "strategy": {
+        "type": "bestOf",
+        "count": 5
+       }
+      }
+     },
+     {
+      "startTime": "2025-07-10T00:00:00Z",
+      "state": "completed",
+      "type": "match",
+      "blockName": "Knockouts",
+      "league": {
+       "name": "MSI",
+       "slug": "msi"
+      },
+      "match": {
+       "id": "113470922758215241",
+       "flags": [
+        "hasVod",
+        "isSpoiler"
+       ],
+       "teams": [
+        {
+         "name": "Gen.G Esports",
+         "code": "GEN",
+         "image": "http://static.lolesports.com/teams/1773829250929_GENGLOGO_GOLD.png",
+         "result": {
+          "outcome": "win",
+          "gameWins": 3
+         },
+         "record": {
+          "wins": 4,
+          "losses": 0
+         }
+        },
+        {
+         "name": "T1",
+         "code": "T1",
+         "image": "http://static.lolesports.com/teams/1726801573959_539px-T1_2019_full_allmode.png",
+         "result": {
+          "outcome": "loss",
+          "gameWins": 2
+         },
+         "record": {
+          "wins": 3,
+          "losses": 2
+         }
+        }
+       ],
+       "strategy": {
+        "type": "bestOf",
+        "count": 5
+       }
+      }
+     },
+     {
+      "startTime": "2025-07-11T00:00:00Z",
+      "state": "completed",
+      "type": "match",
+      "blockName": "Knockouts",
+      "league": {
+       "name": "MSI",
+       "slug": "msi"
+      },
+      "match": {
+       "id": "113470922758215259",
+       "flags": [
+        "hasVod",
+        "isSpoiler"
+       ],
+       "teams": [
+        {
+         "name": "BILIBILI GAMING",
+         "code": "BLG",
+         "image": "http://static.lolesports.com/teams/1682322954525_Bilibili_Gaming_logo_20211.png",
+         "result": {
+          "outcome": "loss",
+          "gameWins": 0
+         },
+         "record": {
+          "wins": 2,
+          "losses": 2
+         }
+        },
+        {
+         "name": "Anyone's Legend",
+         "code": "AL",
+         "image": "http://static.lolesports.com/teams/1641199582689_.png",
+         "result": {
+          "outcome": "win",
+          "gameWins": 3
+         },
+         "record": {
+          "wins": 3,
+          "losses": 2
+         }
+        }
+       ],
+       "strategy": {
+        "type": "bestOf",
+        "count": 5
+       }
+      }
+     },
+     {
+      "startTime": "2025-07-12T00:00:00Z",
+      "state": "completed",
+      "type": "match",
+      "blockName": "Knockouts",
+      "league": {
+       "name": "MSI",
+       "slug": "msi"
+      },
+      "match": {
+       "id": "113470922758215265",
+       "flags": [
+        "hasVod",
+        "isSpoiler"
+       ],
+       "teams": [
+        {
+         "name": "Anyone's Legend",
+         "code": "AL",
+         "image": "http://static.lolesports.com/teams/1641199582689_.png",
+         "result": {
+          "outcome": "loss",
+          "gameWins": 2
+         },
+         "record": {
+          "wins": 3,
+          "losses": 2
+         }
+        },
+        {
+         "name": "T1",
+         "code": "T1",
+         "image": "http://static.lolesports.com/teams/1726801573959_539px-T1_2019_full_allmode.png",
+         "result": {
+          "outcome": "win",
+          "gameWins": 3
+         },
+         "record": {
+          "wins": 3,
+          "losses": 2
+         }
+        }
+       ],
+       "strategy": {
+        "type": "bestOf",
+        "count": 5
+       }
+      }
+     },
+     {
+      "startTime": "2025-07-13T00:00:00Z",
+      "state": "completed",
+      "type": "match",
+      "blockName": "Finals",
+      "league": {
+       "name": "MSI",
+       "slug": "msi"
+      },
+      "match": {
+       "id": "113470922758215271",
+       "flags": [
+        "hasVod",
+        "isSpoiler"
+       ],
+       "teams": [
+        {
+         "name": "T1",
+         "code": "T1",
+         "image": "http://static.lolesports.com/teams/1726801573959_539px-T1_2019_full_allmode.png",
+         "result": {
+          "outcome": "loss",
+          "gameWins": 2
+         },
+         "record": {
+          "wins": 3,
+          "losses": 2
+         }
+        },
+        {
+         "name": "Gen.G Esports",
+         "code": "GEN",
+         "image": "http://static.lolesports.com/teams/1773829250929_GENGLOGO_GOLD.png",
+         "result": {
+          "outcome": "win",
+          "gameWins": 3
+         },
+         "record": {
+          "wins": 4,
+          "losses": 0
+         }
+        }
+       ],
+       "strategy": {
+        "type": "bestOf",
+        "count": 5
+       }
+      }
+     },
+     {
+      "startTime": "2026-06-28T03:00:00Z",
+      "state": "completed",
+      "type": "match",
+      "blockName": "Play In Knockouts",
+      "league": {
+       "name": "MSI",
+       "slug": "msi"
+      },
+      "match": {
+       "id": "115570934355614497",
+       "flags": [
+        "hasVod"
+       ],
+       "teams": [
+        {
+         "name": "T1",
+         "code": "T1",
+         "image": "http://static.lolesports.com/teams/1726801573959_539px-T1_2019_full_allmode.png",
+         "result": {
+          "outcome": "win",
+          "gameWins": 3
+         },
+         "record": {
+          "wins": 3,
+          "losses": 0
+         }
+        },
+        {
+         "name": "Team Liquid Alienware",
+         "code": "TLAW",
+         "image": "http://static.lolesports.com/teams/1769357207762_TLAlienware_Minimal_Bug-White.png",
+         "result": {
+          "outcome": "loss",
+          "gameWins": 0
+         },
+         "record": {
+          "wins": 2,
+          "losses": 2
+         }
+        }
+       ],
+       "strategy": {
+        "type": "bestOf",
+        "count": 5
+       }
+      }
+     },
+     {
+      "startTime": "2026-06-28T08:00:00Z",
+      "state": "completed",
+      "type": "match",
+      "blockName": "Play In Knockouts",
+      "league": {
+       "name": "MSI",
+       "slug": "msi"
+      },
+      "match": {
+       "id": "115570934355614503",
+       "flags": [
+        "hasVod"
+       ],
+       "teams": [
+        {
+         "name": "Relove Deep Cross Gaming",
+         "code": "DCG",
+         "image": "http://static.lolesports.com/teams/1785400397160_LCP_DCG_Full_W1.png",
+         "result": {
+          "outcome": "loss",
+          "gameWins": 0
+         },
+         "record": {
+          "wins": 0,
+          "losses": 2
+         }
+        },
+        {
+         "name": "Karmine Corp",
+         "code": "KC",
+         "image": "http://static.lolesports.com/teams/1704714951336_KC.png",
+         "result": {
+          "outcome": "win",
+          "gameWins": 3
+         },
+         "record": {
+          "wins": 1,
+          "losses": 2
+         }
+        }
+       ],
+       "strategy": {
+        "type": "bestOf",
+        "count": 5
+       }
+      }
+     },
+     {
+      "startTime": "2026-06-29T03:00:00Z",
+      "state": "completed",
+      "type": "match",
+      "blockName": "Play In Knockouts",
+      "league": {
+       "name": "MSI",
+       "slug": "msi"
+      },
+      "match": {
+       "id": "115570934355614509",
+       "flags": [
+        "hasVod",
+        "isSpoiler"
+       ],
+       "teams": [
+        {
+         "name": "T1",
+         "code": "T1",
+         "image": "http://static.lolesports.com/teams/1726801573959_539px-T1_2019_full_allmode.png",
+         "result": {
+          "outcome": "win",
+          "gameWins": 3
+         },
+         "record": {
+          "wins": 3,
+          "losses": 0
+         }
+        },
+        {
+         "name": "Karmine Corp",
+         "code": "KC",
+         "image": "http://static.lolesports.com/teams/1704714951336_KC.png",
+         "result": {
+          "outcome": "loss",
+          "gameWins": 0
+         },
+         "record": {
+          "wins": 1,
+          "losses": 2
+         }
+        }
+       ],
+       "strategy": {
+        "type": "bestOf",
+        "count": 5
+       }
+      }
+     },
+     {
+      "startTime": "2026-06-29T08:00:00Z",
+      "state": "completed",
+      "type": "match",
+      "blockName": "Play In Knockouts",
+      "league": {
+       "name": "MSI",
+       "slug": "msi"
+      },
+      "match": {
+       "id": "115846993721104369",
+       "flags": [
+        "hasVod",
+        "isSpoiler"
+       ],
+       "teams": [
+        {
+         "name": "Team Liquid Alienware",
+         "code": "TLAW",
+         "image": "http://static.lolesports.com/teams/1769357207762_TLAlienware_Minimal_Bug-White.png",
+         "result": {
+          "outcome": "win",
+          "gameWins": 3
+         },
+         "record": {
+          "wins": 2,
+          "losses": 2
+         }
+        },
+        {
+         "name": "Relove Deep Cross Gaming",
+         "code": "DCG",
+         "image": "http://static.lolesports.com/teams/1785400397160_LCP_DCG_Full_W1.png",
+         "result": {
+          "outcome": "loss",
+          "gameWins": 0
+         },
+         "record": {
+          "wins": 0,
+          "losses": 2
+         }
+        }
+       ],
+       "strategy": {
+        "type": "bestOf",
+        "count": 5
+       }
+      }
+     },
+     {
+      "startTime": "2026-06-30T08:00:00Z",
+      "state": "completed",
+      "type": "match",
+      "blockName": "Play In Knockouts",
+      "league": {
+       "name": "MSI",
+       "slug": "msi"
+      },
+      "match": {
+       "id": "115570934355614521",
+       "flags": [
+        "hasVod",
+        "isSpoiler"
+       ],
+       "teams": [
+        {
+         "name": "Team Liquid Alienware",
+         "code": "TLAW",
+         "image": "http://static.lolesports.com/teams/1769357207762_TLAlienware_Minimal_Bug-White.png",
+         "result": {
+          "outcome": "win",
+          "gameWins": 3
+         },
+         "record": {
+          "wins": 2,
+          "losses": 2
+         }
+        },
+        {
+         "name": "Karmine Corp",
+         "code": "KC",
+         "image": "http://static.lolesports.com/teams/1704714951336_KC.png",
+         "result": {
+          "outcome": "loss",
+          "gameWins": 0
+         },
+         "record": {
+          "wins": 1,
+          "losses": 2
+         }
+        }
+       ],
+       "strategy": {
+        "type": "bestOf",
+        "count": 5
+       }
+      }
+     },
+     {
+      "startTime": "2026-07-01T08:00:00Z",
+      "state": "completed",
+      "type": "match",
+      "blockName": "Play In Knockouts",
+      "league": {
+       "name": "MSI",
+       "slug": "msi"
+      },
+      "match": {
+       "id": "115570969745329263",
+       "flags": [
+        "hasVod",
+        "isSpoiler"
+       ],
+       "teams": [
+        {
+         "name": "T1",
+         "code": "T1",
+         "image": "http://static.lolesports.com/teams/1726801573959_539px-T1_2019_full_allmode.png",
+         "result": {
+          "outcome": "win",
+          "gameWins": 3
+         },
+         "record": {
+          "wins": 3,
+          "losses": 0
+         }
+        },
+        {
+         "name": "Team Liquid Alienware",
+         "code": "TLAW",
+         "image": "http://static.lolesports.com/teams/1769357207762_TLAlienware_Minimal_Bug-White.png",
+         "result": {
+          "outcome": "loss",
+          "gameWins": 0
+         },
+         "record": {
+          "wins": 2,
+          "losses": 2
+         }
+        }
+       ],
+       "strategy": {
+        "type": "bestOf",
+        "count": 5
+       }
+      }
+     },
+     {
+      "startTime": "2026-07-03T03:00:00Z",
+      "state": "completed",
+      "type": "match",
+      "blockName": "Knockouts",
+      "league": {
+       "name": "MSI",
+       "slug": "msi"
+      },
+      "match": {
+       "id": "115570934355614539",
+       "flags": [
+        "hasVod"
+       ],
+       "teams": [
+        {
+         "name": "Hanwha Life Esports",
+         "code": "HLE",
+         "image": "http://static.lolesports.com/teams/1631819564399_hle-2021-worlds.png",
+         "result": {
+          "outcome": "win",
+          "gameWins": 3
+         },
+         "record": {
+          "wins": 4,
+          "losses": 1
+         }
+        },
+        {
+         "name": "Team Secret Whales",
+         "code": "TSW",
+         "image": "http://static.lolesports.com/teams/1774598000328_White_EyeText_600p.png",
+         "result": {
+          "outcome": "loss",
+          "gameWins": 0
+         },
+         "record": {
+          "wins": 1,
+          "losses": 2
+         }
+        }
+       ],
+       "strategy": {
+        "type": "bestOf",
+        "count": 5
+       }
+      }
+     },
+     {
+      "startTime": "2026-07-03T08:00:00Z",
+      "state": "completed",
+      "type": "match",
+      "blockName": "Knockouts",
+      "league": {
+       "name": "MSI",
+       "slug": "msi"
+      },
+      "match": {
+       "id": "115570934355614545",
+       "flags": [
+        "hasVod"
+       ],
+       "teams": [
+        {
+         "name": "TOP ESPORTS",
+         "code": "TES",
+         "image": "http://static.lolesports.com/teams/1592592064571_TopEsportsTES-01-FullonDark.png",
+         "result": {
+          "outcome": "loss",
+          "gameWins": 2
+         },
+         "record": {
+          "wins": 0,
+          "losses": 2
+         }
+        },
+        {
+         "name": "G2 Esports",
+         "code": "G2",
+         "image": "http://static.lolesports.com/teams/G2-FullonDark.png",
+         "result": {
+          "outcome": "win",
+          "gameWins": 3
+         },
+         "record": {
+          "wins": 2,
+          "losses": 2
+         }
+        }
+       ],
+       "strategy": {
+        "type": "bestOf",
+        "count": 5
+       }
+      }
+     },
+     {
+      "startTime": "2026-07-04T03:00:00Z",
+      "state": "completed",
+      "type": "match",
+      "blockName": "Knockouts",
+      "league": {
+       "name": "MSI",
+       "slug": "msi"
+      },
+      "match": {
+       "id": "115570934355614533",
+       "flags": [
+        "hasVod"
+       ],
+       "teams": [
+        {
+         "name": "FURIA",
+         "code": "FUR",
+         "image": "http://static.lolesports.com/teams/FURIA---black.png",
+         "result": {
+          "outcome": "loss",
+          "gameWins": 0
+         },
+         "record": {
+          "wins": 0,
+          "losses": 2
+         }
+        },
+        {
+         "name": "LYON",
+         "code": "LYON",
+         "image": "http://static.lolesports.com/teams/1743717443673_isotypelyon-03.png",
+         "result": {
+          "outcome": "win",
+          "gameWins": 3
+         },
+         "record": {
+          "wins": 3,
+          "losses": 2
+         }
+        }
+       ],
+       "strategy": {
+        "type": "bestOf",
+        "count": 5
+       }
+      }
+     },
+     {
+      "startTime": "2026-07-04T08:00:00Z",
+      "state": "completed",
+      "type": "match",
+      "blockName": "Knockouts",
+      "league": {
+       "name": "MSI",
+       "slug": "msi"
+      },
+      "match": {
+       "id": "115570934355614527",
+       "flags": [
+        "hasVod"
+       ],
+       "teams": [
+        {
+         "name": "T1",
+         "code": "T1",
+         "image": "http://static.lolesports.com/teams/1726801573959_539px-T1_2019_full_allmode.png",
+         "result": {
+          "outcome": "loss",
+          "gameWins": 2
+         },
+         "record": {
+          "wins": 1,
+          "losses": 2
+         }
+        },
+        {
+         "name": "BILIBILI GAMING",
+         "code": "BLG",
+         "image": "http://static.lolesports.com/teams/1682322954525_Bilibili_Gaming_logo_20211.png",
+         "result": {
+          "outcome": "win",
+          "gameWins": 3
+         },
+         "record": {
+          "wins": 3,
+          "losses": 1
+         }
+        }
+       ],
+       "strategy": {
+        "type": "bestOf",
+        "count": 5
+       }
+      }
+     },
+     {
+      "startTime": "2026-07-05T03:00:00Z",
+      "state": "completed",
+      "type": "match",
+      "blockName": "Knockouts",
+      "league": {
+       "name": "MSI",
+       "slug": "msi"
+      },
+      "match": {
+       "id": "115570934355614569",
+       "flags": [
+        "hasVod",
+        "isSpoiler"
+       ],
+       "teams": [
+        {
+         "name": "Team Secret Whales",
+         "code": "TSW",
+         "image": "http://static.lolesports.com/teams/1774598000328_White_EyeText_600p.png",
+         "result": {
+          "outcome": "win",
+          "gameWins": 3
+         },
+         "record": {
+          "wins": 1,
+          "losses": 2
+         }
+        },
+        {
+         "name": "TOP ESPORTS",
+         "code": "TES",
+         "image": "http://static.lolesports.com/teams/1592592064571_TopEsportsTES-01-FullonDark.png",
+         "result": {
+          "outcome": "loss",
+          "gameWins": 1
+         },
+         "record": {
+          "wins": 0,
+          "losses": 2
+         }
+        }
+       ],
+       "strategy": {
+        "type": "bestOf",
+        "count": 5
+       }
+      }
+     },
+     {
+      "startTime": "2026-07-05T08:00:00Z",
+      "state": "completed",
+      "type": "match",
+      "blockName": "Knockouts",
+      "league": {
+       "name": "MSI",
+       "slug": "msi"
+      },
+      "match": {
+       "id": "115570934355614557",
+       "flags": [
+        "hasVod",
+        "isSpoiler"
+       ],
+       "teams": [
+        {
+         "name": "Hanwha Life Esports",
+         "code": "HLE",
+         "image": "http://static.lolesports.com/teams/1631819564399_hle-2021-worlds.png",
+         "result": {
+          "outcome": "win",
+          "gameWins": 3
+         },
+         "record": {
+          "wins": 4,
+          "losses": 1
+         }
+        },
+        {
+         "name": "G2 Esports",
+         "code": "G2",
+         "image": "http://static.lolesports.com/teams/G2-FullonDark.png",
+         "result": {
+          "outcome": "loss",
+          "gameWins": 0
+         },
+         "record": {
+          "wins": 2,
+          "losses": 2
+         }
+        }
+       ],
+       "strategy": {
+        "type": "bestOf",
+        "count": 5
+       }
+      }
+     },
+     {
+      "startTime": "2026-07-06T03:00:00Z",
+      "state": "completed",
+      "type": "match",
+      "blockName": "Knockouts",
+      "league": {
+       "name": "MSI",
+       "slug": "msi"
+      },
+      "match": {
+       "id": "115570934355614551",
+       "flags": [
+        "hasVod",
+        "isSpoiler"
+       ],
+       "teams": [
+        {
+         "name": "BILIBILI GAMING",
+         "code": "BLG",
+         "image": "http://static.lolesports.com/teams/1682322954525_Bilibili_Gaming_logo_20211.png",
+         "result": {
+          "outcome": "win",
+          "gameWins": 3
+         },
+         "record": {
+          "wins": 3,
+          "losses": 1
+         }
+        },
+        {
+         "name": "LYON",
+         "code": "LYON",
+         "image": "http://static.lolesports.com/teams/1743717443673_isotypelyon-03.png",
+         "result": {
+          "outcome": "loss",
+          "gameWins": 0
+         },
+         "record": {
+          "wins": 3,
+          "losses": 2
+         }
+        }
+       ],
+       "strategy": {
+        "type": "bestOf",
+        "count": 5
+       }
+      }
+     },
+     {
+      "startTime": "2026-07-06T08:00:00Z",
+      "state": "completed",
+      "type": "match",
+      "blockName": "Knockouts",
+      "league": {
+       "name": "MSI",
+       "slug": "msi"
+      },
+      "match": {
+       "id": "115570934355614563",
+       "flags": [
+        "hasVod",
+        "isSpoiler"
+       ],
+       "teams": [
+        {
+         "name": "T1",
+         "code": "T1",
+         "image": "http://static.lolesports.com/teams/1726801573959_539px-T1_2019_full_allmode.png",
+         "result": {
+          "outcome": "win",
+          "gameWins": 3
+         },
+         "record": {
+          "wins": 1,
+          "losses": 2
+         }
+        },
+        {
+         "name": "FURIA",
+         "code": "FUR",
+         "image": "http://static.lolesports.com/teams/FURIA---black.png",
+         "result": {
+          "outcome": "loss",
+          "gameWins": 0
+         },
+         "record": {
+          "wins": 0,
+          "losses": 2
+         }
+        }
+       ],
+       "strategy": {
+        "type": "bestOf",
+        "count": 5
+       }
+      }
+     },
+     {
+      "startTime": "2026-07-08T03:00:00Z",
+      "state": "completed",
+      "type": "match",
+      "blockName": "Knockouts",
+      "league": {
+       "name": "MSI",
+       "slug": "msi"
+      },
+      "match": {
+       "id": "115570934355614587",
+       "flags": [
+        "hasVod",
+        "isSpoiler"
+       ],
+       "teams": [
+        {
+         "name": "LYON",
+         "code": "LYON",
+         "image": "http://static.lolesports.com/teams/1743717443673_isotypelyon-03.png",
+         "result": {
+          "outcome": "win",
+          "gameWins": 3
+         },
+         "record": {
+          "wins": 3,
+          "losses": 2
+         }
+        },
+        {
+         "name": "Team Secret Whales",
+         "code": "TSW",
+         "image": "http://static.lolesports.com/teams/1774598000328_White_EyeText_600p.png",
+         "result": {
+          "outcome": "loss",
+          "gameWins": 0
+         },
+         "record": {
+          "wins": 1,
+          "losses": 2
+         }
+        }
+       ],
+       "strategy": {
+        "type": "bestOf",
+        "count": 5
+       }
+      }
+     },
+     {
+      "startTime": "2026-07-08T08:00:00Z",
+      "state": "completed",
+      "type": "match",
+      "blockName": "Knockouts",
+      "league": {
+       "name": "MSI",
+       "slug": "msi"
+      },
+      "match": {
+       "id": "115570934355614581",
+       "flags": [
+        "hasVod",
+        "isSpoiler"
+       ],
+       "teams": [
+        {
+         "name": "G2 Esports",
+         "code": "G2",
+         "image": "http://static.lolesports.com/teams/G2-FullonDark.png",
+         "result": {
+          "outcome": "win",
+          "gameWins": 3
+         },
+         "record": {
+          "wins": 2,
+          "losses": 2
+         }
+        },
+        {
+         "name": "T1",
+         "code": "T1",
+         "image": "http://static.lolesports.com/teams/1726801573959_539px-T1_2019_full_allmode.png",
+         "result": {
+          "outcome": "loss",
+          "gameWins": 1
+         },
+         "record": {
+          "wins": 1,
+          "losses": 2
+         }
+        }
+       ],
+       "strategy": {
+        "type": "bestOf",
+        "count": 5
+       }
+      }
+     },
+     {
+      "startTime": "2026-07-09T08:00:00Z",
+      "state": "completed",
+      "type": "match",
+      "blockName": "Knockouts",
+      "league": {
+       "name": "MSI",
+       "slug": "msi"
+      },
+      "match": {
+       "id": "115570934355614575",
+       "flags": [
+        "hasVod",
+        "isSpoiler"
+       ],
+       "teams": [
+        {
+         "name": "BILIBILI GAMING",
+         "code": "BLG",
+         "image": "http://static.lolesports.com/teams/1682322954525_Bilibili_Gaming_logo_20211.png",
+         "result": {
+          "outcome": "win",
+          "gameWins": 3
+         },
+         "record": {
+          "wins": 3,
+          "losses": 1
+         }
+        },
+        {
+         "name": "Hanwha Life Esports",
+         "code": "HLE",
+         "image": "http://static.lolesports.com/teams/1631819564399_hle-2021-worlds.png",
+         "result": {
+          "outcome": "loss",
+          "gameWins": 1
+         },
+         "record": {
+          "wins": 4,
+          "losses": 1
+         }
+        }
+       ],
+       "strategy": {
+        "type": "bestOf",
+        "count": 5
+       }
+      }
+     },
+     {
+      "startTime": "2026-07-10T08:00:00Z",
+      "state": "completed",
+      "type": "match",
+      "blockName": "Knockouts",
+      "league": {
+       "name": "MSI",
+       "slug": "msi"
+      },
+      "match": {
+       "id": "115570934355614593",
+       "flags": [
+        "hasVod",
+        "isSpoiler"
+       ],
+       "teams": [
+        {
+         "name": "G2 Esports",
+         "code": "G2",
+         "image": "http://static.lolesports.com/teams/G2-FullonDark.png",
+         "result": {
+          "outcome": "loss",
+          "gameWins": 0
+         },
+         "record": {
+          "wins": 2,
+          "losses": 2
+         }
+        },
+        {
+         "name": "LYON",
+         "code": "LYON",
+         "image": "http://static.lolesports.com/teams/1743717443673_isotypelyon-03.png",
+         "result": {
+          "outcome": "win",
+          "gameWins": 3
+         },
+         "record": {
+          "wins": 3,
+          "losses": 2
+         }
+        }
+       ],
+       "strategy": {
+        "type": "bestOf",
+        "count": 5
+       }
+      }
+     },
+     {
+      "startTime": "2026-07-11T08:00:00Z",
+      "state": "completed",
+      "type": "match",
+      "blockName": "Knockouts",
+      "league": {
+       "name": "MSI",
+       "slug": "msi"
+      },
+      "match": {
+       "id": "115570934355614599",
+       "flags": [
+        "hasVod",
+        "isSpoiler"
+       ],
+       "teams": [
+        {
+         "name": "LYON",
+         "code": "LYON",
+         "image": "http://static.lolesports.com/teams/1743717443673_isotypelyon-03.png",
+         "result": {
+          "outcome": "loss",
+          "gameWins": 2
+         },
+         "record": {
+          "wins": 3,
+          "losses": 2
+         }
+        },
+        {
+         "name": "Hanwha Life Esports",
+         "code": "HLE",
+         "image": "http://static.lolesports.com/teams/1631819564399_hle-2021-worlds.png",
+         "result": {
+          "outcome": "win",
+          "gameWins": 3
+         },
+         "record": {
+          "wins": 4,
+          "losses": 1
+         }
+        }
+       ],
+       "strategy": {
+        "type": "bestOf",
+        "count": 5
+       }
+      }
+     },
+     {
+      "startTime": "2026-07-12T06:00:00Z",
+      "state": "completed",
+      "type": "match",
+      "blockName": "Finals",
+      "league": {
+       "name": "MSI",
+       "slug": "msi"
+      },
+      "match": {
+       "id": "115570934355614605",
+       "flags": [
+        "hasVod",
+        "isSpoiler"
+       ],
+       "teams": [
+        {
+         "name": "BILIBILI GAMING",
+         "code": "BLG",
+         "image": "http://static.lolesports.com/teams/1682322954525_Bilibili_Gaming_logo_20211.png",
+         "result": {
+          "outcome": "loss",
+          "gameWins": 2
+         },
+         "record": {
+          "wins": 3,
+          "losses": 1
+         }
+        },
+        {
+         "name": "Hanwha Life Esports",
+         "code": "HLE",
+         "image": "http://static.lolesports.com/teams/1631819564399_hle-2021-worlds.png",
+         "result": {
+          "outcome": "win",
+          "gameWins": 3
+         },
+         "record": {
+          "wins": 4,
+          "losses": 1
+         }
+        }
+       ],
+       "strategy": {
+        "type": "bestOf",
+        "count": 5
+       }
+      }
+     }
+    ]
+   }
+  }
+ }
+}
