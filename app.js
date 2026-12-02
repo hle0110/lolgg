@@ -1746,11 +1746,24 @@ function pickTournamentByStatus(tournaments, status) {
 }
 
 let lastTabContentHtml = null;
-function setTabContent(html) {
+function setTabContent(html, shownHtml) {
   if (html === lastTabContentHtml) return false;
   lastTabContentHtml = html;
-  tabContentEl.innerHTML = html;
+  tabContentEl.innerHTML = shownHtml || html;
   return true;
+}
+function setPagedTabContent(prefixHtml, blocks, pageSize) {
+  const items = (from) => blocks.slice(from, from + pageSize).map((b) => `<div class="pg-item">${b}</div>`).join("");
+  const button = blocks.length > pageSize ? `<button class="load-more-btn">Show more</button>` : "";
+  if (!setTabContent(prefixHtml + blocks.join(""), `${prefixHtml}<div class="pg-list">${items(0)}</div>${button}`)) return;
+  const btn = tabContentEl.querySelector(".load-more-btn");
+  if (!btn) return;
+  let shown = pageSize;
+  btn.addEventListener("click", () => {
+    btn.previousElementSibling.insertAdjacentHTML("beforeend", items(shown));
+    shown += pageSize;
+    if (shown >= blocks.length) btn.remove();
+  });
 }
 async function loadTournamentsTab(silent = false) {
   if (!silent) setTabContent(`<p class="loading">Loading tournaments…</p>`);
@@ -1884,7 +1897,7 @@ async function loadScheduleTab(state, silent = false) {
     const calendarBtn = upcomingForCalendar.length
       ? `<button type="button" class="league-pill calendar-all-btn" title="Downloads a calendar file. Times can change, so download again later for updates.">Add these ${upcomingForCalendar.length} matches to calendar</button>`
       : "";
-    if (setTabContent(calendarBtn + paginatedBlocksHtml(dayBlocks, 5))) wirePagination(tabContentEl);
+    setPagedTabContent(calendarBtn, dayBlocks, 5);
   } catch (err) {
     console.error(err);
     if (!silent) setTabContent(`<p class="idle">Couldn't load the schedule right now.</p>`);
