@@ -402,6 +402,40 @@ async function fetchScheduleRaw(params) {
     newer: schedule.pages ? schedule.pages.newer : null,
   };
 }
+const SCHEDULE_AWAITED_OLDER_PAGES = 2;
+const SCHEDULE_MAX_OLDER_PAGES = 16;
+const OLDER_PAGE_CACHE_MS = 6 * 60 * 60 * 1000;
+const historyLoading = new Set();
+function olderPageKey(leagueId, token) {
+  return `older:${leagueId || "all"}:${token}`;
+}
+function olderPageIsCached(leagueId, token) {
+  const hit = cache.get(olderPageKey(leagueId, token));
+  return !!hit && hit.expiresAt > Date.now();
+}
+async function walkOlderPages(baseParams, leagueId, startToken, addAll, awaitedPages) {
+  let token = startToken;
+  for (let i = 0; token && i < SCHEDULE_MAX_OLDER_PAGES; i++) {
+    if (i >= awaitedPages && !olderPageIsCached(leagueId, token)) return token;
+    const page = await cached(olderPageKey(leagueId, token), OLDER_PAGE_CACHE_MS, () => fetchScheduleRaw({ ...baseParams, pageToken: token }));
+    if (page.events.length && page.events.every((e) => !isOnOrAfterCutoff(e.startTime))) return null;
+    addAll(page.events);
+    token = page.older;
+  }
+  return null;
+}
+async function loadOlderHistory(baseParams, leagueId, startToken) {
+  const key = olderPageKey(leagueId, startToken);
+  if (historyLoading.has(key)) return;
+  historyLoading.add(key);
+  try {
+    await walkOlderPages(baseParams, leagueId, startToken, () => {}, Infinity);
+    cache.delete(leagueId ? `schedule:${leagueId}` : "schedule:");
+  } catch {
+  } finally {
+    historyLoading.delete(key);
+  }
+}
 async function fetchScheduleFreshForLeague(leagueId) {
   const baseParams = leagueId ? { leagueId } : {};
   const byId = new Map();
@@ -423,14 +457,8 @@ async function fetchScheduleFreshForLeague(leagueId) {
       }
     })(),
     (async () => {
-      let olderToken = basePage.older;
-      for (let i = 0; olderToken && i < 4; i++) {
-        const older = await fetchScheduleRaw({ ...baseParams, pageToken: olderToken });
-
-        if (older.events.length && older.events.every((e) => !isOnOrAfterCutoff(e.startTime))) break;
-        addAll(older.events);
-        olderToken = older.older;
-      }
+      const rest = await walkOlderPages(baseParams, leagueId, basePage.older, addAll, SCHEDULE_AWAITED_OLDER_PAGES);
+      if (rest) loadOlderHistory(baseParams, leagueId, rest);
     })(),
   ]);
   return [...byId.values()];
@@ -1753,14 +1781,17 @@ function setTabContent(html, shownHtml) {
   return true;
 }
 function setPagedTabContent(prefixHtml, blocks, pageSize) {
-  const items = (from) => blocks.slice(from, from + pageSize).map((b) => `<div class="pg-item">${b}</div>`).join("");
-  const button = blocks.length > pageSize ? `<button class="load-more-btn">Show more</button>` : "";
-  if (!setTabContent(prefixHtml + blocks.join(""), `${prefixHtml}<div class="pg-list">${items(0)}</div>${button}`)) return;
+  const view = homeQuery();
+  const kept = tabContentEl.dataset.pagedView === view ? tabContentEl.querySelectorAll(".pg-item").length : 0;
+  let shown = Math.min(blocks.length, Math.max(pageSize, kept));
+  const items = (from, to) => blocks.slice(from, to).map((b) => `<div class="pg-item">${b}</div>`).join("");
+  const button = blocks.length > shown ? `<button class="load-more-btn">Show more</button>` : "";
+  if (!setTabContent(prefixHtml + blocks.join(""), `${prefixHtml}<div class="pg-list">${items(0, shown)}</div>${button}`)) return;
+  tabContentEl.dataset.pagedView = view;
   const btn = tabContentEl.querySelector(".load-more-btn");
   if (!btn) return;
-  let shown = pageSize;
   btn.addEventListener("click", () => {
-    btn.previousElementSibling.insertAdjacentHTML("beforeend", items(shown));
+    btn.previousElementSibling.insertAdjacentHTML("beforeend", items(shown, shown + pageSize));
     shown += pageSize;
     if (shown >= blocks.length) btn.remove();
   });

@@ -78,7 +78,7 @@ async function home(status, fx, nowIso) {
   newest.blockName = "Grand Final";
   r.state.schedule = changed;
   await r.refresh();
-  check("When the data changes, the list is rebuilt from the newest day with the new data", r.days() === 5 && !!r.more() && /Grand Final/.test(r.tab.querySelector(".schedule-row").textContent));
+  check("When the data changes, the list shows the new data and keeps the days already expanded", r.days() === all.length || r.days() > 5 ? /Grand Final/.test(r.tab.querySelector(".schedule-row").textContent) && r.ids().length === done.length : false);
 
   const up = await home("upcoming", SWISS, "2026-10-26T13:40:00Z");
   const coming = SWISS.schedule.data.schedule.events.filter((e) => e.state === "unstarted" && e.startTime >= "2026-10-26");
