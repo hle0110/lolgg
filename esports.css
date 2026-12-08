@@ -586,7 +586,7 @@ a.team-card:hover {
   align-items: center;
   gap: 12px;
   background: var(--panel);
-  border-left: 4px solid var(--muted);
+  border: 1px solid var(--border);
   border-radius: 8px;
   padding: 10px 14px;
   margin-bottom: 8px;
@@ -599,9 +599,7 @@ a.team-card:hover {
 .schedule-row:hover {
   background: var(--panel-hover);
 }
-.schedule-row.inProgress { border-left-color: var(--red-team); background: linear-gradient(90deg, rgba(224, 86, 86, 0.08), var(--panel) 40%); }
-.schedule-row.completed { border-left-color: var(--border-muted-strong); }
-.schedule-row.unstarted { border-left-color: var(--blue-team); }
+.schedule-row.inProgress { border-color: var(--red-team); background: linear-gradient(90deg, rgba(224, 86, 86, 0.08), var(--panel) 40%); }
 
 .league-logo {
   width: 24px;
@@ -1091,7 +1089,7 @@ a.bracket-match:hover {
 .bracket-lane {
   margin-bottom: 18px;
   padding-left: 10px;
-  border-left: 3px solid var(--border);
+  border-left: 1px solid var(--border);
 }
 .bracket-lane-upper {
   border-left-color: var(--gold);
@@ -1467,7 +1465,7 @@ a.bracket-match:hover {
 .event-toast {
   background: var(--panel);
   border: 1px solid var(--border);
-  border-left: 3px solid var(--gold);
+  border: 1px solid var(--gold);
   border-radius: 6px;
   padding: 8px 12px;
   font-size: 13px;
@@ -1485,12 +1483,12 @@ a.bracket-match:hover {
   opacity: 0;
   transform: translateX(16px);
 }
-.event-toast-kill { border-left-color: #e05252; }
-.event-toast-tower { border-left-color: #d6a656; }
-.event-toast-dragon { border-left-color: #7a52d6; }
-.event-toast-baron { border-left-color: #7a52d6; }
-.event-toast-start { border-left-color: #4caf6f; }
-.event-toast-end { border-left-color: var(--gold); }
+.event-toast-kill { border-color: #e05252; }
+.event-toast-tower { border-color: #d6a656; }
+.event-toast-dragon { border-color: #7a52d6; }
+.event-toast-baron { border-color: #7a52d6; }
+.event-toast-start { border-color: #4caf6f; }
+.event-toast-end { border-color: var(--gold); }
 @media (max-width: 560px) {
   .event-toast-container {
     top: auto;

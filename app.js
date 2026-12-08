@@ -3726,7 +3726,7 @@ document.addEventListener("click", (ev) => {
   if (!chip) return;
   const grid = chip.closest(".bracket-v3-section").querySelector(".bracket-grid");
   const col = grid && grid.querySelector(`.bracket-column[style*="grid-column:${chip.dataset.col};"]`);
-  if (col) grid.scrollTo({ left: col.offsetLeft - grid.offsetLeft, behavior: "smooth" });
+  if (col) grid.scrollTo({ left: col.offsetLeft - grid.offsetLeft, behavior: window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 });
 document.addEventListener("change", (ev) => {
   const sel = ev.target && ev.target.closest ? ev.target.closest(".bracket-follow") : null;
