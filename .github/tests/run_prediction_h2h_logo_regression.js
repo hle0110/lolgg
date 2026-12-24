@@ -66,37 +66,33 @@ function rawEvent(id, state, startTimeIso, teamA, teamB, leagueImage) {
   window.eval(fs.readFileSync("/tmp/jsdomtest/app.js", "utf8"));
   await new Promise((r) => setTimeout(r, 30));
 
-  // ============ AI Prediction: ONE blended percentage combining recent form + head-to-head ============
+  // ============ AI Prediction: ONE percentage from opponent-adjusted ratings ============
   const t1 = { code: "T1", name: "T1" };
   const gen = { code: "GEN", name: "Gen.G" };
-  check("Overall recent form is confirmed tied (50/50) before checking the head-to-head blend", window.recentWinRate("T1", 20).winRatePct === window.recentWinRate("GEN", 20).winRatePct);
+  check("Overall recent form is confirmed tied (50/50) before comparing ratings", window.recentWinRate("T1", 20).winRatePct === window.recentWinRate("GEN", 20).winRatePct);
   const pctTied = window.computePredictionPct([t1, gen], null);
   check("computePredictionPct returns a single pctA/pctB pair, not two separate signals", typeof pctTied.pctA === "number" && pctTied.pctA + pctTied.pctB === 100);
-  check("With tied recent form (50/50) but a 3-0 head-to-head sweep, T1's blended percentage is pulled well above 50%", pctTied.pctA === 73 && pctTied.pctB === 27);
+  check("With tied recent form (50/50), T1's three wins over GEN itself make T1 the favorite", pctTied.pctA > 50);
   const predictionTied = window.predictionHtml([t1, gen], null);
-  check("The rendered prediction shows a single percentage bar with both teams' numbers", predictionTied.includes('class="prediction-bar"') && predictionTied.includes("T1 73%") && predictionTied.includes("GEN 27%"));
-  check("The prediction text names the favored team with its percentage, plus both underlying bases (form and head-to-head) in one place", predictionTied.includes("T1 favored 73% to win") && predictionTied.includes("Recent form:") && predictionTied.includes("Head-to-head: T1 3-0 GEN"));
+  check("The rendered prediction shows a single percentage bar with both teams' numbers", predictionTied.includes('class="prediction-bar"') && predictionTied.includes(`T1 ${pctTied.pctA}%`) && predictionTied.includes(`GEN ${pctTied.pctB}%`));
+  check("The prediction text names the favored team with its percentage, plus both underlying bases (form and head-to-head) in one place", predictionTied.includes(`T1 favored ${pctTied.pctA}% to win`) && predictionTied.includes("Recent form:") && predictionTied.includes("Head-to-head: T1 3-0 GEN"));
 
   // Pair with a clear recent-form gap and NO head-to-head history at all (KC beat T1 once, 100%; BLG
   // lost to GEN once, 0%; KC and BLG never played each other in this fixture).
   const kc = { code: "KC", name: "Karmine Corp" };
   const blg = { code: "BLG", name: "Bilibili Gaming" };
   const pctFormOnly = window.computePredictionPct([kc, blg], null);
-  check("With no head-to-head data at all, the blend falls back to pure (clamped) recent form", pctFormOnly.pctA === 92 && pctFormOnly.pctB === 8);
+  check("With no head-to-head data, one win against one loss gives only a slight favorite", pctFormOnly.pctA > 50 && pctFormOnly.pctA < 60);
   const predictionFormBased = window.predictionHtml([kc, blg], null);
-  check("The rendered prediction names KC as favored and omits a head-to-head line when there isn't one", predictionFormBased.includes("KC favored 92% to win") && !/head-to-head/i.test(predictionFormBased));
+  check("The rendered prediction names KC as favored and omits a head-to-head line when there isn't one", predictionFormBased.includes(`KC favored ${pctFormOnly.pctA}% to win`) && !/head-to-head/i.test(predictionFormBased));
 
   const predictionNoHistory = window.predictionHtml([{ code: "ZZZ", name: "Unknown A" }, { code: "YYY", name: "Unknown B" }], null);
   check("Two teams with zero history of any kind still get the original no-data message", predictionNoHistory.includes("nothing to base a prediction on"));
   check("computePredictionPct returns null (not a broken 50/50 guess) when there's no data at all", window.computePredictionPct([{ code: "ZZZ" }, { code: "YYY" }], null) === null);
 
-  // currentEventId exclusion still works the same way for the prediction's head-to-head component as
-  // it does for the H2H list itself - excluding one of T1's 3 wins over GEN leaves a 2-0 record
-  // (weaker signal, weighted less at only 2 meetings). Form is also taken as of that match's start, so
-  // h2h-3 itself no longer counts for either team: T1 2W-3L (40%), GEN 3W-2L (60%), form share 40,
-  // blended with the 2-0 head-to-head at weight 0.3 gives 58. T1 stays favored.
+  // The estimate is taken as of the match's own start, so h2h-3 itself never counts.
   const pctExcludingCurrent = window.computePredictionPct([t1, gen], "h2h-3");
-  check("Excluding the current match from an otherwise-decisive head-to-head record changes the blended percentage", pctExcludingCurrent.pctA === 58 && pctExcludingCurrent.h2hGames.length === 2);
+  check("The current match never feeds its own estimate", pctExcludingCurrent.pctA < pctTied.pctA && pctExcludingCurrent.h2hGames.length === 2);
 
   // ============ Head-to-head rows show the tournament/league logo on the left ============
   const h2hHtml = window.headToHeadHtml([t1, gen], null);

@@ -322,6 +322,10 @@ function seriesWinThreshold(bestOf) {
 function deriveMissingOutcomes(teams, bestOf) {
   if (!teams || teams.length !== 2) return teams;
   const [a, b] = teams;
+  if (bestOf > 0 && a.gameWins === bestOf / 2 && b.gameWins === bestOf / 2) {
+    for (const t of teams) t.outcome = t.outcome || "tie";
+    return teams;
+  }
   const bothScored = typeof a.gameWins === "number" && typeof b.gameWins === "number" && a.gameWins !== b.gameWins;
   if (!bothScored) return teams;
   const threshold = seriesWinThreshold(bestOf);
@@ -350,7 +354,7 @@ function isMatchEvent(e) {
 }
 
 function seriesOutcomeDecided(teams) {
-  return !!(teams && teams.length && teams.every((t) => t.outcome === "win" || t.outcome === "loss"));
+  return !!(teams && teams.length && teams.every((t) => ["win", "loss", "tie"].includes(t.outcome)));
 }
 function seriesInProgressByScore(teams) {
   return !!(teams && teams.length && teams.some((t) => t.gameWins > 0) && !seriesOutcomeDecided(teams));
@@ -405,7 +409,7 @@ async function fetchScheduleRaw(params) {
 const SCHEDULE_AWAITED_OLDER_PAGES = 2;
 const SCHEDULE_MAX_OLDER_PAGES = 16;
 const OLDER_PAGE_CACHE_MS = 6 * 60 * 60 * 1000;
-const historyLoading = new Set();
+const historyLoading = new Map();
 function olderPageKey(leagueId, token) {
   return `older:${leagueId || "all"}:${token}`;
 }
@@ -424,17 +428,13 @@ async function walkOlderPages(baseParams, leagueId, startToken, addAll, awaitedP
   }
   return null;
 }
-async function loadOlderHistory(baseParams, leagueId, startToken) {
-  const key = olderPageKey(leagueId, startToken);
-  if (historyLoading.has(key)) return;
-  historyLoading.add(key);
-  try {
-    await walkOlderPages(baseParams, leagueId, startToken, () => {}, Infinity);
-    cache.delete(leagueId ? `schedule:${leagueId}` : "schedule:");
-  } catch {
-  } finally {
-    historyLoading.delete(key);
-  }
+function loadOlderHistory(baseParams, leagueId, startToken) {
+  if (historyLoading.has(leagueId)) return;
+  const loading = walkOlderPages(baseParams, leagueId, startToken, () => {}, Infinity)
+    .then(() => cache.delete(leagueId ? `schedule:${leagueId}` : "schedule:"))
+    .catch(() => {})
+    .finally(() => historyLoading.delete(leagueId));
+  historyLoading.set(leagueId, loading);
 }
 async function fetchScheduleFreshForLeague(leagueId) {
   const baseParams = leagueId ? { leagueId } : {};
@@ -639,7 +639,7 @@ async function loadTeamHistory(teamId) {
   return team;
 }
 async function teamIdForCode(code) {
-  const seen = scheduleCache.find((e) => e.teams.some((t) => t.code === code));
+  const seen = curatedFirst(scheduleCache).find((e) => e.teams.some((t) => t.code === code));
   const detail = seen ? await getEventDetails(seen.id).catch(() => null) : null;
   const team = (detail ? detail.teams.find((t) => t.code === code) : null) || WORLDS_2026_QUALIFIED.find((t) => t.code === code);
   return team ? team.id : null;
@@ -1294,9 +1294,14 @@ function wireFavoriteStarDelegation() {
   });
 }
 
+function curatedFirst(events) {
+  const curatedIds = new Set(curatedLeagues.map((l) => l.id));
+  const isCurated = (e) => !!e.league && curatedIds.has(e.league.id);
+  return [...events.filter(isCurated), ...events.filter((e) => !isCurated(e))];
+}
 function knownTeamsForSearch() {
   const byCode = new Map();
-  for (const e of scheduleCache) {
+  for (const e of curatedFirst(scheduleCache)) {
     for (const t of e.teams || []) {
       if (t.code && !byCode.has(t.code)) byCode.set(t.code, { code: t.code, name: t.name || t.code, image: t.image || null });
     }
@@ -2290,27 +2295,40 @@ function resultsCutoff(eventId) {
   const e = eventId ? scheduleCache.find((x) => x.id === eventId) : null;
   return e && e.startTime ? new Date(e.startTime).getTime() : Infinity;
 }
-function recentResults(teamCode, n = 20, before = Infinity) {
-  if (!teamCode) return [];
+function isTeam(t, team) {
+  if (typeof team === "string") return t.code === team;
+  return t.code === team.code && (!t.name || !team.name || t.name === team.name);
+}
+function recentResults(team, n = 20, before = Infinity) {
+  if (!team) return [];
   return scheduleCache
-    .filter((e) => e.state === "completed" && new Date(e.startTime).getTime() < before && e.teams.some((t) => t.code === teamCode))
+    .filter((e) => e.state === "completed" && new Date(e.startTime).getTime() < before && e.teams.some((t) => isTeam(t, team)))
     .sort((a, b) => new Date(b.startTime) - new Date(a.startTime))
     .slice(0, n);
 }
-function outcomeFor(e, teamCode) {
-  return e.teams.find((t) => t.code === teamCode).outcome;
+function outcomeFor(e, team) {
+  return e.teams.find((t) => isTeam(t, team)).outcome;
 }
-function recentFormHtml(teamCode, n = 20, before = Infinity) {
-  if (!teamCode) return "";
-  const results = recentResults(teamCode, n, before).map((e) => outcomeFor(e, teamCode));
+function formPipHtml(outcome) {
+  const known = outcome === "win" || outcome === "tie" ? outcome : "loss";
+  return `<span class="form-pip ${known}">${{ win: "W", tie: "T", loss: "L" }[known]}</span>`;
+}
+function recentFormHtml(team, n = 20, before = Infinity) {
+  if (!team) return "";
+  const results = recentResults(team, n, before).map((e) => outcomeFor(e, team));
   if (!results.length) return `<span class="form-empty">No recent results loaded</span>`;
-  return results.map((r) => `<span class="form-pip ${r}">${r === "win" ? "W" : "L"}</span>`).join("");
+  return results.map(formPipHtml).join("");
 }
-function recentWinRate(teamCode, n = 20, before = Infinity) {
-  const games = recentResults(teamCode, n, before);
+function recentWinRate(team, n = 20, before = Infinity) {
+  const games = recentResults(team, n, before);
   if (!games.length) return null;
-  const wins = games.filter((e) => outcomeFor(e, teamCode) === "win").length;
-  return { games: games.length, wins, winRatePct: Math.round((wins / games.length) * 100), leagueId: mainLeagueId(games) };
+  const outcomes = games.map((e) => outcomeFor(e, team));
+  const wins = outcomes.filter((o) => o === "win").length;
+  const ties = outcomes.filter((o) => o === "tie").length;
+  return { games: games.length, wins, ties, winRatePct: Math.round((wins / games.length) * 100), leagueId: mainLeagueId(games) };
+}
+function recordText(form) {
+  return `${form.wins}W-${form.games - form.wins - form.ties}L${form.ties ? `-${form.ties}T` : ""}`;
 }
 function mainLeagueId(games) {
   const counts = new Map();
@@ -2321,53 +2339,88 @@ function formComparable(formA, formB) {
   return !formA || !formB || formA.leagueId === formB.leagueId;
 }
 
-function headToHeadGames(codeA, codeB, currentEventId, n = 10) {
-  if (!codeA || !codeB) return [];
+function headToHeadGames(teamA, teamB, currentEventId, n = 10) {
+  if (!teamA || !teamB) return [];
+  const before = resultsCutoff(currentEventId);
   return scheduleCache
     .filter(
       (e) =>
         e.state === "completed" &&
         e.id !== currentEventId &&
-        new Date(e.startTime).getTime() < resultsCutoff(currentEventId) &&
-        e.teams.some((t) => t.code === codeA) &&
-        e.teams.some((t) => t.code === codeB)
+        new Date(e.startTime).getTime() < before &&
+        e.teams.some((t) => isTeam(t, teamA)) &&
+        e.teams.some((t) => isTeam(t, teamB))
     )
     .sort((a, b) => new Date(b.startTime) - new Date(a.startTime))
     .slice(0, n);
 }
+function headToHeadScore(games, a, b) {
+  return [a, b].map((team) => games.filter((e) => outcomeFor(e, team) === "win").length);
+}
 
+const RATING_STEP = 24;
+const REGION_RATING_STEP = 16;
+const NEW_YEAR_RATING_KEEP = 0.75;
+function gameWinChance(ratingGap) {
+  return 1 / (1 + 10 ** (-ratingGap / 400));
+}
+function seriesWinChance(gameChance, bestOf) {
+  const needed = seriesWinThreshold(bestOf) || 1;
+  let total = 0;
+  let ways = 1;
+  for (let losses = 0; losses < needed; losses++) {
+    total += ways * gameChance ** needed * (1 - gameChance) ** losses;
+    ways = (ways * (needed + losses)) / (losses + 1);
+  }
+  return total;
+}
+function ratingGapBefore(teamA, teamB, before) {
+  const teamRatings = new Map();
+  const regionRatings = new Map();
+  const entry = (t) => {
+    const key = `${t.code}|${t.name}`;
+    if (!teamRatings.has(key)) teamRatings.set(key, { team: t, rating: 0, year: null, leagues: new Map() });
+    return teamRatings.get(key);
+  };
+  const homeLeague = (r) => [...r.leagues].reduce((best, x) => (x[1] > best[1] ? x : best), [null, 0])[0];
+  const gap = (a, b, homeA, homeB) => a.rating - b.rating + (homeA === homeB ? 0 : (regionRatings.get(homeA) || 0) - (regionRatings.get(homeB) || 0));
+  const played = scheduleCache
+    .filter((e) => e.state === "completed" && e.league && e.teams.length === 2 && seriesOutcomeDecided(e.teams) && new Date(e.startTime).getTime() < before)
+    .sort((a, b) => new Date(a.startTime) - new Date(b.startTime));
+  for (const e of played) {
+    const year = new Date(e.startTime).getUTCFullYear();
+    const [a, b] = e.teams.map(entry);
+    for (const r of [a, b]) {
+      if (r.year !== null && r.year !== year) r.rating *= NEW_YEAR_RATING_KEEP;
+      r.year = year;
+    }
+    const homeA = homeLeague(a) || e.league.id;
+    const homeB = homeLeague(b) || e.league.id;
+    const winsA = e.teams[0].gameWins || 0;
+    const surprise = winsA - (winsA + (e.teams[1].gameWins || 0)) * gameWinChance(gap(a, b, homeA, homeB));
+    a.rating += RATING_STEP * surprise;
+    b.rating -= RATING_STEP * surprise;
+    if (homeA !== homeB) {
+      regionRatings.set(homeA, (regionRatings.get(homeA) || 0) + REGION_RATING_STEP * surprise);
+      regionRatings.set(homeB, (regionRatings.get(homeB) || 0) - REGION_RATING_STEP * surprise);
+    }
+    for (const r of [a, b]) r.leagues.set(e.league.id, (r.leagues.get(e.league.id) || 0) + 1);
+  }
+  const [a, b] = [teamA, teamB].map((team) => [...teamRatings.values()].find((r) => isTeam(r.team, team)));
+  return a && b ? gap(a, b, homeLeague(a), homeLeague(b)) : null;
+}
 function computePredictionPct(teams, currentEventId) {
   if (!teams || teams.length !== 2 || teams.some(isTbdPlaceholderTeam)) return null;
   const [a, b] = teams;
   const before = resultsCutoff(currentEventId);
-  const formA = recentWinRate(a.code, 20, before);
-  const formB = recentWinRate(b.code, 20, before);
-  const h2hGames = a.code && b.code ? headToHeadGames(a.code, b.code, currentEventId, 20) : [];
-  const h2hAWins = h2hGames.filter((e) => e.teams.find((t) => t.code === a.code)?.outcome === "win").length;
-  const h2hBWins = h2hGames.length - h2hAWins;
-
-  let formShareA = null;
-  if (formA && formB) {
-    const sum = formA.winRatePct + formB.winRatePct;
-    formShareA = sum > 0 ? (formA.winRatePct / sum) * 100 : 50;
-  }
-
-  const h2hShareA = h2hGames.length ? (h2hAWins / h2hGames.length) * 100 : null;
-
-  let pctA;
-  if (formShareA !== null && h2hShareA !== null) {
-    const h2hWeight = Math.min(0.5, h2hGames.length * 0.15);
-    pctA = formShareA * (1 - h2hWeight) + h2hShareA * h2hWeight;
-  } else if (formShareA !== null) {
-    pctA = formShareA;
-  } else if (h2hShareA !== null) {
-    pctA = h2hShareA;
-  } else {
-    return null;
-  }
-
-  pctA = Math.min(92, Math.max(8, Math.round(pctA)));
-  return { pctA, pctB: 100 - pctA, formA, formB, h2hGames, h2hAWins, h2hBWins };
+  const ratingGap = ratingGapBefore(a, b, before);
+  if (ratingGap === null) return null;
+  const event = scheduleCache.find((e) => e.id === currentEventId);
+  const chance = seriesWinChance(gameWinChance(ratingGap), event ? event.bestOf : null);
+  const pctA = Math.min(92, Math.max(8, Math.round(chance * 100)));
+  const h2hGames = headToHeadGames(a, b, currentEventId, 20);
+  const [h2hAWins, h2hBWins] = headToHeadScore(h2hGames, a, b);
+  return { pctA, pctB: 100 - pctA, formA: recentWinRate(a, 20, before), formB: recentWinRate(b, 20, before), h2hGames, h2hAWins, h2hBWins };
 }
 function predictionHtml(teams, currentEventId) {
   if (!teams || teams.length !== 2) return "";
@@ -2384,13 +2437,14 @@ function predictionHtml(teams, currentEventId) {
   }
   const { pctA, pctB, formA, formB, h2hGames, h2hAWins, h2hBWins } = result;
   const basisParts = [];
-  if (formA) basisParts.push(`${nameA} ${formA.wins}W-${formA.games - formA.wins}L in their last ${formA.games}`);
-  if (formB) basisParts.push(`${nameB} ${formB.wins}W-${formB.games - formB.wins}L in their last ${formB.games}`);
+  if (formA) basisParts.push(`${nameA} ${recordText(formA)} in their last ${formA.games}`);
+  if (formB) basisParts.push(`${nameB} ${recordText(formB)} in their last ${formB.games}`);
   const formBasis = basisParts.length ? `Recent form: ${basisParts.join(", ")}.` : "";
   const h2hBasis = h2hGames.length
     ? ` Head-to-head: ${nameA} ${h2hAWins}-${h2hBWins} ${nameB} over their last ${h2hGames.length} meeting${h2hGames.length === 1 ? "" : "s"}.`
     : "";
   const leagueNote = formComparable(formA, formB) ? "" : " These teams play in different leagues, so treat this as a rough guide.";
+  const methodNote = " Estimated before the match from earlier results, counting how strong each opponent was.";
   const favored = pctA === pctB ? "" : pctA > pctB ? nameA : nameB;
   return `
     <h3>Form estimate</h3>
@@ -2398,18 +2452,17 @@ function predictionHtml(teams, currentEventId) {
       <div class="prediction-bar-fill prediction-bar-a" style="width:${pctA}%">${pctA >= 20 ? `${nameA} ${pctA}%` : ""}</div>
       <div class="prediction-bar-fill prediction-bar-b" style="width:${pctB}%">${pctB >= 20 ? `${nameB} ${pctB}%` : ""}</div>
     </div>
-    <p class="prediction-basis">${favored ? `${favored} favored ${Math.max(pctA, pctB)}% to win. ` : ""}${formBasis}${h2hBasis}${leagueNote}</p>`;
+    <p class="prediction-basis">${favored ? `${favored} favored ${Math.max(pctA, pctB)}% to win. ` : ""}${formBasis}${h2hBasis}${methodNote}${leagueNote}</p>`;
 }
 function headToHeadHtml(teams, currentEventId) {
   if (!teams || teams.length !== 2) return "";
   const [a, b] = teams;
   if (!a.code || !b.code || teams.some(isTbdPlaceholderTeam)) return "";
-  const games = headToHeadGames(a.code, b.code, currentEventId, 10);
+  const games = headToHeadGames(a, b, currentEventId, 10);
   if (!games.length) {
     return `<h3>Head-to-Head</h3><p class="hint prediction-basis">No previous meetings between these two teams loaded yet.</p>`;
   }
-  const aWins = games.filter((e) => e.teams.find((t) => t.code === a.code)?.outcome === "win").length;
-  const bWins = games.length - aWins;
+  const [aWins, bWins] = headToHeadScore(games, a, b);
   const rows = games
     .map((e) => {
       const winnerCode = escapeHtml(e.teams.find((t) => t.outcome === "win")?.code);
@@ -2418,7 +2471,7 @@ function headToHeadHtml(teams, currentEventId) {
         ${leagueLogoHtml(e.league, "recent-match-league-logo")}
         <div class="match-teams">${teamHtml(e.teams.find((t) => t.code === a.code))}<div class="vs">vs</div>${teamHtml(e.teams.find((t) => t.code === b.code))}</div>
         <div class="match-meta">
-          <span class="hint">${winnerCode ? `${winnerCode} won` : ""}</span>
+          <span class="hint">${winnerCode ? `${winnerCode} won` : "Tie"}</span>
           <span class="match-time">${localTimeLabel(e.startTime)}</span>
         </div>
       </a>`;
@@ -2821,6 +2874,14 @@ function stopMatchPagePolling() {
   stopMatchPageCountdown();
 }
 let matchPageToken = 0;
+async function findEventInLeague(leagueId, eventId) {
+  await getSchedule([leagueId]);
+  if (!scheduleCache.some((e) => e.id === eventId)) {
+    await historyLoading.get(leagueId);
+    await getSchedule([leagueId]);
+  }
+  return scheduleCache.find((e) => e.id === eventId);
+}
 async function renderMatchPage(eventId) {
   const token = ++matchPageToken;
   stopMatchPagePolling();
@@ -2858,6 +2919,8 @@ async function renderMatchPage(eventId) {
       matchMainEl.innerHTML = `<a class="back-link" href="#/">&larr; Back to schedule</a><p class="idle">This match isn't available on lolgg.</p>`;
       return;
     }
+    const league = data && data.data.event.league;
+    if (league && league.id) event = await findEventInLeague(league.id, eventId).catch(() => undefined);
   }
   if (token !== matchPageToken) return;
   await paintMatchPage(eventId, event);
@@ -2931,7 +2994,7 @@ async function refreshMatchPage(eventId, event) {
 function recentFormRowsHtml(teams, eventId) {
   const before = resultsCutoff(eventId);
   return teams
-    .map((t) => `<div class="recent-form-row"><span class="form-team">${escapeHtml(t.code || t.name)}</span><span class="form-pips">${isTbdPlaceholderTeam(t) ? `<span class="form-empty">Not decided yet</span>` : recentFormHtml(t.code, 20, before)}</span></div>`)
+    .map((t) => `<div class="recent-form-row"><span class="form-team">${escapeHtml(t.code || t.name)}</span><span class="form-pips">${isTbdPlaceholderTeam(t) ? `<span class="form-empty">Not decided yet</span>` : recentFormHtml(t, 20, before)}</span></div>`)
     .join("");
 }
 function paintFormSlots(teams, eventId) {
@@ -2943,7 +3006,7 @@ function paintFormSlots(teams, eventId) {
 }
 async function loadMatchTeamHistory(eventId, teams) {
   const detail = await getEventDetails(eventId).catch(() => null);
-  const missing = ((detail && detail.teams) || []).filter((t) => t.id && !isTbdPlaceholderTeam(t) && recentResults(t.code, 20, resultsCutoff(eventId)).length < 20);
+  const missing = ((detail && detail.teams) || []).filter((t) => t.id && !isTbdPlaceholderTeam(t) && recentResults(t, 20, resultsCutoff(eventId)).length < 20);
   if (!missing.length) return;
   await Promise.all(missing.map((t) => loadTeamHistory(t.id)));
   const r = getRoute();
@@ -3923,25 +3986,25 @@ async function renderTournamentPage(leagueId, tournamentId) {
     }
   }, 30 * 1000);
 }
-function recentGamesForTeam(teamCode, n = 60) {
+function recentGamesForTeam(team, n = 60) {
   return scheduleCache
-    .filter((e) => e.state === "completed" && e.teams.some((t) => t.code === teamCode))
+    .filter((e) => e.state === "completed" && e.teams.some((t) => isTeam(t, team)))
     .sort((a, b) => new Date(b.startTime) - new Date(a.startTime))
     .slice(0, n)
     .map((e) => ({
       event: e,
-      self: e.teams.find((t) => t.code === teamCode),
-      opponent: e.teams.find((t) => t.code !== teamCode),
+      self: e.teams.find((t) => isTeam(t, team)),
+      opponent: e.teams.find((t) => !isTeam(t, team)),
     }));
 }
-function teamRecentGamesHtml(teamCode) {
-  const games = recentGamesForTeam(teamCode, 60);
+function teamRecentGamesHtml(team) {
+  const games = recentGamesForTeam(team, 60);
   if (!games.length) return `<p class="idle">No completed games loaded yet for this team.</p>`;
   const rows = games.map(({ event, self, opponent }) => {
     const opponentTeam = opponent || { name: "TBD", code: null, image: null, gameWins: null, outcome: null };
     return `
     <a class="game-row recent-match-row" href="#/match/${encodeURIComponent(event.id)}">
-      <span class="form-pip ${self.outcome === "win" ? "win" : "loss"}">${self.outcome === "win" ? "W" : "L"}</span>
+      ${formPipHtml(self.outcome)}
       <div class="match-teams">${teamHtml(self)}<div class="vs">vs</div>${teamHtml(opponentTeam)}</div>
       <div class="match-meta">
         <span class="hint">${event.bestOf ? `Bo${event.bestOf}` : ""}</span>
@@ -4052,7 +4115,7 @@ async function renderSeasonPage(slug) {
     <div class="tournaments-grid">${eventsHtml}</div>
     <h3>League splits</h3>
     ${splitsHtml}
-    <p class="hint">Riot says regional leagues will share their 2027 formats and schedules soon, and that First Stand: All In will change how Split 1 looks across regional leagues.</p>
+    <p class="hint">Regional leagues publish their 2027 schedules one by one, and each appears here once Riot lists it. Riot says that First Stand: All In will change how Split 1 looks across regional leagues.</p>
     ${seasonSourceHtml()}`;
   setFreshness(tournamentMainEl.querySelector("#tournament-freshness"), leagues.map((l) => fetchedAt("/getTournamentsForLeague", { leagueId: l.id })));
 }
@@ -4073,7 +4136,7 @@ async function renderTeamPage(teamCode) {
   } catch {
   }
   const fallbackTeam = (() => {
-    for (const e of scheduleCache) {
+    for (const e of curatedFirst(scheduleCache)) {
       const t = (e.teams || []).find((t) => t.code === teamCode);
       if (t) return t;
     }
@@ -4083,7 +4146,8 @@ async function renderTeamPage(teamCode) {
   const name = (details && details.name) || (fallbackTeam && fallbackTeam.name) || teamCode;
   const image = (details && details.image) || (fallbackTeam && fallbackTeam.image) || "";
   const teamForLogo = { name, image };
-  const winRate = recentWinRate(teamCode, 20);
+  const team = { code: teamCode, name: (fallbackTeam || details || {}).name };
+  const winRate = recentWinRate(team, 20);
   const liquipediaSearchUrl = `https://liquipedia.net/leagueoflegends/Special:Search?search=${encodeURIComponent(name)}`;
   const socialLinks = [
     details?.homeLeague?.name ? `<span class="hint">${escapeHtml(details.homeLeague.name)}${details.homeLeague.region ? ` · ${escapeHtml(details.homeLeague.region)}` : ""}</span>` : "",
@@ -4104,15 +4168,15 @@ async function renderTeamPage(teamCode) {
     <h3>Win Rate <span class="hint">(last ${winRate ? winRate.games : 0} completed games)</span></h3>
     ${
       winRate
-        ? `<p class="prediction-basis">${winRate.winRatePct}% (${winRate.wins}W-${winRate.games - winRate.wins}L)</p>`
+        ? `<p class="prediction-basis">${winRate.winRatePct}% (${recordText(winRate)})</p>`
         : `<p class="idle">No completed match history loaded yet for this team.</p>`
     }
     <h3>Recent Form <span class="hint">(last 20 results)</span></h3>
     <div class="recent-form-grid">
-      <div class="recent-form-row"><span class="form-team">${escapeHtml(name)}</span><span class="form-pips">${recentFormHtml(teamCode)}</span></div>
+      <div class="recent-form-row"><span class="form-team">${escapeHtml(name)}</span><span class="form-pips">${recentFormHtml(team)}</span></div>
     </div>
     <h3>Game History <span class="hint">(scores and VODs)</span></h3>
-    ${teamRecentGamesHtml(teamCode)}
+    ${teamRecentGamesHtml(team)}
     <a class="watch-link" href="${liquipediaSearchUrl}" target="_blank" rel="noopener">Full team page on Liquipedia ↗</a>
   `;
   wirePagination(teamMainEl);
