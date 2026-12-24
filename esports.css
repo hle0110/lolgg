@@ -1246,6 +1246,9 @@ a.bracket-match:hover {
   margin: 0 0 4px;
 }
 
+.prediction-basis a {
+  color: var(--gold);
+}
 .prediction-bar {
   display: flex;
   width: 100%;
@@ -1732,6 +1735,7 @@ a.seg-btn {
   display: none;
 }
 .hide-scores #live-chance-slot,
+.hide-scores #rating-slot,
 .hide-scores .prediction-log .match-meta .hint {
   display: none;
 }
@@ -1851,4 +1855,72 @@ a.seg-btn {
 }
 .share-btn {
   float: right;
+}
+.page-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0 12px;
+}
+a.league-pill {
+  text-decoration: none;
+}
+.page-controls .tz-select {
+  font-size: 14px;
+  padding: 8px;
+  max-width: 100%;
+}
+.rating-chart {
+  position: relative;
+}
+.rating-chart svg {
+  display: block;
+  width: 100%;
+  touch-action: pan-y;
+}
+.chart-grid {
+  stroke: var(--border-soft);
+}
+.chart-label {
+  fill: var(--muted);
+  font-size: 11px;
+}
+.chart-value {
+  fill: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+}
+.chart-line {
+  fill: none;
+  stroke: var(--blue-team);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.chart-dot {
+  fill: var(--blue-team);
+  stroke: var(--bg);
+  stroke-width: 2;
+}
+.chart-cursor {
+  stroke: var(--muted);
+}
+.chart-tooltip {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--text);
+  font-size: 12px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.chart-table summary {
+  color: var(--gold);
+  font-size: 12px;
+  cursor: pointer;
+  padding: 6px 0;
 }
