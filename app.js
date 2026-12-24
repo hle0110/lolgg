@@ -248,13 +248,24 @@ async function resolveEwcStreamForMatch(teams) {
 }
 const SCHEDULE_CACHE_MS = 90 * 1000;
 const cache = new Map();
+const cachePending = new Map();
 function cached(key, ttlMs, fn) {
   const hit = cache.get(key);
   if (hit && hit.expiresAt > Date.now()) return Promise.resolve(hit.value);
-  return fn().then((value) => {
-    cache.set(key, { value, expiresAt: Date.now() + ttlMs });
-    return value;
-  });
+  if (cachePending.has(key)) return cachePending.get(key);
+  const pending = fn()
+    .then((value) => {
+      cache.set(key, { value, expiresAt: Date.now() + ttlMs });
+      return value;
+    })
+    .finally(() => cachePending.delete(key));
+  cachePending.set(key, pending);
+  return pending;
+}
+function dropExpiredLiveStats() {
+  for (const [key, hit] of cache) {
+    if (/^(window|detailsfeed):/.test(key) && hit.expiresAt <= Date.now()) cache.delete(key);
+  }
 }
 function esportsUrl(path, params = {}) {
   const url = new URL(ESPORTS_BASE + path);
@@ -642,8 +653,11 @@ async function loadTeamHistory(teamId) {
   if (leagueId && !loadedLeagueIds.has(leagueId)) await getSchedule([leagueId]).catch(() => []);
   return team;
 }
-async function teamIdForCode(code) {
-  const seen = curatedFirst(scheduleCache).find((e) => e.teams.some((t) => t.code === code));
+function findEventForCode(code, leagueId) {
+  return curatedFirst(scheduleCache).find((e) => (!leagueId || (e.league && e.league.id === leagueId)) && e.teams.some((t) => t.code === code));
+}
+async function teamIdForCode(code, leagueId = null) {
+  const seen = findEventForCode(code, leagueId);
   const detail = seen ? await getEventDetails(seen.id).catch(() => null) : null;
   const team = (detail ? detail.teams.find((t) => t.code === code) : null) || WORLDS_2026_QUALIFIED.find((t) => t.code === code);
   return team ? team.id : null;
@@ -922,7 +936,7 @@ const BRACKET_LANE_HINTS = {
 };
 function standingsTableRowHtml(ordinal, t) {
   const teamCell = t.code
-    ? `<a class="standings-team-link" href="#/team/${encodeURIComponent(t.code)}">${teamLogoHtml(t)}<span class="standings-team-name">${escapeHtml(t.name || t.code)}</span></a>`
+    ? `<a class="standings-team-link" href="${teamHref(t)}">${teamLogoHtml(t)}<span class="standings-team-name">${escapeHtml(t.name || t.code)}</span></a>`
     : `${teamLogoHtml(t)}<span class="standings-team-name">${escapeHtml(t.name || "TBD")}</span>`;
   return `
     <tr>
@@ -1003,6 +1017,7 @@ function bumpLiveStatsDelay() {
 async function getGameWindow(gameId) {
   ensureLiveStatsDelayForGame(gameId);
   const startingTime = isoTimeWithDelay(liveStatsDelaySeconds);
+  dropExpiredLiveStats();
   return cached(`window:${gameId}:${startingTime}`, 5 * 1000, async () => {
     try {
       const url = new URL(`${LIVESTATS_BASE}/window/${gameId}`);
@@ -1303,11 +1318,35 @@ function curatedFirst(events) {
   const isCurated = (e) => !!e.league && curatedIds.has(e.league.id);
   return [...events.filter(isCurated), ...events.filter((e) => !isCurated(e))];
 }
+let sharedCodeIndex = { events: null, leagues: null };
+function sharedCodes() {
+  if (sharedCodeIndex.events === scheduleCache && sharedCodeIndex.leagues === curatedLeagues) return sharedCodeIndex.others;
+  const curatedIds = new Set(curatedLeagues.map((l) => l.id));
+  const mainNames = new Map();
+  const others = new Map();
+  for (const e of curatedFirst(scheduleCache)) {
+    for (const t of e.teams || []) {
+      if (!t.code || !t.name || !e.league) continue;
+      if (curatedIds.has(e.league.id)) mainNames.set(t.code, t.name);
+      else if (mainNames.has(t.code) && mainNames.get(t.code) !== t.name && !others.has(`${t.code}|${t.name}`)) others.set(`${t.code}|${t.name}`, e.league.id);
+    }
+  }
+  sharedCodeIndex = { events: scheduleCache, leagues: curatedLeagues, others };
+  return others;
+}
+function favoriteKey(team) {
+  const key = `${team.code}|${team.name}`;
+  return sharedCodes().has(key) ? key : team.code;
+}
+function teamHref(team) {
+  const leagueId = sharedCodes().get(`${team.code}|${team.name}`);
+  return `#/team/${encodeURIComponent(team.code)}${leagueId ? `/${encodeURIComponent(leagueId)}` : ""}`;
+}
 function knownTeamsForSearch() {
   const byCode = new Map();
   for (const e of curatedFirst(scheduleCache)) {
     for (const t of e.teams || []) {
-      if (t.code && !byCode.has(t.code)) byCode.set(t.code, { code: t.code, name: t.name || t.code, image: t.image || null });
+      if (t.code && !byCode.has(favoriteKey(t))) byCode.set(favoriteKey(t), { code: t.code, name: t.name || t.code, image: t.image || null });
     }
   }
   return [...byCode.values()];
@@ -1324,7 +1363,7 @@ function siteSearchResults(query) {
   return [...leagueResults, ...teamResults].slice(0, 8);
 }
 function siteSearchResultHref(result) {
-  return result.type === "league" ? `#/tournament/${encodeURIComponent(result.id)}` : `#/team/${encodeURIComponent(result.id)}`;
+  return result.type === "league" ? `#/tournament/${encodeURIComponent(result.id)}` : teamHref({ code: result.id, name: result.label });
 }
 function initSiteSearch() {
   const input = document.getElementById("site-search-input");
@@ -1597,7 +1636,7 @@ let myTeamsOnlyFilter = false;
 function eventInvolvesFavoriteTeam(event) {
   const favorites = getFavoriteTeams();
   if (!favorites.length) return false;
-  return (event.teams || []).some((t) => t.code && favorites.includes(t.code));
+  return (event.teams || []).some((t) => t.code && favorites.includes(favoriteKey(t)));
 }
 const NOTIFY_KEY = "lolgg_notify_favorites";
 function getNotifyPreference() {
@@ -3170,10 +3209,10 @@ async function paintMatchPage(eventId, event) {
     <p class="data-freshness" id="match-freshness"></p>
     <div class="match-teams modal-teams">${teams
       .map((t, idx) => {
-        const star = t.code ? favoriteStarHtml(t.code, "match-team-star") : "";
+        const star = t.code ? favoriteStarHtml(favoriteKey(t), "match-team-star") : "";
         const info = teamHtml(t, state === "unstarted");
         const inner = idx === 0 ? `${star}${info}` : `${info}${star}`;
-        return t.code ? `<a class="team-link" href="#/team/${encodeURIComponent(t.code)}">${inner}</a>` : info;
+        return t.code ? `<a class="team-link" href="${teamHref(t)}">${inner}</a>` : info;
       })
       .join('<div class="vs">vs</div>')}</div>
     ${state === "inProgress" ? `<div id="game-strip-slot"></div>` : ""}
@@ -3249,7 +3288,8 @@ function getRoute() {
     };
   }
   if (hash.startsWith("team/")) {
-    return { view: "team", id: safeDecode(hash.slice("team/".length)) };
+    const [code, leagueId] = hash.slice("team/".length).split("/");
+    return { view: "team", id: safeDecode(code), leagueId: leagueId ? safeDecode(leagueId) : null };
   }
   if (hash === "season/2027" || hash.startsWith("season/2027/")) {
     return { view: "season", slug: hash.split("/")[2] ? safeDecode(hash.split("/")[2]) : null };
@@ -3372,9 +3412,9 @@ function teamsGridHtml(teams) {
   if (!teams.length) return `<p class="idle">No team list available yet for this tournament.</p>`;
   return `<div class="teams-grid">${teams
     .map((t) => {
-      const inner = `${t.code ? favoriteStarHtml(t.code, "team-card-star") : ""}${teamLogoHtml(t)}<div class="team-name">${escapeHtml(t.name || t.code || "TBD")}</div>`;
+      const inner = `${t.code ? favoriteStarHtml(favoriteKey(t), "team-card-star") : ""}${teamLogoHtml(t)}<div class="team-name">${escapeHtml(t.name || t.code || "TBD")}</div>`;
       return t.code
-        ? `<a class="team-card" href="#/team/${encodeURIComponent(t.code)}">${inner}</a>`
+        ? `<a class="team-card" href="${teamHref(t)}">${inner}</a>`
         : `<div class="team-card">${inner}</div>`;
     })
     .join("")}</div>`;
@@ -3846,12 +3886,16 @@ document.addEventListener("change", (ev) => {
   board.classList.toggle("following", !!bracketFollowCode);
   board.querySelectorAll(".bracket-match").forEach((m) => m.classList.toggle("followed", !!bracketFollowCode && (m.dataset.teams || "").split(" ").includes(bracketFollowCode)));
 });
-function externalBracketFallbackHtml(league) {
+function externalBracketFallbackHtml(league, finished) {
   const name = league ? league.name : "";
   const liquipediaUrl = `https://liquipedia.net/leagueoflegends/Special:Search?search=${encodeURIComponent(name)}`;
   const leaguepediaUrl = `https://lol.fandom.com/wiki/Special:Search?search=${encodeURIComponent(name)}`;
   return `
-    <p class="idle">Bracket isn't available from our data source yet. It usually fills in once playoffs start. Liquipedia and Leaguepedia tend to have it earlier:</p>
+    <p class="idle">${
+      finished
+        ? "Riot didn't publish a bracket for this tournament. Liquipedia and Leaguepedia may have more:"
+        : "Bracket isn't available from our data source yet. It usually fills in once playoffs start. Liquipedia and Leaguepedia tend to have it earlier:"
+    }</p>
     <div class="watch-links-row">
       <a class="watch-link" href="${liquipediaUrl}" target="_blank" rel="noopener">Look it up on Liquipedia ↗</a>
       <a class="watch-link" href="${leaguepediaUrl}" target="_blank" rel="noopener">Look it up on Leaguepedia ↗</a>
@@ -3891,6 +3935,7 @@ async function buildTournamentContentHtml(leagueId, tournament, league) {
   const recentGamesHtml = recentGames.length
     ? paginatedBlocksHtml(recentGames.map((e) => tournamentGameRowHtml(e, "Watch VOD ↗")), 10, "games-list")
     : `<p class="idle">No completed games loaded yet for this tournament.</p>`;
+  const finished = tournamentStatus(tournament) === "completed" && !upcomingGames.length;
   const upcomingGamesHtml = upcomingGames.length
     ? paginatedBlocksHtml(upcomingGames.map((e) => tournamentGameRowHtml(e, "View match ↗")), 10, "games-list")
     : `<p class="idle">No upcoming games loaded yet for this tournament.</p>`;
@@ -3900,7 +3945,7 @@ async function buildTournamentContentHtml(leagueId, tournament, league) {
 
   const bracketSectionHtml = bracketByBlockHtml
     ? `<h3>Bracket</h3>${bracketByBlockHtml}`
-    : `<h3>Bracket</h3>${externalBracketFallbackHtml(league)}`;
+    : `<h3>Bracket</h3>${externalBracketFallbackHtml(league, finished)}`;
   const standingsTeams = extractTeamsFromStandings(standings, teamLookup);
   const knownTeams = knownQualifiedTeams(league, tournament);
   const fallbackTeams = standingsTeams.length < knownTeams.length ? knownTeams : [];
@@ -3909,9 +3954,10 @@ async function buildTournamentContentHtml(leagueId, tournament, league) {
     ? `<p class="hint">All ${fallbackTeams.length} qualified teams, from the official Worlds team list.</p>`
     : "";
 
-  const standingsSectionHtml = isEwcLeague(league)
+  const standingsBlockHtml = standingsHtml(standings, teamLookup);
+  const standingsSectionHtml = isEwcLeague(league) || (bracketByBlockHtml && !standingsBlockHtml.includes("standings-table"))
     ? ""
-    : `<h3>Standings</h3>${standingsHtml(standings, teamLookup)}`;
+    : `<h3>Standings</h3>${standingsBlockHtml}`;
   const officialStreamHtml = await officialStreamLinksHtml(league);
   return `
     <h3>Official Stream</h3>
@@ -3921,8 +3967,7 @@ async function buildTournamentContentHtml(leagueId, tournament, league) {
     <h3>Teams</h3>
     ${teamsNoteHtml}
     ${teamsGridHtml(teams)}
-    <h3>Upcoming Games <span class="hint">(format and dates)</span></h3>
-    ${upcomingGamesHtml}
+    ${finished ? "" : `<h3>Upcoming Games <span class="hint">(format and dates)</span></h3>${upcomingGamesHtml}`}
     ${bracketSectionHtml}
     ${standingsSectionHtml}
     <h3>Recent Games <span class="hint">(VODs)</span></h3>
@@ -4196,7 +4241,7 @@ function rankingRowHtml(r, i) {
   return `
     <tr>
       <td class="standings-rank">${i + 1}</td>
-      <td class="standings-team-cell"><a class="standings-team-link" href="#/team/${encodeURIComponent(team.code)}">${teamLogoHtml(team)}<span class="standings-team-name">${escapeHtml(team.name || team.code)}</span></a></td>
+      <td class="standings-team-cell"><a class="standings-team-link" href="${teamHref(team)}">${teamLogoHtml(team)}<span class="standings-team-name">${escapeHtml(team.name || team.code)}</span></a></td>
       <td>${escapeHtml(league.name)}</td>
       <td class="standings-record">${recordText(recentWinRate(team, 20))}</td>
       <td class="standings-record rating-points">${r.points}</td>
@@ -4224,6 +4269,7 @@ async function renderRankingsPage() {
     <a class="watch-link" href="#/predictions">How often is the estimate right?</a>`;
   setFreshness(tournamentMainEl.querySelector("#tournament-freshness"), scheduleFetchedAt(curatedLeagues.map((l) => l.id)));
 }
+const RECORD_WINDOW_MS = 365 * 24 * 60 * 60 * 1000;
 const ESTIMATE_LAUNCH = "2026-12-24T06:25:00Z";
 function predictionRecord() {
   const curatedIds = new Set(curatedLeagues.map((l) => l.id));
@@ -4251,9 +4297,9 @@ async function renderPredictionsPage() {
   if (token !== tournamentPageToken) return;
   const picks = predictionRecord();
   const yearOf = (p) => new Date(p.event.startTime).getUTCFullYear();
-  const latestYear = Math.max(...picks.map(yearOf));
+  const newest = picks.length ? new Date(picks[picks.length - 1].event.startTime).getTime() : 0;
   const years = [...new Set(picks.map(yearOf))].sort((a, b) => b - a);
-  const latest = picks.filter((p) => yearOf(p) === latestYear);
+  const latest = picks.filter((p) => newest - new Date(p.event.startTime).getTime() < RECORD_WINDOW_MS);
   const live = picks.filter((p) => new Date(p.event.startTime) >= new Date(ESTIMATE_LAUNCH));
   const bands = [[51, 59], [60, 69], [70, 79], [80, 92]].map(([low, high]) => [`${low}% to ${high}%`, latest.filter((p) => p.pct >= low && p.pct <= high)]);
   const leagues = curatedLeagues.map((l) => [escapeHtml(l.name), latest.filter((p) => p.event.league.id === l.id)]).filter(([, list]) => list.length).sort((a, b) => b[1].length - a[1].length);
@@ -4279,10 +4325,10 @@ async function renderPredictionsPage() {
         ? `<h3>Overall</h3>
     ${pickTableHtml("Period", [["Since launch, Dec 24, 2026", live], ...years.map((y) => [y, picks.filter((p) => yearOf(p) === y)])])}
     <p class="hint">Each estimate uses only results from before that match. The formula was finished on Dec 24, 2026 with earlier results in view, so matches before that date are a test on past results, not predictions made at the time. "Since launch" is the fair score.</p>
-    <h3>By confidence <span class="hint">(${latestYear})</span></h3>
+    <h3>By confidence <span class="hint">(last 12 months played)</span></h3>
     ${pickTableHtml("Favorite's chance", bands)}
     <p class="hint">If the estimate is honest, the share on the right should fall inside the range on the left.</p>
-    <h3>By league <span class="hint">(${latestYear})</span></h3>
+    <h3>By league <span class="hint">(last 12 months played)</span></h3>
     ${pickTableHtml("League", leagues)}
     <h3>Latest matches</h3>
     <div class="games-list prediction-log">${recentHtml}</div>
@@ -4292,7 +4338,11 @@ async function renderPredictionsPage() {
     <a class="watch-link" href="#/rankings">Power rankings</a>`;
   setFreshness(tournamentMainEl.querySelector("#tournament-freshness"), scheduleFetchedAt(curatedLeagues.map((l) => l.id)));
 }
-async function renderTeamPage(teamCode) {
+let teamPageToken = 0;
+async function renderTeamPage(teamCode, leagueId = null) {
+  const token = ++teamPageToken;
+  const openedAt = window.location.hash;
+  const left = () => token !== teamPageToken || window.location.hash !== openedAt;
   stopMatchPagePolling();
   stopTournamentPagePolling();
   homeViewEl.classList.add("hidden");
@@ -4306,16 +4356,18 @@ async function renderTeamPage(teamCode) {
 
   try {
     await getSchedule(curatedLeagues.map((l) => l.id));
+    if (leagueId) await getSchedule([leagueId]);
   } catch {
   }
-  const fallbackTeam = (() => {
-    for (const e of curatedFirst(scheduleCache)) {
-      const t = (e.teams || []).find((t) => t.code === teamCode);
-      if (t) return t;
-    }
-    return null;
-  })();
-  const details = await loadTeamHistory(await teamIdForCode(teamCode)).catch(() => null);
+  if (left()) return;
+  const seen = findEventForCode(teamCode, leagueId);
+  const fallbackTeam = seen ? seen.teams.find((t) => t.code === teamCode) : null;
+  const details = await loadTeamHistory(await teamIdForCode(teamCode, leagueId)).catch(() => null);
+  if (left()) return;
+  if (!fallbackTeam && !details) {
+    teamMainEl.innerHTML = `<a class="back-link" href="#/">&larr; Back to schedule</a><p class="idle">No team with the code ${escapeHtml(teamCode)} was found in Riot's data.</p>`;
+    return;
+  }
   const name = (details && details.name) || (fallbackTeam && fallbackTeam.name) || teamCode;
   const image = (details && details.image) || (fallbackTeam && fallbackTeam.image) || "";
   const teamForLogo = { name, image };
@@ -4333,7 +4385,7 @@ async function renderTeamPage(teamCode) {
     <div class="modal-header">
       ${teamLogoHtml(teamForLogo)}
       <div>
-        <div class="modal-league">${escapeHtml(name)} ${favoriteStarHtml(teamCode, "team-header-star")}</div>
+        <div class="modal-league">${escapeHtml(name)} ${favoriteStarHtml(favoriteKey(team), "team-header-star")}</div>
         ${socialLinks}
       </div>
     </div>
@@ -4353,7 +4405,7 @@ async function renderTeamPage(teamCode) {
     <a class="watch-link" href="${liquipediaSearchUrl}" target="_blank" rel="noopener">Full team page on Liquipedia ↗</a>
   `;
   wirePagination(teamMainEl);
-  const teamLeagueIds = [...new Set(scheduleCache.filter((e) => e.league && e.league.id && e.teams.some((t) => t.code === teamCode)).map((e) => e.league.id))];
+  const teamLeagueIds = [...new Set(scheduleCache.filter((e) => e.league && e.league.id && e.teams.some((t) => isTeam(t, team))).map((e) => e.league.id))];
   setFreshness(teamMainEl.querySelector("#team-freshness"), scheduleFetchedAt(teamLeagueIds));
 }
 function showFatalErrorBanner() {
@@ -4389,7 +4441,7 @@ function route() {
         : r.view === "tournament"
         ? renderTournamentPage(r.id, r.tournamentId)
         : r.view === "team"
-        ? renderTeamPage(r.id)
+        ? renderTeamPage(r.id, r.leagueId)
         : r.view === "season"
         ? renderSeasonPage(r.slug)
         : r.view === "rankings"
