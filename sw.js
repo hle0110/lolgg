@@ -1,12 +1,12 @@
 
 
-const CACHE_NAME = "lolgg-shell-v80";
+const CACHE_NAME = "lolgg-shell-v81";
 const SHELL_FILES = [
   "./",
   "./index.html",
   "./style.css",
   "./esports.css",
-  "./app.js?v=20261224a",
+  "./app.js?v=20261224b",
   "./manifest.json",
   "./icons/icon-192.png",
   "./icons/icon-512.png",

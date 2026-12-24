@@ -71,7 +71,7 @@ const tournaments = (slug) => API.tournamentsByLeagueId[bySlug(slug).id].data.le
 
   w.location.hash = "#/";
   await wait(800);
-  check("Home tabs are unchanged", [...w.document.querySelectorAll("#tabs .seg-btn")].map(T).join("|") === "Matches|Tournaments|Live|Today|Upcoming|Results");
+  check("The menu lists every tab, then Rankings and Predictions", [...w.document.querySelectorAll("#tabs .seg-btn")].map(T).join("|") === "Matches|Tournaments|Live|Today|Upcoming|Results|Rankings|Predictions");
   check("The footer links to the 2027 season page", !!w.document.querySelector('footer a[href="#/season/2027"]'));
 
   const html2 = fs.readFileSync("/tmp/jsdomtest/index.html", "utf8").replace(/<script src="app\.js[^"]*"><\/script>/, "");

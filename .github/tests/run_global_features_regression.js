@@ -9,7 +9,7 @@ const check = (name, cond) => results.push({ name, pass: !!cond });
 const tick = (ms = 20) => new Promise((r) => setTimeout(r, ms));
 const leagues = [
   { id: "L1", name: "LCK", slug: "lck", image: "" },
-  { id: "L9", name: "CBLOL", slug: "cblol-brazil", image: "" },
+  { id: "L9", name: "NLC", slug: "nlc", image: "" },
   { id: "L8", name: "TFT Esports ", slug: "tft_esports", image: "" },
 ];
 const at = (h) => new Date(Date.now() + h * 3600000).toISOString();
@@ -22,7 +22,7 @@ window.fetch = async (url) => {
   const ok = (data) => ({ ok: true, json: async () => ({ data }) });
   if (u.includes("/getLeagues")) return ok({ leagues });
   if (u.includes("/getSchedule")) {
-    const events = u.includes("L9") ? [ev("B1", 5, { name: "CBLOL", slug: "cblol-brazil" }, "LOUD", "PAIN")] : [ev("K1", 3, { name: "LCK", slug: "lck" }, "GEN", "T1"), ev("K2", 30, { name: "LCK", slug: "lck" }, "HLE", "DK")];
+    const events = u.includes("L9") ? [ev("B1", 5, { name: "NLC", slug: "nlc" }, "LOUD", "PAIN")] : [ev("K1", 3, { name: "LCK", slug: "lck" }, "GEN", "T1"), ev("K2", 30, { name: "LCK", slug: "lck" }, "HLE", "DK")];
     return ok({ schedule: { events, pages: {} } });
   }
   if (u.includes("/getLive")) return ok({ schedule: { events: [] } });
@@ -53,7 +53,7 @@ window.URL.revokeObjectURL = () => {};
   check("More leagues reveals them", !doc.querySelector(".more-leagues").classList.contains("hidden") && more.textContent === "Fewer leagues");
   doc.querySelector('.more-leagues [data-id="L9"]').click();
   await tick(5);
-  check("Picking a minor league goes into the shareable URL", window.location.hash === "#/?status=upcoming&leagues=cblol-brazil");
+  check("Picking a minor league goes into the shareable URL", window.location.hash === "#/?status=upcoming&leagues=nlc");
   window.dispatchEvent(new window.HashChangeEvent("hashchange"));
   await tick(150);
   check("Minor league schedule loads", tab.innerHTML.includes("LOUD"));

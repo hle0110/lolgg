@@ -1535,6 +1535,14 @@ a.bracket-match:hover {
   padding: 7px 14px;
   cursor: pointer;
 }
+a.seg-btn {
+  text-decoration: none;
+  text-align: center;
+}
+.rating-points {
+  color: var(--text);
+  font-weight: 700;
+}
 .seg-btn:hover {
   color: var(--text);
 }
@@ -1549,11 +1557,20 @@ a.bracket-match:hover {
 }
 @media (max-width: 480px) {
   .site-nav {
-    flex-direction: column;
-    align-items: stretch;
+    gap: 6px;
+    padding: 8px 0;
+  }
+  .site-nav .seg {
+    flex: 1;
+  }
+  .site-nav .seg:nth-child(2) {
+    order: 3;
+    flex-basis: 100%;
   }
   .seg-btn {
     flex: 1;
+    padding: 7px 4px;
+    font-size: 12px;
   }
   .league-filter {
     flex-wrap: nowrap;
@@ -1712,6 +1729,10 @@ a.bracket-match:hover {
 }
 .hide-scores .recent-form-row,
 .hide-scores #prediction-slot {
+  display: none;
+}
+.hide-scores #live-chance-slot,
+.hide-scores .prediction-log .match-meta .hint {
   display: none;
 }
 .hide-scores .recent-form-grid::after {

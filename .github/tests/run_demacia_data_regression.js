@@ -35,7 +35,12 @@ window.fetch = async (url) => {
 };
 
 (async () => {
-  window.eval(fs.readFileSync("/tmp/jsdomtest/app.js", "utf8"));
+  // CBLOL is a main league since 2026-12-24. It is taken off that list here, so this real capture still
+  // covers a team whose home league is not loaded at first.
+  const app = fs.readFileSync("/tmp/jsdomtest/app.js", "utf8");
+  const withoutCblol = app.replace('  "masters",\n  "cblol",\n', '  "masters",\n');
+  check("The app lists CBLOL as a main league", withoutCblol !== app);
+  window.eval(withoutCblol);
   await new Promise((r) => setTimeout(r, 300));
 
   const label = window.tournamentDateRangeLabel(tournament, DC);
@@ -57,7 +62,7 @@ window.fetch = async (url) => {
 
   const red = { code: "RED", name: "RED Kalunga" };
   const navi = { code: "NAVI", name: "Natus Vincere" };
-  check("RED has no history before its home league is loaded (CBLOL is not a curated league)", window.recentResults("RED").length === 0);
+  check("RED has no history before its home league is loaded (with CBLOL not a main league)", window.recentResults("RED").length === 0);
   check("No estimate is made from one team's record alone", window.computePredictionPct([red, navi], MATCH) === null);
   check("No estimate is made against an undecided team", window.computePredictionPct([{ code: "TBD", name: "TBD" }, navi], MATCH) === null);
   const tbd = window.predictionHtml([{ code: "TBD", name: "TBD" }, navi], MATCH);

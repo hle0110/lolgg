@@ -40,7 +40,7 @@ function mk(block, date, a, aw, b, bw, h) {
   );
   check(
     "The Demacia keyword does not accidentally admit unrelated leagues",
-    w.isMajorLeague({ name: "LCK Challengers League" }) === false && w.isMajorLeague({ name: "CBLOL" }) === false
+    w.isMajorLeague({ name: "LCK Challengers League" }) === false && w.isMajorLeague({ name: "CBLOL" }) === true
   );
 
   // Worlds 2026 format: 4-team play-in (double elim), 16-team Swiss, single-elim knockouts

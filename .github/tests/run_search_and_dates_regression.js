@@ -28,9 +28,9 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   await wait(1000);
 
   const cblol = CUP.leagues.find((l) => l.slug === "cblol-brazil");
-  check("Real capture: CBLOL is not a curated league", !w.isMajorLeague(cblol));
+  check("Real capture: CBLOL is a main league", w.isMajorLeague(cblol));
   const found = w.siteSearchResults("cblol");
-  check("Search finds a league outside the curated list (CBLOL)", found.some((r) => r.type === "league" && r.id === cblol.id));
+  check("Search finds CBLOL", found.some((r) => r.type === "league" && r.id === cblol.id));
   check("That result opens the CBLOL tournament page", found.length && w.siteSearchResultHref(found[0]) === `#/tournament/${cblol.id}`);
 
   const input = w.document.getElementById("site-search-input");
