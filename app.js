@@ -1423,7 +1423,7 @@ function icsDateStamp(iso) {
 const SITE_URL = typeof location !== "undefined" ? location.origin + location.pathname : "";
 function icsEventLines(event) {
   const start = new Date(event.startTime);
-  const end = new Date(start.getTime() + 90 * 60000);
+  const end = new Date(start.getTime() + (event.bestOf || 3) * 45 * 60000);
   const summary = (event.teams || []).map((t) => t.name || t.code).filter(Boolean).join(" vs ") || "LoL Esports Match";
   const leagueName = event.league && event.league.name ? event.league.name : "";
   const matchUrl = `${SITE_URL}#/match/${event.id}`;
@@ -1440,7 +1440,7 @@ function icsEventLines(event) {
   ];
 }
 function buildIcs(events) {
-  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//lolgg//match//EN", "CALSCALE:GREGORIAN", ...events.flatMap(icsEventLines), "END:VCALENDAR"].join("\r\n");
+  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//lolgg//match//EN", "CALSCALE:GREGORIAN", ...events.flatMap(icsEventLines), "END:VCALENDAR", ""].join("\r\n");
 }
 function buildMatchIcs(event) {
   return buildIcs([event]);
@@ -2424,12 +2424,15 @@ function startYearFor(rating, year) {
   if (rating.year !== null && rating.year !== year) rating.rating *= NEW_YEAR_RATING_KEEP;
   rating.year = year;
 }
+function ratingPoints(rating, homeLeagueId, regionRatings) {
+  return Math.round(1500 + rating.rating + (regionRatings.get(homeLeagueId) || 0));
+}
 function replayRatings(before, onMatch) {
   const teamRatings = new Map();
   const regionRatings = new Map();
   const entry = (t) => {
     const key = `${t.code}|${t.name}`;
-    if (!teamRatings.has(key)) teamRatings.set(key, { team: t, rating: 0, year: null, lastPlayed: null, leagues: new Map() });
+    if (!teamRatings.has(key)) teamRatings.set(key, { team: t, rating: 0, year: null, lastPlayed: null, leagues: new Map(), history: [] });
     return teamRatings.get(key);
   };
   const homeLeague = (r) => [...r.leagues].reduce((best, x) => (x[1] > best[1] ? x : best), [null, 0])[0];
@@ -2465,6 +2468,7 @@ function replayRatings(before, onMatch) {
     for (const r of [a, b]) {
       r.leagues.set(e.league.id, (r.leagues.get(e.league.id) || 0) + 1);
       r.lastPlayed = e.startTime;
+      r.history.push({ time: new Date(e.startTime).getTime(), points: ratingPoints(r, homeLeague(r), regionRatings), event: e });
     }
   });
   return { gapFor, teams: [...teamRatings.values()].map((r) => ({ ...r, homeLeagueId: homeLeague(r) })), regionRatings };
@@ -2475,24 +2479,24 @@ function ratingGapBefore(teamA, teamB, before) {
 function estimatePct(ratingGap, bestOf) {
   return Math.min(92, Math.max(8, Math.round(seriesWinChance(gameWinChance(ratingGap), bestOf) * 100)));
 }
-function computePredictionPct(teams, currentEventId) {
+function computePredictionPct(teams, currentEventId, bestOf = null) {
   if (!teams || teams.length !== 2 || teams.some(isTbdPlaceholderTeam)) return null;
   const [a, b] = teams;
   const before = resultsCutoff(currentEventId);
   const ratingGap = ratingGapBefore(a, b, before);
   if (ratingGap === null) return null;
   const event = scheduleCache.find((e) => e.id === currentEventId);
-  const pctA = estimatePct(ratingGap, event ? event.bestOf : null);
-  const h2hGames = headToHeadGames(a, b, currentEventId, 20);
+  const pctA = estimatePct(ratingGap, event ? event.bestOf : bestOf);
+  const h2hGames = headToHeadGames(a, b, currentEventId, 10);
   const [h2hAWins, h2hBWins] = headToHeadScore(h2hGames, a, b);
   return { pctA, pctB: 100 - pctA, formA: recentWinRate(a, 20, before), formB: recentWinRate(b, 20, before), h2hGames, h2hAWins, h2hBWins };
 }
-function predictionHtml(teams, currentEventId) {
+function predictionHtml(teams, currentEventId, bestOf = null) {
   if (!teams || teams.length !== 2) return "";
   const [a, b] = teams;
   const nameA = escapeHtml(a.code || a.name || "Team A");
   const nameB = escapeHtml(b.code || b.name || "Team B");
-  const result = computePredictionPct(teams, currentEventId);
+  const result = computePredictionPct(teams, currentEventId, bestOf);
   if (!result) {
     return `<h3>Form estimate</h3><p class="hint prediction-basis">${
       teams.some(isTbdPlaceholderTeam)
@@ -2509,7 +2513,7 @@ function predictionHtml(teams, currentEventId) {
     ? ` Head-to-head: ${nameA} ${h2hAWins}-${h2hBWins} ${nameB} over their last ${h2hGames.length} meeting${h2hGames.length === 1 ? "" : "s"}.`
     : "";
   const leagueNote = formComparable(formA, formB) ? "" : " These teams play in different leagues, so treat this as a rough guide.";
-  const methodNote = " Estimated before the match from earlier results, counting how strong each opponent was.";
+  const methodNote = ` Estimated ${currentEventId ? "before the match from earlier results" : "from all results so far"}, counting how strong each opponent was.`;
   const favored = pctA === pctB ? "" : pctA > pctB ? nameA : nameB;
   return `
     <h3>Form estimate</h3>
@@ -3294,7 +3298,12 @@ function getRoute() {
   if (hash === "season/2027" || hash.startsWith("season/2027/")) {
     return { view: "season", slug: hash.split("/")[2] ? safeDecode(hash.split("/")[2]) : null };
   }
-  if (hash === "rankings" || hash === "predictions") return { view: hash };
+  if (hash === "predictions") return { view: "predictions" };
+  if (hash === "rankings" || hash.startsWith("rankings/")) return { view: "rankings", slug: safeDecode(hash.slice("rankings/".length)) };
+  if (hash === "compare" || hash.startsWith("compare/")) {
+    const [codeA, codeB, bestOf] = hash.slice("compare/".length).split("/").map(safeDecode);
+    return { view: "compare", codeA, codeB, bestOf: Number(bestOf) };
+  }
   return { view: "home" };
 }
 function setPageTitle(text) {
@@ -4231,28 +4240,32 @@ function powerRankings() {
     .filter((r) => Date.now() - new Date(r.lastPlayed).getTime() < RANKING_ACTIVE_MS);
   for (const r of rows) {
     startYearFor(r, year);
-    r.points = Math.round(1500 + r.rating + (regionRatings.get(r.homeLeagueId) || 0));
+    r.points = ratingPoints(r, r.homeLeagueId, regionRatings);
   }
-  return rows.sort((a, b) => b.points - a.points);
+  return rows.sort((a, b) => b.points - a.points).map((r, i) => ({ ...r, rank: i + 1 }));
 }
-function rankingRowHtml(r, i) {
-  const league = curatedLeagues.find((l) => l.id === r.homeLeagueId);
-  const { team } = r;
-  return `
+function rankingTableHtml(rows, rankOf) {
+  const body = rows.map((r) => {
+    const league = curatedLeagues.find((l) => l.id === r.homeLeagueId);
+    const { team } = r;
+    return `
     <tr>
-      <td class="standings-rank">${i + 1}</td>
+      <td class="standings-rank">${rankOf(r)}</td>
       <td class="standings-team-cell"><a class="standings-team-link" href="${teamHref(team)}">${teamLogoHtml(team)}<span class="standings-team-name">${escapeHtml(team.name || team.code)}</span></a></td>
       <td>${escapeHtml(league.name)}</td>
       <td class="standings-record">${recordText(recentWinRate(team, 20))}</td>
       <td class="standings-record rating-points">${r.points}</td>
     </tr>`;
+  });
+  return `<table class="standings-table"><thead><tr><th>#</th><th>Team</th><th>League</th><th class="standings-th-record">Last 20</th><th class="standings-th-record">Rating</th></tr></thead><tbody>${body.join("")}</tbody></table>`;
 }
-async function renderRankingsPage() {
+async function renderRankingsPage(slug) {
   const token = openInfoPage("Loading every result…");
   setPageTitle("Power rankings");
   await loadFullHistory();
   if (token !== tournamentPageToken) return;
-  const rows = powerRankings();
+  const all = powerRankings();
+  const leagues = curatedLeagues.filter((l) => all.some((r) => r.homeLeagueId === l.id)).sort((a, b) => a.name.localeCompare(b.name));
   tournamentMainEl.innerHTML = `
     <a class="back-link" href="#/">&larr; Back to schedule</a>${SHARE_BTN}
     <div class="modal-header"><div>
@@ -4261,13 +4274,193 @@ async function renderRankingsPage() {
     </div></div>
     <p class="data-freshness" id="tournament-freshness"></p>
     ${
-      rows.length
-        ? `<table class="standings-table"><thead><tr><th>#</th><th>Team</th><th>League</th><th class="standings-th-record">Last 20</th><th class="standings-th-record">Rating</th></tr></thead><tbody>${rows.map(rankingRowHtml).join("")}</tbody></table>`
+      all.length
+        ? `<div class="page-controls" id="ranking-leagues" role="group" aria-label="League">${[{ slug: "", name: "All" }, ...leagues].map((l) => `<button type="button" class="league-pill" data-slug="${escapeHtml(l.slug)}">${escapeHtml(l.name)}</button>`).join("")}<a class="league-pill" href="#/compare">Compare two teams</a></div><div id="ranking-table"></div>`
         : `<p class="idle">Couldn't load enough results to rank teams right now.</p>`
     }
-    <p class="hint">Beating a strong team earns more points than beating a weak one. International matches also move the whole region. A team rated 100 points higher has about a 64% chance to win a single game. Roster changes are not counted, so a team with new players starts from its old results. This is lolgg's own rating, not an official Riot ranking.</p>
+    <p class="hint">Beating a strong team earns more points than beating a weak one. International matches also move the whole region, so a rating can change without playing. A team rated 100 points higher has about a 64% chance to win a single game. Roster changes are not counted, so a team with new players starts from its old results. This is lolgg's own rating, not an official Riot ranking.</p>
     <a class="watch-link" href="#/predictions">How often is the estimate right?</a>`;
   setFreshness(tournamentMainEl.querySelector("#tournament-freshness"), scheduleFetchedAt(curatedLeagues.map((l) => l.id)));
+  const pills = tournamentMainEl.querySelector("#ranking-leagues");
+  if (!pills) return;
+  const show = (wanted) => {
+    const league = leagues.find((l) => l.slug === wanted);
+    const rows = league ? all.filter((r) => r.homeLeagueId === league.id) : all;
+    tournamentMainEl.querySelector("#ranking-table").innerHTML = rankingTableHtml(rows, (r) => rows.indexOf(r) + 1);
+    for (const btn of pills.querySelectorAll("button")) setPressed(btn, btn.dataset.slug === (league ? league.slug : ""));
+    setPageTitle(league ? `${league.name} power rankings` : "Power rankings");
+  };
+  pills.addEventListener("click", (ev) => {
+    const btn = ev.target.closest("button");
+    if (!btn) return;
+    history.replaceState(null, "", btn.dataset.slug ? `#/rankings/${encodeURIComponent(btn.dataset.slug)}` : "#/rankings");
+    show(btn.dataset.slug);
+  });
+  show(slug);
+}
+const COMPARE_FORMATS = [1, 3, 5];
+async function renderComparePage(wanted) {
+  const token = openInfoPage("Loading every result…");
+  setPageTitle("Compare teams");
+  await loadFullHistory();
+  if (token !== tournamentPageToken) return;
+  const all = powerRankings();
+  if (all.length < 2) {
+    tournamentMainEl.innerHTML = `<a class="back-link" href="#/">&larr; Back to schedule</a><p class="idle">Couldn't load enough results to compare teams right now.</p>`;
+    return;
+  }
+  const byCode = (code) => all.find((r) => r.team.code === code);
+  let a = byCode(wanted.codeA) || all.find((r) => r.team.code !== wanted.codeB);
+  let b = byCode(wanted.codeB);
+  if (!b || b === a) b = all.find((r) => r !== a);
+  let bestOf = COMPARE_FORMATS.includes(wanted.bestOf) ? wanted.bestOf : 3;
+  const leagues = curatedLeagues.filter((l) => all.some((r) => r.homeLeagueId === l.id)).sort((x, y) => x.name.localeCompare(y.name));
+  const teamOptions = (selected) =>
+    leagues
+      .map((l) => {
+        const teams = all.filter((r) => r.homeLeagueId === l.id).sort((x, y) => x.team.name.localeCompare(y.team.name));
+        return `<optgroup label="${escapeHtml(l.name)}">${teams.map((r) => `<option value="${escapeHtml(r.team.code)}"${r === selected ? " selected" : ""}>${escapeHtml(r.team.name)}</option>`).join("")}</optgroup>`;
+      })
+      .join("");
+  tournamentMainEl.innerHTML = `
+    <a class="back-link" href="#/rankings">&larr; Power rankings</a>${SHARE_BTN}
+    <div class="modal-header"><div>
+      <div class="modal-league">Compare two teams</div>
+      <div class="modal-state">Who would win if they played today, from Riot's results</div>
+    </div></div>
+    <p class="data-freshness" id="tournament-freshness"></p>
+    <div class="page-controls">
+      <select id="compare-a" class="tz-select" aria-label="First team">${teamOptions(a)}</select>
+      <span class="vs">vs</span>
+      <select id="compare-b" class="tz-select" aria-label="Second team">${teamOptions(b)}</select>
+      <select id="compare-format" class="tz-select" aria-label="Format">${COMPARE_FORMATS.map((n) => `<option value="${n}"${n === bestOf ? " selected" : ""}>Best of ${n}</option>`).join("")}</select>
+    </div>
+    <div id="compare-result"></div>`;
+  setFreshness(tournamentMainEl.querySelector("#tournament-freshness"), scheduleFetchedAt(curatedLeagues.map((l) => l.id)));
+  const [selectA, selectB, selectFormat] = ["#compare-a", "#compare-b", "#compare-format"].map((id) => tournamentMainEl.querySelector(id));
+  const show = () => {
+    const teams = [a.team, b.team];
+    setPageTitle(`${a.team.code} vs ${b.team.code} comparison`);
+    tournamentMainEl.querySelector("#compare-result").innerHTML = `
+      ${rankingTableHtml([a, b], (r) => r.rank)}
+      <div id="prediction-slot">${predictionHtml(teams, null, bestOf)}</div>
+      <h3>Recent Form <span class="hint">(last 20 results)</span></h3>
+      <div class="recent-form-grid">${recentFormRowsHtml(teams, null)}</div>
+      <div id="h2h-slot">${headToHeadHtml(teams, null)}</div>`;
+  };
+  tournamentMainEl.querySelector(".page-controls").addEventListener("change", (ev) => {
+    const [oldA, oldB] = [a, b];
+    a = byCode(selectA.value);
+    b = byCode(selectB.value);
+    if (a === b) {
+      if (ev.target === selectA) b = oldA;
+      else a = oldB;
+    }
+    selectA.value = a.team.code;
+    selectB.value = b.team.code;
+    bestOf = Number(selectFormat.value);
+    history.replaceState(null, "", `#/compare/${encodeURIComponent(a.team.code)}/${encodeURIComponent(b.team.code)}/${bestOf}`);
+    show();
+  });
+  show();
+}
+function ratingHistoryHtml(points, width) {
+  const height = 200;
+  const left = 40;
+  const right = 48;
+  const top = 12;
+  const bottom = 24;
+  const times = points.map((p) => p.time);
+  const values = points.map((p) => p.points);
+  const [t0, t1] = [Math.min(...times), Math.max(...times)];
+  const low = Math.floor((Math.min(...values) - 20) / 100) * 100;
+  const high = Math.ceil((Math.max(...values) + 20) / 100) * 100;
+  const step = high - low > 500 ? 200 : 100;
+  const x = (t) => left + ((t - t0) / (t1 - t0 || 1)) * (width - left - right);
+  const y = (v) => top + ((high - v) / (high - low)) * (height - top - bottom);
+  const gridHtml = Array.from({ length: Math.floor((high - low) / step) + 1 }, (_, i) => low + i * step)
+    .map((v) => `<line class="chart-grid" x1="${left}" x2="${width - right}" y1="${y(v)}" y2="${y(v)}"/><text class="chart-label" x="${left - 6}" y="${y(v) + 4}" text-anchor="end">${v}</text>`)
+    .join("");
+  const years = [];
+  for (let year = new Date(t0).getUTCFullYear(); year <= new Date(t1).getUTCFullYear(); year++) {
+    const from = Math.max(Date.UTC(year, 0, 1), t0);
+    const to = Math.min(Date.UTC(year + 1, 0, 1), t1);
+    if (x(to) - x(from) < 30) continue;
+    years.push(`<text class="chart-label" x="${(x(from) + x(to)) / 2}" y="${height - 6}" text-anchor="middle">${year}</text>${from > t0 ? `<line class="chart-grid" x1="${x(from)}" x2="${x(from)}" y1="${top}" y2="${height - bottom}"/>` : ""}`);
+  }
+  const last = points[points.length - 1];
+  return `<div class="rating-chart">
+    <svg viewBox="0 0 ${width} ${height}" role="img" aria-label="Rating from ${values[0]} to ${last.points}, highest ${Math.max(...values)}, lowest ${Math.min(...values)}">
+      ${gridHtml}${years.join("")}
+      <polyline class="chart-line" points="${points.map((p) => `${x(p.time).toFixed(1)},${y(p.points).toFixed(1)}`).join(" ")}"/>
+      <circle class="chart-dot" cx="${x(last.time)}" cy="${y(last.points)}" r="4"/>
+      <text class="chart-value" x="${x(last.time) + 8}" y="${y(last.points) + 4}">${last.points}</text>
+      <line class="chart-cursor" y1="${top}" y2="${height - bottom}" visibility="hidden"/>
+      <circle class="chart-dot chart-cursor-dot" r="4" visibility="hidden"/>
+    </svg>
+    <div class="chart-tooltip hidden"></div>
+  </div>`;
+}
+function wireRatingHistory(slot, points, width, team) {
+  const svg = slot.querySelector("svg");
+  const tooltip = slot.querySelector(".chart-tooltip");
+  const cursor = slot.querySelector(".chart-cursor");
+  const dot = slot.querySelector(".chart-cursor-dot");
+  const spots = slot.querySelector(".chart-line").getAttribute("points").split(" ").map((pair) => pair.split(",").map(Number));
+  const hide = () => {
+    tooltip.classList.add("hidden");
+    cursor.setAttribute("visibility", "hidden");
+    dot.setAttribute("visibility", "hidden");
+  };
+  svg.addEventListener("pointermove", (ev) => {
+    const box = svg.getBoundingClientRect();
+    const at = ((ev.clientX - box.left) / box.width) * width;
+    let nearest = 0;
+    spots.forEach(([sx], i) => {
+      if (Math.abs(sx - at) < Math.abs(spots[nearest][0] - at)) nearest = i;
+    });
+    const [sx, sy] = spots[nearest];
+    const { event, points: value, time } = points[nearest];
+    cursor.setAttribute("x1", sx);
+    cursor.setAttribute("x2", sx);
+    dot.setAttribute("cx", sx);
+    dot.setAttribute("cy", sy);
+    cursor.setAttribute("visibility", "visible");
+    dot.setAttribute("visibility", "visible");
+    const self = event && event.teams.find((t) => isTeam(t, team));
+    const other = event && event.teams.find((t) => t !== self);
+    tooltip.innerHTML = `<strong>${value}</strong> ${escapeHtml(new Date(time).toLocaleDateString(TEXT_LOCALE, { month: "short", day: "numeric", year: "numeric", timeZone: getActiveTimeZone() }))}${event ? `<br>${escapeHtml(`${self.code} ${self.gameWins || 0}-${other.gameWins || 0} ${other.code}`)}` : "<br>Rating today"}`;
+    tooltip.classList.remove("hidden");
+    const half = tooltip.offsetWidth / 2;
+    tooltip.style.left = `${Math.min(box.width - half, Math.max(half, (sx / width) * box.width))}px`;
+  });
+  svg.addEventListener("pointerleave", hide);
+}
+function monthlyRatings(points) {
+  const byMonth = new Map();
+  for (const p of points) byMonth.set(new Date(p.time).toLocaleDateString(TEXT_LOCALE, { month: "short", year: "numeric", timeZone: "UTC" }), p.points);
+  return [...byMonth].reverse();
+}
+async function paintRatingHistory(team, left) {
+  await loadFullHistory();
+  const slot = teamMainEl.querySelector("#rating-slot");
+  if (left() || !slot) return;
+  const { teams, regionRatings } = replayRatings(Infinity);
+  const rating = teams.find((r) => isTeam(r.team, team));
+  if (!rating || rating.history.length < RANKING_MIN_MATCHES || !curatedLeagues.some((l) => l.id === rating.homeLeagueId)) return;
+  const points = [...rating.history];
+  startYearFor(rating, new Date(Date.now()).getUTCFullYear());
+  const today = ratingPoints(rating, rating.homeLeagueId, regionRatings);
+  if (today !== points[points.length - 1].points) points.push({ time: Date.now(), points: today, event: null });
+  const ranked = powerRankings();
+  const row = ranked.find((r) => isTeam(r.team, team));
+  const width = slot.clientWidth || 640;
+  slot.innerHTML = `
+    <h3>Rating history <span class="hint">(after each match)</span></h3>
+    ${row ? `<p class="prediction-basis">Rated ${row.points}, number ${row.rank} of ${ranked.length} in the <a href="#/rankings">power rankings</a>. <a href="#/compare/${encodeURIComponent(team.code)}">Compare with another team</a></p>` : ""}
+    ${ratingHistoryHtml(points, width)}
+    <details class="chart-table"><summary>Show as a table</summary><table class="standings-table"><thead><tr><th>Month</th><th class="standings-th-record">Rating at the end</th></tr></thead><tbody>${monthlyRatings(points).map(([month, value]) => `<tr><td>${month}</td><td class="standings-record rating-points">${value}</td></tr>`).join("")}</tbody></table></details>`;
+  wireRatingHistory(slot, points, width, team);
 }
 const RECORD_WINDOW_MS = 365 * 24 * 60 * 60 * 1000;
 const ESTIMATE_LAUNCH = "2026-12-24T06:25:00Z";
@@ -4400,6 +4593,7 @@ async function renderTeamPage(teamCode, leagueId = null) {
     <div class="recent-form-grid">
       <div class="recent-form-row"><span class="form-team">${escapeHtml(name)}</span><span class="form-pips">${recentFormHtml(team)}</span></div>
     </div>
+    <div id="rating-slot"></div>
     <h3>Game History <span class="hint">(scores and VODs)</span></h3>
     ${teamRecentGamesHtml(team)}
     <a class="watch-link" href="${liquipediaSearchUrl}" target="_blank" rel="noopener">Full team page on Liquipedia ↗</a>
@@ -4407,6 +4601,7 @@ async function renderTeamPage(teamCode, leagueId = null) {
   wirePagination(teamMainEl);
   const teamLeagueIds = [...new Set(scheduleCache.filter((e) => e.league && e.league.id && e.teams.some((t) => isTeam(t, team))).map((e) => e.league.id))];
   setFreshness(teamMainEl.querySelector("#team-freshness"), scheduleFetchedAt(teamLeagueIds));
+  await paintRatingHistory(team, left);
 }
 function showFatalErrorBanner() {
   const el = document.getElementById("fatal-error-banner");
@@ -4445,7 +4640,9 @@ function route() {
         : r.view === "season"
         ? renderSeasonPage(r.slug)
         : r.view === "rankings"
-        ? renderRankingsPage()
+        ? renderRankingsPage(r.slug)
+        : r.view === "compare"
+        ? renderComparePage(r)
         : r.view === "predictions"
         ? renderPredictionsPage()
         : renderHome();
