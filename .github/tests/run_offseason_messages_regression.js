@@ -55,7 +55,7 @@ const worldsOnly = (s, p) => {
   await wait(1500);
   const msiText = T(msi.document.getElementById("tournament-main"));
   check("Finished MSI 2026 no longer says its group stage hasn't started", !/Group stage hasn't started/.test(msiText));
-  check("Finished MSI 2026 says Riot hasn't published standings", /Riot hasn't published standings for this tournament\./.test(msiText));
+  check("Finished MSI 2026 shows its bracket without an empty Standings section or an Upcoming section", /Bracket/.test(msiText) && !/hasn't published standings|No upcoming games/.test(msiText));
   check("Finished MSI 2026 still shows its bracket", msi.document.querySelectorAll("#tournament-main .bracket-match").length === 20);
 
   const up = await boot("#/?status=upcoming", "2026-11-30T12:00:00Z", worldsOnly);
