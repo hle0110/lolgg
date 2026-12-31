@@ -1924,3 +1924,8 @@ a.league-pill {
   cursor: pointer;
   padding: 6px 0;
 }
+.team-avatar-fallback, .team-card .team-avatar-fallback, .modal-teams .team-avatar-fallback, .champion-banner-link .team-avatar-fallback, .standings-team-cell .team-avatar-fallback, .bracket-match-team .team-avatar-fallback {
+  width: fit-content;
+  min-width: 24px;
+  padding: 0 3px;
+}

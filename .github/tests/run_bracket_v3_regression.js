@@ -47,7 +47,7 @@ window.Notification = undefined;
 
   const ev = { id: lcs.stages[1].sections[0].columns[5].cells[0].matches[0].id, state: "unstarted", startTime: "2026-10-04T20:00:00Z", bestOf: 5 };
   const c = render(lcs, [[ev.id, ev]]);
-  check("Schedule data adds best-of and time", c.innerHTML.includes("Bo5") && !c.innerHTML.includes("Date TBD</span></div></a>\n    </div>\n  </section>"));
+  check("Schedule data adds best-of and time", c.innerHTML.includes("Bo5") && !c.innerHTML.includes("Date not announced</span></div></a>\n    </div>\n  </section>"));
 
   const sel = a.querySelector(".bracket-follow");
   window.document.body.appendChild(a);
