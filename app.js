@@ -4542,6 +4542,55 @@ async function renderPredictionsPage() {
   setFreshness(tournamentMainEl.querySelector("#tournament-freshness"), scheduleFetchedAt(curatedLeagues.map((l) => l.id)));
 }
 let teamPageToken = 0;
+const ROSTER_SEASON = "2027";
+const ROLE_LABELS = { top: "Top", jungle: "Jungle", mid: "Mid", bottom: "Bot", support: "Support" };
+const PLACEHOLDER_PHOTO = /default-headshot|silhouette|download|placeholder|noplayer|pobrane/i;
+async function lastLineup(team, teamId, season) {
+  const [last] = scheduleCache
+    .filter((e) => e.state === "completed" && e.startTime >= season && e.teams.some((t) => isTeam(t, team)))
+    .sort((a, b) => new Date(b.startTime) - new Date(a.startTime));
+  const detail = last ? await getEventDetails(last.id).catch(() => null) : null;
+  const game = detail && detail.games.filter((g) => g.state === "completed").pop();
+  if (!game) return null;
+  const meta = await cached(`lineup:${game.id}`, 6 * 60 * 60 * 1000, async () => (await (await fetch(`${LIVESTATS_BASE}/window/${game.id}`)).json()).gameMetadata).catch(() => null);
+  const side = meta && [meta.blueTeamMetadata, meta.redTeamMetadata].find((m) => m.esportsTeamId === teamId);
+  return side ? { startTime: last.startTime, players: buildSortedRoster(side) } : null;
+}
+function playerCardHtml(p) {
+  const photo = PLACEHOLDER_PHOTO.test(p.image) ? "" : safeImageUrl(p.image);
+  const realName = `${p.firstName || ""} ${p.lastName || ""}`.replace(/\s+/g, " ").trim();
+  return `<div class="player-card">
+    ${photo ? `<img src="https://am-a.akamaihd.net/image?resize=160:&amp;f=${encodeURIComponent(p.image)}" data-original="${photo}" alt="" loading="lazy" onerror="this.onerror=null;this.src=this.dataset.original;" />` : ""}
+    <div><div class="player-name">${escapeHtml(p.summonerName.trim())}</div>${realName ? `<div class="hint">${escapeHtml(realName)}</div>` : ""}</div>
+  </div>`;
+}
+function playersByRoleHtml(players) {
+  const roles = [...Object.keys(ROLE_LABELS), "none"].map((role) => [role, players.filter((p) => (ROLE_LABELS[p.role] ? p.role : "none") === role)]);
+  return `<div class="lineup">${roles
+    .filter(([, list]) => list.length)
+    .map(([role, list]) => `<div class="lineup-role">${ROLE_LABELS[role] || "Role not listed"}</div><div class="lineup-players">${list.map(playerCardHtml).join("")}</div>`)
+    .join("")}</div>`;
+}
+function lineupHtml(teamCode, details, lineup) {
+  if (!details) return `<h3>Lineup</h3><p class="idle">Couldn't load Riot's player list right now.</p>`;
+  const day = (when) => new Date(when).toLocaleDateString(TEXT_LOCALE, { month: "short", day: "numeric", year: "numeric", timeZone: getActiveTimeZone() || undefined });
+  const checked = `Checked ${day(fetchedAt("/getTeams", { id: details.id }) || Date.now())}.`;
+  const listed = details.players || [];
+  if (!lineup) {
+    return `<h3>Lineup</h3>
+      <p class="prediction-basis"><strong>${ROSTER_SEASON} roster not confirmed.</strong> ${listed.length ? "This is Riot's current player list, which may still be from 2026." : "Riot lists no players for this team."} ${checked}</p>
+      ${playersByRoleHtml(listed)}`;
+  }
+  const played = lineup.players.map((p) => listed.find((x) => x.id === p.esportsPlayerId) || { summonerName: p.summonerName.replace(`${teamCode} `, "") }).map((p, i) => ({ ...p, role: lineup.players[i].role }));
+  const others = listed.filter((x) => !lineup.players.some((p) => p.esportsPlayerId === x.id));
+  return `<h3>Lineup <span class="hint">(played on ${day(lineup.startTime)})</span></h3>
+    ${playersByRoleHtml(played)}
+    ${others.length ? `<h3>Also on Riot's list</h3><p class="hint">Riot does not say if these players are substitutes. ${checked}</p>${playersByRoleHtml(others)}` : ""}`;
+}
+async function paintLineup(team, details, left) {
+  const lineup = details ? await lastLineup(team, details.id, ROSTER_SEASON) : null;
+  if (!left()) teamMainEl.querySelector("#lineup-slot").innerHTML = lineupHtml(team.code, details, lineup);
+}
 async function renderTeamPage(teamCode, leagueId = null) {
   const token = ++teamPageToken;
   const openedAt = window.location.hash;
@@ -4593,6 +4642,7 @@ async function renderTeamPage(teamCode, leagueId = null) {
       </div>
     </div>
     <p class="data-freshness" id="team-freshness"></p>
+    <div id="lineup-slot"></div>
     <h3>Win Rate <span class="hint">(last ${winRate ? winRate.games : 0} completed games)</span></h3>
     ${
       winRate
@@ -4611,7 +4661,7 @@ async function renderTeamPage(teamCode, leagueId = null) {
   wirePagination(teamMainEl);
   const teamLeagueIds = [...new Set(scheduleCache.filter((e) => e.league && e.league.id && e.teams.some((t) => isTeam(t, team))).map((e) => e.league.id))];
   setFreshness(teamMainEl.querySelector("#team-freshness"), scheduleFetchedAt(teamLeagueIds));
-  await paintRatingHistory(team, left);
+  await Promise.all([paintLineup(team, details, left), paintRatingHistory(team, left)]);
 }
 function showFatalErrorBanner() {
   const el = document.getElementById("fatal-error-banner");
