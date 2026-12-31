@@ -65,7 +65,7 @@ async function boot(hash, nowIso) {
 
   const page = await boot(`#/tournament/${LEC.id}/${WINTER}`, "2026-12-08T10:00:00Z");
   const main = page.document.getElementById("tournament-main");
-  check("The LEC Winter 2027 page shows Riot's dates", /LEC Jan 15 to Mar 14, 2027/.test(T(main.querySelector(".modal-header"))));
+  check("The LEC Winter 2027 page shows Riot's dates", /LEC Winter 2027 · Jan 15 to Mar 14, 2027/.test(T(main.querySelector(".modal-header"))));
   check("It lists the ten teams as cards", main.querySelectorAll(".team-card").length === 10);
   const rows = [...main.querySelectorAll(".standings-table tbody tr")];
   check("It shows the standings table, ten teams at 0-0", rows.length === 10 && rows.every((r) => T(r.querySelector(".standings-record")) === "0-0"));

@@ -1584,10 +1584,10 @@ function teamLogoHtml(team) {
   const safeSrc = safeImageUrl(team.image);
   if (safeSrc) {
     const label = escapeHtml(team.name || team.code || "Team");
-    const fallback = escapeHtml(teamInitials(team.name || team.code));
+    const fallback = escapeHtml(team.code || teamInitials(team.name));
     return `<img src="${safeSrc}" alt="${label}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" /><div class="team-avatar-fallback" style="display:none">${fallback}</div>`;
   }
-  return `<div class="team-avatar-fallback">${escapeHtml(teamInitials(team.name || team.code))}</div>`;
+  return `<div class="team-avatar-fallback">${escapeHtml(team.code || teamInitials(team.name))}</div>`;
 }
 
 function teamHtml(team, hideScore) {
@@ -3429,7 +3429,7 @@ function teamsGridHtml(teams) {
   if (!teams.length) return `<p class="idle">No team list available yet for this tournament.</p>`;
   return `<div class="teams-grid">${teams
     .map((t) => {
-      const inner = `${t.code ? favoriteStarHtml(favoriteKey(t), "team-card-star") : ""}${teamLogoHtml(t)}<div class="team-name">${escapeHtml(t.name || t.code || "TBD")}</div>`;
+      const inner = `${t.code ? favoriteStarHtml(favoriteKey(t), "team-card-star") : ""}${teamLogoHtml(t)}<div class="team-name">${escapeHtml(t.name || t.code || "TBD")}</div>${t.code && t.name && t.code !== t.name ? `<div class="hint">${escapeHtml(t.code)}</div>` : ""}`;
       return t.code
         ? `<a class="team-card" href="${teamHref(t)}">${inner}</a>`
         : `<div class="team-card">${inner}</div>`;
@@ -3647,7 +3647,7 @@ function bracketColumnMatchHtml(event, advanceInfo, feeders, feederOutcome = "wi
     : "";
   const metaHtml = `
     <div class="bracket-match-meta">
-      ${stateLabel ? `<span class="state-badge ${event.state}">${stateLabel}</span>` : `<span class="match-time">${event.startTime ? bracketTimeLabel(event.startTime) : "Date TBD"}</span>`}
+      ${stateLabel ? `<span class="state-badge ${event.state}">${stateLabel}</span>` : `<span class="match-time">${event.startTime ? bracketTimeLabel(event.startTime) : "Date not announced"}</span>`}
       ${event.bestOf ? `<span class="best-of">Bo${event.bestOf}</span>` : ""}
     </div>
     ${advanceHtml}`;
@@ -3803,7 +3803,7 @@ function bracketMatchV3Html(x, byStruct, eventsById) {
       ? `<span class="state-badge inProgress">Live</span>`
       : state === "completed"
       ? `<span class="state-badge completed">Final</span>`
-      : `<span class="match-time">${ev.startTime ? bracketTimeLabel(ev.startTime) : "Date TBD"}</span>`;
+      : `<span class="match-time">${ev.startTime ? bracketTimeLabel(ev.startTime) : "Date not announced"}</span>`;
   const codes = teams.filter((t) => !isTbdPlaceholderTeam(t)).map((t) => escapeHtml(t.code || t.name));
   const followed = bracketFollowCode && codes.includes(bracketFollowCode) ? " followed" : "";
   return `<a class="bracket-match ${state}${followed}" data-teams="${codes.join(" ")}" href="#/match/${encodeURIComponent(x.m.id)}">${slots}
@@ -3955,7 +3955,7 @@ async function buildTournamentContentHtml(leagueId, tournament, league) {
   const finished = tournamentStatus(tournament) === "completed" && !upcomingGames.length;
   const upcomingGamesHtml = upcomingGames.length
     ? paginatedBlocksHtml(upcomingGames.map((e) => tournamentGameRowHtml(e, "View match ↗")), 10, "games-list")
-    : `<p class="idle">No upcoming games loaded yet for this tournament.</p>`;
+    : `<p class="idle">${fetchedAt("/getSchedule", { leagueId }) ? "Riot hasn't listed any upcoming matches for this tournament." : "No upcoming games loaded yet for this tournament."}</p>`;
   const standingsV3 = await getStandingsV3(tournament.id);
   const eventsById = new Map([...bracketEvents, ...recentGames, ...upcomingGames, ...liveGames].map((e) => [e.id, e]));
   const bracketByBlockHtml = bracketV3Html(standingsV3, eventsById, standings) || tournamentBracketByBlockHtml(bracketEvents);
@@ -3983,7 +3983,7 @@ async function buildTournamentContentHtml(leagueId, tournament, league) {
     ${liveGamesHtml}
     <h3>Teams</h3>
     ${teamsNoteHtml}
-    ${teamsGridHtml(teams)}
+    ${teams.length || !standings ? teamsGridHtml(teams) : `<p class="idle">Riot hasn't announced the teams for this tournament.</p>`}
     ${finished ? "" : `<h3>Upcoming Games <span class="hint">(format and dates)</span></h3>${upcomingGamesHtml}`}
     ${bracketSectionHtml}
     ${standingsSectionHtml}
@@ -4068,7 +4068,7 @@ async function renderTournamentPage(leagueId, tournamentId) {
       ${leagueLogoHtml(league, "modal-league-logo")}
       <div>
         <div class="modal-league">${escapeHtml(league?.name || "Tournament")}</div>
-        <div class="modal-state">${tournamentDateRangeLabel(tournament, leagueId)}</div>
+        <div class="modal-state">${league && is2027(tournament) ? `${escapeHtml(seasonSplitName(league, tournament))} · ` : ""}${tournamentDateRangeLabel(tournament, leagueId)}</div>
       </div>
     </div>
     <p class="data-freshness" id="tournament-freshness"></p>
@@ -4573,7 +4573,7 @@ async function renderTeamPage(teamCode, leagueId = null) {
   }
   const name = (details && details.name) || (fallbackTeam && fallbackTeam.name) || teamCode;
   const image = (details && details.image) || (fallbackTeam && fallbackTeam.image) || "";
-  const teamForLogo = { name, image };
+  const teamForLogo = { name, image, code: teamCode };
   const team = { code: teamCode, name: (fallbackTeam || details || {}).name };
   const winRate = recentWinRate(team, 20);
   const liquipediaSearchUrl = `https://liquipedia.net/leagueoflegends/Special:Search?search=${encodeURIComponent(name)}`;
