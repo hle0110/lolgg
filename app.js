@@ -318,7 +318,7 @@ function backfillLeagueId(l) {
 }
 const LEAGUE_NAME_BY_SLUG = { demacia_cup: "Demacia Cup" };
 function normalizeLeague(l) {
-  return { id: backfillLeagueId(l), name: LEAGUE_NAME_BY_SLUG[l.slug] || l.name, slug: l.slug, image: l.image };
+  return { id: backfillLeagueId(l), name: LEAGUE_NAME_BY_SLUG[l.slug] || l.name, slug: l.slug, region: l.region, image: l.image };
 }
 function normalizeTeam(t) {
   return {
@@ -694,14 +694,22 @@ function findActiveTournament(tournaments) {
   );
 }
 const TOURNAMENT_DATE_SLACK_MS = 3 * 86400000;
+function upcomingTournamentFirstMatchMs(t, leagueId) {
+  const from = startOfUtcDay(t.startDate);
+  const to = endOfUtcDay(t.endDate || t.startDate);
+  const matches = scheduleCache.filter((e) => leagueId && e.league && e.league.id === leagueId && Date.parse(e.startTime) >= from && Date.parse(e.startTime) <= to);
+  return matches.length && matches.every((e) => e.state === "unstarted") ? Math.min(...matches.map((e) => Date.parse(e.startTime))) : null;
+}
 function tournamentDateRangeLabel(t, leagueId) {
-  if (!t || !t.startDate) return "";
+  if (!t) return "";
+  if (!t.startDate) return "Date not announced";
+  const firstMatchMs = upcomingTournamentFirstMatchMs(t, leagueId);
   const times = scheduleCache.filter((e) => leagueId && e.league && e.league.id === leagueId && e.startTime).map((e) => Date.parse(e.startTime));
   const matchDay = (from, to, pick) => {
     const ms = pick(...times.filter((x) => x >= from && x <= to));
     return Number.isFinite(ms) ? { ms, timeZone: getActiveTimeZone() || undefined } : null;
   };
-  const start = matchDay(startOfUtcDay(t.startDate), startOfUtcDay(t.startDate) + TOURNAMENT_DATE_SLACK_MS, Math.min) || { ms: Date.parse(t.startDate), timeZone: "UTC" };
+  const start = matchDay(startOfUtcDay(t.startDate), startOfUtcDay(t.startDate) + TOURNAMENT_DATE_SLACK_MS, Math.min) || (firstMatchMs ? { ms: firstMatchMs, timeZone: getActiveTimeZone() || undefined } : { ms: Date.parse(t.startDate), timeZone: "UTC" });
   const end = !t.endDate
     ? null
     : matchDay(endOfUtcDay(t.endDate) - TOURNAMENT_DATE_SLACK_MS, endOfUtcDay(t.endDate), Math.max) || { ms: Date.parse(t.endDate), timeZone: "UTC" };
@@ -3991,9 +3999,10 @@ function stopTournamentPagePolling() {
   }
 }
 
-function tournamentStatus(t) {
+function tournamentStatus(t, leagueId) {
   if (!t || !t.startDate) return "unknown";
   const now = Date.now();
+  if (upcomingTournamentFirstMatchMs(t, leagueId) > now) return "upcoming";
   const start = startOfUtcDay(t.startDate);
   const end = t.endDate ? endOfUtcDay(t.endDate) : start;
   if (now < start) return "upcoming";
@@ -4005,7 +4014,7 @@ function tournamentSwitcherHtml(leagueId, tournaments, league, currentTournament
 
   if (sorted.length < 2) return "";
   const items = sorted.map((t) => {
-    const status = tournamentStatus(t);
+    const status = tournamentStatus(t, leagueId);
     const isCurrent = String(t.id) === String(currentTournamentId);
     const statusLabel = status.charAt(0).toUpperCase() + status.slice(1);
     return `<a class="tournament-switcher-pill ${status} ${isCurrent ? "active" : ""}" href="#/tournament/${encodeURIComponent(leagueId)}/${encodeURIComponent(t.id)}">${statusLabel}: ${tournamentDateRangeLabel(t, leagueId)}</a>`;
@@ -4129,18 +4138,18 @@ const SEASON_2027_EVENTS = [
   },
 ];
 function is2027(t) {
-  return String((t && t.startDate) || "").startsWith("2027");
+  return String(t.startDate || "").startsWith("2027") || /_2027$/.test(t.slug);
 }
 function seasonSplitName(league, t) {
-  const prefix = String(league.slug || "").split(/[-_]/)[0];
-  const words = String(t.slug || "").replace(/_?2027$/, "").split("_").filter((w) => w && w !== prefix);
+  const leagueWords = String(league.slug || "").split(/[-_]/);
+  const words = String(t.slug || "").replace(/_?2027$/, "").split("_").filter((w) => w && !leagueWords.includes(w));
   return words.length ? `${words.map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ")} 2027` : "2027";
 }
 function seasonSourceHtml() {
   return `<a class="watch-link" href="${SEASON_2027_SOURCE.url}" target="_blank" rel="noopener">Source: ${escapeHtml(SEASON_2027_SOURCE.title)}, LoL Esports, ${SEASON_2027_SOURCE.date} ↗</a>`;
 }
-function seasonCardHtml(href, league, name, dates) {
-  return `<a class="tournament-card" href="${href}">${leagueLogoHtml(league, "tournament-card-logo")}<div class="tournament-card-name">${escapeHtml(name)}</div><div class="tournament-card-dates hint">${dates}</div></a>`;
+function seasonCardHtml(href, league, name, dates, region = "") {
+  return `<a class="tournament-card" href="${href}">${leagueLogoHtml(league, "tournament-card-logo")}<div class="tournament-card-name">${escapeHtml(name)}</div><div class="tournament-card-dates hint">${dates}</div>${region ? `<div class="tournament-card-dates hint">${escapeHtml(region)}</div>` : ""}</a>`;
 }
 function openInfoPage(loadingText) {
   stopMatchPagePolling();
@@ -4185,6 +4194,7 @@ async function renderSeasonPage(slug) {
   }
   const leagues = allLeagues.filter((l) => !/tft/i.test(l.name));
   const lists = await Promise.all(leagues.map(async (league) => ({ league, splits: (await getTournamentsForLeague(league.id)).filter(is2027) })));
+  await getSchedule(lists.filter((x) => x.splits.length).map((x) => x.league.id)).catch(() => []);
   if (token !== tournamentPageToken) return;
   const eventSlugs = SEASON_2027_EVENTS.map((e) => e.leagueSlug);
   const eventsHtml = SEASON_2027_EVENTS.map((ev) => {
@@ -4196,11 +4206,11 @@ async function renderSeasonPage(slug) {
   }).join("");
   const splits = lists
     .filter((x) => !eventSlugs.includes(x.league.slug))
-    .flatMap(({ league, splits }) => splits.map((t) => ({ league, t })))
-    .sort((a, b) => new Date(a.t.startDate) - new Date(b.t.startDate));
+    .flatMap(({ league, splits }) => splits.map((t) => ({ league, t, startMs: t.startDate ? upcomingTournamentFirstMatchMs(t, league.id) || Date.parse(t.startDate) : Number.MAX_SAFE_INTEGER })))
+    .sort((a, b) => a.startMs - b.startMs);
   const splitsHtml = splits.length
     ? `<div class="tournaments-grid">${splits
-        .map(({ league, t }) => seasonCardHtml(`#/tournament/${encodeURIComponent(league.id)}/${encodeURIComponent(t.id)}`, league, `${league.name} ${seasonSplitName(league, t)}`, tournamentDateRangeLabel(t, league.id)))
+        .map(({ league, t }) => seasonCardHtml(`#/tournament/${encodeURIComponent(league.id)}/${encodeURIComponent(t.id)}`, league, `${league.name} ${seasonSplitName(league, t)}`, tournamentDateRangeLabel(t, league.id), league.region))
         .join("")}</div>`
     : leagues.some((l) => fetchedAt("/getTournamentsForLeague", { leagueId: l.id }))
     ? `<p class="idle">No league has a 2027 split in Riot's data yet.</p>`
